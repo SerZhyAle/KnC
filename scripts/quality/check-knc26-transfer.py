@@ -23,6 +23,9 @@ def main():
         raise ValueError("Empty provenance inventory")
     for entry in inventory:
         for path in [CONTENT / entry["destination"]] + ([args.source / entry["source"]] if args.source else []):
+            # An entry marked unpublished is absent from a checkout by design; where the file exists it is still judged.
+            if entry.get("published", True) is False and not path.is_file():
+                continue
             if not path.is_file() or digest(path) != entry["sha256"]:
                 raise ValueError(f"Missing or mismatched file: {path}")
     assets = LEGACY / "public/assets"

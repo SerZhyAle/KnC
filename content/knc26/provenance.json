@@ -542,7 +542,9 @@
     {
       "source": "OLD/KnC_NEW/Thumbs.db",
       "destination": "knc26/OLD/KnC_NEW/Thumbs.db",
-      "sha256": "6f6b20503b846d65e5a0a48160b0dc238654d7d86ec363c69ec47772ea7bfd38"
+      "sha256": "6f6b20503b846d65e5a0a48160b0dc238654d7d86ec363c69ec47772ea7bfd38",
+      "published": false,
+      "note": "Windows thumbnail cache of the source folder: transferred locally, never committed (.gitignore)."
     },
     {
       "source": "OLD/KnC_NEW/TRANREF.Efd",
