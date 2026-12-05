@@ -58,8 +58,12 @@ function Get-SourceLastMod([string[]]$RelPaths) {
     foreach ($rel in $RelPaths) {
         $full = Join-Path $repoRoot ($rel -replace '/', '\')
         if (Test-Path -LiteralPath $full -PathType Leaf) {
-            $gitDate = (& git -C $repoRoot log -1 --format=%cs -- $rel 2>$null | Select-Object -First 1)
-            if ($LASTEXITCODE -eq 0 -and $gitDate -match '^\d{4}-\d{2}-\d{2}$') {
+            # Read git's whole output first: cutting the pipeline short leaves $LASTEXITCODE unset, so an
+            # in-place render fell back to the file time while -Check (an earlier child set it) took the commit date.
+            $gitOut = @(& git -C $repoRoot log -1 --format=%cs -- $rel 2>$null)
+            $gitCode = $LASTEXITCODE
+            $gitDate = if ($gitOut.Count) { [string]$gitOut[0] } else { '' }
+            if ($gitCode -eq 0 -and $gitDate -match '^\d{4}-\d{2}-\d{2}$') {
                 $dates.Add($gitDate)
             } else {
                 $dates.Add((Get-Item -LiteralPath $full).LastWriteTimeUtc.ToString('yyyy-MM-dd'))
