@@ -1,3 +1,7 @@
+# The transferred historical archive is inventoried byte for byte and hashed into the content manifest:
+# no line ending is ever converted there.
+content/knc26/** -text
+
 # The identity manifest records byte hashes.
 content/svg/ic_app_game.svg text eol=lf
 assets/identity/identity-manifest.json text eol=lf
