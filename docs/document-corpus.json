@@ -1,0 +1,10 @@
+{
+  "visibility": "published",
+  "registry": "docs/DOCUMENT_REGISTRY.jsonl",
+  "map": "docs/DOCS_MAP.md",
+  "roots": ["README.md", "README_ru.md", "README_uk.md", "CHANGELOG.md", "docs"],
+  "ignore": [
+    {"pattern": "docs/contracts/**", "reason": "Local pointers are covered by the shared contract adoption inventory."},
+    {"pattern": "docs/releases/**", "reason": "Private build and release records are covered by the release ledger."}
+  ]
+}

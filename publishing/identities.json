@@ -1,0 +1,54 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "publicName": "KnC: Kryvavitsa and the Monster",
+  "shortName": "KnC",
+  "repository": "SerZhyAle/knc",
+  "repositoryUrl": "https://github.com/SerZhyAle/knc",
+  "issueTrackerUrl": "https://github.com/SerZhyAle/knc/issues",
+  "supportEmail": "SZA@ukr.net",
+  "supportPolicy": {
+    "responseExpectation": "Best-effort, usually within a few days",
+    "retentionDays": 90,
+    "deletion": "On request"
+  },
+  "publicSurfacesLive": false,
+  "play": {
+    "applicationId": "com.sza.knc",
+    "devApplicationIds": {
+      "android": "com.sza.knc.android.dev",
+      "wear": "com.sza.knc.wear.dev"
+    },
+    "signingPolicy": "play-app-signing-google-managed-with-separate-upload-key",
+    "appSigningKeySha256": null,
+    "uploadKeySha256": null,
+    "formFactors": [
+      "phone",
+      "tablet",
+      "tv",
+      "wear"
+    ],
+    "wearTrack": "wear:production",
+    "firstPublicationTrack": "internal",
+    "versionCodeBands": {
+      "android": "0..5",
+      "wear": "6..9"
+    }
+  },
+  "windows": {
+    "storeReservationName": "KnC: Kryvavitsa and the Monster",
+    "wingetPackageIdentifier": "SZA.KnC",
+    "wingetPackageName": "KnC: Kryvavitsa and the Monster",
+    "msixPublisher": "CN=F98ACEDB-1E22-4C39-AF63-F9FCFE807DCD",
+    "msixPublisherDisplayName": "SZA",
+    "msixIdentityFile": "publishing/msix/identity.json"
+  },
+  "web": {
+    "origin": "https://knc.sza.od.ua",
+    "appPath": "/play/",
+    "manifestId": "/play/",
+    "privacyPath": "/privacy/",
+    "privacyUrl": "https://knc.sza.od.ua/privacy/",
+    "hosting": "github-pages-custom-domain"
+  }
+}

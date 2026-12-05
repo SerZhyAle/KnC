@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="knc_primary">#FF64B5F6</color>
+    <color name="knc_on_primary">#FF0D1B2A</color>
+    <color name="knc_secondary">#FF66BB6A</color>
+    <color name="knc_surface">#FF121212</color>
+    <color name="knc_on_surface">#FFECECEC</color>
+    <color name="knc_banner_bg">#FF101B29</color>
+    <color name="delete_button">#FFEF5350</color>
+
+    <color name="game_border">#FF78909C</color>
+    <color name="game_focus_ring_idle">#8864B5F6</color>
+</resources>

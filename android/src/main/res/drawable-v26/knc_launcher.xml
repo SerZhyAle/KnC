@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/knc_identity_plate" />
+    <foreground android:drawable="@drawable/knc_identity_foreground" />
+    <monochrome android:drawable="@drawable/knc_identity_foreground" />
+</adaptive-icon>

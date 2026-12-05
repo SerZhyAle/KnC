@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_navigate_back">Back</string>
+    <string name="wear_action_cancel">Cancel</string>
+    <string name="wear_action_confirm_new_run">Start new run</string>
+    <string name="wear_game_menu_skin">Skin</string>
+    <string name="wear_game_menu_board_type">Board type</string>
+    <string name="wear_game_type_round_fixed">Round (fixed)</string>
+    <string name="wear_game_type_square_growing">Square (growing)</string>
+    <string name="wear_game_type_switch_confirm_title">Change board type?</string>
+    <string name="wear_game_type_switch_confirm_message">Changing the board type starts a new run at level 1 and clears the active board.</string>
+    <string name="wear_game_generation_error">Could not prepare board.</string>
+    <string name="wear_game_retry">Retry</string>
+    <string name="wear_game_rules_controls">Open the game from the watch app list or add the optional Kryvavitsa tile from the tile picker to resume your run. Swipe on the board to move. Tap Skip turn on the right to pass, or press and hold the board to open the menu. Tap Back on the left or swipe right from the left edge to leave the game.</string>
+    <string name="wear_rules_controls_title">Watch controls</string>
+    <string name="wear_rules_control_board">1. Board: swipe in any direction to move one cell, or press and hold to open the game menu.</string>
+    <string name="wear_rules_control_skip">2. Skip turn (right): pass one turn while enemies move. Hidden after you win or are caught.</string>
+    <string name="wear_rules_control_back">3. Back (left): save progress and leave the current screen, or close the menu overlay.</string>
+    <string name="wear_rules_control_stats">4. Ring stats &amp; outcome: shows level, score and turns around the board, plus the Continue or Retry chip when a level ends.</string>
+    <string name="wear_rules_control_menu">5. Menu: restart level, start a new run, switch visual mode or board type, open About, or view these Rules.</string>
+    <string name="wear_rules_about_version">1. Version: shows the installed watch app version for support requests.</string>
+    <string name="wear_rules_about_diagnostics">2. Export diagnostics: prepares a redacted archive of local state and logs before anything is saved.</string>
+    <string name="wear_rules_about_save">3. Save copy: writes the redacted diagnostic archive to the watch files directory.</string>
+    <string name="wear_rules_about_discard">4. Discard: removes the temporary archive preview without saving a copy.</string>
+    <string name="wear_tile_play_action">Play</string>
+    <string name="wear_tile_description">Open Kryvavitsa and the Monster directly on your watch.</string>
+    <string name="wear_about_title">About</string>
+    <string name="wear_about_description">Turn-based survival puzzle game based on the 1999 DOS original.</string>
+    <string name="wear_about_version_format">Version: %1$s</string>
+    <string name="wear_about_author_label">Author</string>
+    <string name="wear_about_author_name" translatable="false">Serhii Zhyhunenko</string>
+    <string name="wear_about_author_site" translatable="false">https://sza.od.ua</string>
+    <string name="wear_about_companion_label">Phone app</string>
+    <string name="wear_about_companion_phone_text">Also available for Android phones and tablets: Kryvavitsa and the Monster.</string>
+    <string name="wear_about_companion_phone_url" translatable="false"></string>
+    <string name="wear_about_support_label">Privacy and support</string>
+    <string name="wear_about_privacy_summary">Offline only. Zero telemetry, zero analytics, zero ads.</string>
+    <string name="wear_about_support_contact">Support: %1$s</string>
+    <string name="wear_about_support_response">Response: Best-effort, usually within a few days.</string>
+    <string name="wear_about_diagnostics">Export diagnostics</string>
+    <string name="wear_diag_privacy_notice">Nothing is sent automatically. Paths and secrets are redacted below.</string>
+    <string name="wear_diag_file_info">%1$s (%2$d B)</string>
+    <string name="wear_diag_save">Save copy</string>
+    <string name="wear_diag_discard">Discard</string>
+    <string name="wear_diag_saved">Saved diagnostic archive locally.</string>
+    <string name="wear_diag_error">Could not prepare diagnostics.</string>
+</resources>

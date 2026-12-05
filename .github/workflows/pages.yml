@@ -1,0 +1,74 @@
+name: Site
+run-name: Publish site/ and /play/ to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - 'tools/site/**'
+      - 'scripts/quality/check-site.*'
+      - 'publishing/identities.json'
+      - 'publishing/privacy/posture-inventory.json'
+      - 'CHANGELOG.md'
+      - 'web/**'
+      - 'core/**'
+      - 'content/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: windows-latest
+    steps:
+      # Rendered files in site/ are LF and render-site.ps1 -Check compares bytes; keep autocrlf off before checkout.
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rendered pages equal their sources and site checks pass
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File tools/site/render-site.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          pwsh -NoProfile -File scripts/quality/check-site.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build web edition for /play/
+        run: ./gradlew :web:jsBrowserDistribution -Pknc.publicSurfacesLive=true
+      - name: Stage static site and /play/ web client
+        run: |
+          rm -rf _site
+          mkdir -p _site/play
+          cp -R site/. _site/
+          cp -R web/build/dist/js/productionExecutable/. _site/play/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_navigate_back">Назад</string>
+    <string name="wear_action_cancel">Отмена</string>
+    <string name="wear_action_confirm_new_run">Начать заново</string>
+    <string name="wear_game_menu_skin">Оформление</string>
+    <string name="wear_game_menu_board_type">Тип поля</string>
+    <string name="wear_game_type_round_fixed">Круглое (фикс.)</string>
+    <string name="wear_game_type_square_growing">Квадрат (растущее)</string>
+    <string name="wear_game_type_switch_confirm_title">Сменить тип поля?</string>
+    <string name="wear_game_type_switch_confirm_message">Смена типа поля начнёт новую игру с уровня 1 и сбросит текущее поле.</string>
+    <string name="wear_game_generation_error">Не удалось подготовить поле.</string>
+    <string name="wear_game_retry">Повторить</string>
+    <string name="wear_game_rules_controls">Открывайте игру из списка приложений на часах или добавьте плитку «Крывавица» в выборе плиток, чтобы сразу возвращаться к партии. Проведите по полю, чтобы сделать ход. Нажмите «Пропустить ход» справа или удерживайте поле, чтобы открыть меню. Чтобы выйти из игры, нажмите «Назад» слева или проведите вправо от левого края экрана.</string>
+    <string name="wear_rules_controls_title">Управление на часах</string>
+    <string name="wear_rules_control_board">1. Поле: проведите в нужном направлении для хода на клетку или удерживайте поле, чтобы открыть меню.</string>
+    <string name="wear_rules_control_skip">2. Пропустить ход (справа): пропускает один ход, пока враги двигаются. Скрывается после победы или поимки.</string>
+    <string name="wear_rules_control_back">3. Назад (слева): сохраняет прогресс и выходит с экрана или закрывает открытое меню.</string>
+    <string name="wear_rules_control_stats">4. Шкала и итог: показывает уровень, счёт и ходы вокруг поля, а в конце уровня - кнопку продолжения или повтора.</string>
+    <string name="wear_rules_control_menu">5. Меню: перезапуск уровня, новая игра, выбор оформления и типа поля, экран «О программе» и эти правила.</string>
+    <string name="wear_rules_about_version">1. Версия: показывает установленную версию приложения для часов при обращении в поддержку.</string>
+    <string name="wear_rules_about_diagnostics">2. Экспорт диагностики: готовит обезличенный архив состояния и журнала до сохранения.</string>
+    <string name="wear_rules_about_save">3. Сохранить копию: записывает обезличенный диагностический архив во внутреннюю папку часов.</string>
+    <string name="wear_rules_about_discard">4. Отменить: удаляет временный предпросмотр архива без сохранения копии.</string>
+    <string name="wear_tile_play_action">Играть</string>
+    <string name="wear_tile_description">Открыть игру Крывавица и Монстр сразу на часах.</string>
+    <string name="wear_about_title">О программе</string>
+    <string name="wear_about_description">Пошаговая логическая игра на выживание по мотивам оригинала для DOS 1999 года.</string>
+    <string name="wear_about_version_format">Версия: %1$s</string>
+    <string name="wear_about_author_label">Автор</string>
+    <string name="wear_about_companion_label">Приложение для телефона</string>
+    <string name="wear_about_companion_phone_text">Также доступно для телефонов и планшетов Android: Крывавица и Чудовище.</string>
+    <string name="wear_about_support_label">Конфиденциальность и поддержка</string>
+    <string name="wear_about_privacy_summary">Работает офлайн. Без телеметрии, аналитики и рекламы.</string>
+    <string name="wear_about_support_contact">Поддержка: %1$s</string>
+    <string name="wear_about_support_response">Ответ: по мере возможности, обычно в течение нескольких дней.</string>
+    <string name="wear_about_diagnostics">Экспорт диагностики</string>
+    <string name="wear_diag_privacy_notice">Ничего не отправляется автоматически. Пути и секреты скрыты ниже.</string>
+    <string name="wear_diag_file_info">%1$s (%2$d Б)</string>
+    <string name="wear_diag_save">Сохранить копию</string>
+    <string name="wear_diag_discard">Отменить</string>
+    <string name="wear_diag_saved">Диагностический архив сохранён локально.</string>
+    <string name="wear_diag_error">Не удалось подготовить диагностику.</string>
+</resources>

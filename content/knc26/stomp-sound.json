@@ -1,0 +1,18 @@
+{
+  "source": "src/audio/sounds.ts:playStompSound",
+  "kind": "synthesized-stomp",
+  "oscillator": "sine",
+  "repetitions": 2,
+  "intervalSeconds": 0.1,
+  "durationSeconds": 0.07,
+  "frequencyHz": {
+    "start": 150,
+    "end": 50,
+    "curve": "exponential"
+  },
+  "gain": {
+    "start": 0.2,
+    "end": 0.01,
+    "curve": "exponential"
+  }
+}

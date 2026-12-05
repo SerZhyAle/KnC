@@ -1,0 +1,21 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "applicationId": "com.sza.knc",
+  "coversFormFactors": ["phone", "tablet", "tv", "wear"],
+  "privacyPolicyUrl": "https://knc.sza.od.ua/privacy/",
+  "collectsData": false,
+  "sharesData": false,
+  "allowsAccountCreation": false,
+  "usesAdvertisingId": false,
+  "allowBackup": false,
+  "securityPractices": {
+    "dataEncryptedInTransit": "not-applicable-no-data-collected",
+    "userCanRequestDataDeletion": "not-applicable-no-data-collected-support-mail-deletes-within-90-days-on-request"
+  },
+  "manualUserInitiatedDiagnostics": {
+    "initiatedBy": "explicit-user-action-after-redacted-preview",
+    "collectedAutomatically": false,
+    "retentionDays": 90
+  }
+}

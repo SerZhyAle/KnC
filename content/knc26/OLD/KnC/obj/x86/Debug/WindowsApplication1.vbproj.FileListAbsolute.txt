@@ -1,0 +1,11 @@
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\ResolveAssemblyReference.cache
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\GenerateResource-ResGen.read.1.tlog
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\GenerateResource-ResGen.write.1.tlog
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\bin\Debug\KnC.exe
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\bin\Debug\KnC.pdb
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\bin\Debug\KnC.xml
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\KnC.Form1.resources
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\KnC.Resources.resources
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\KnC.exe
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\KnC.xml
+C:\Users\sza.ALEXHORSE\AppData\Local\Temporary Projects\WindowsApplication1\obj\x86\Debug\KnC.pdb

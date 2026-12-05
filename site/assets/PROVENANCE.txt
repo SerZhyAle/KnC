@@ -1,0 +1,4 @@
+Source: P:\Contracts\product-web-pages\reference\sza-kit.css (PAGE-STYLE 3.14)
+Bytes: 31992
+SHA-256: b784a1b0237a86aa554757abd249b12dba62773704f4e14e061864e281c550da
+Copied byte-for-byte without modification; marked -text in .gitattributes.

@@ -1,0 +1,22 @@
+{
+  "language": "en-us",
+  "ShortDescription": "Turn-based survival puzzle game preserved from the 1999 DOS original.",
+  "Description": "KnC: Kryvavitsa and the Monster is a turn-based survival puzzle game kept from the DOS original of 13 February 1999.\r\n\r\nGuide the Monster to the Exit while outmaneuvering Kryvavitsa and shuffled Shadows across growing square and fixed round boards in three visual modes.\r\n\r\nPrivacy and local-first operation:\r\n- Zero telemetry, zero analytics, zero ads, and zero network connections.\r\n- Progress and window placement stay locally in your profile folder.\r\n- Built-in pre-send diagnostic review lets you inspect redacted logs before saving or sharing.",
+  "Features": [
+    "Growing square and fixed round board game modes",
+    "Three visual themes: Classic, Kryvavitsa, and High Contrast",
+    "Keyboard and mouse controls, with F1 help and numbered markers in the game, Settings and diagnostic bundle dialog",
+    "Automatic local resume of your active game and window layout",
+    "Offline only with zero telemetry and optional redacted diagnostic export"
+  ],
+  "SearchTerms": [
+    "puzzle",
+    "turn based",
+    "survival",
+    "dos classic",
+    "strategy",
+    "board game",
+    "offline"
+  ],
+  "ReleaseNotes": "Initial Windows Store release of KnC: Kryvavitsa and the Monster with both board types, three visual modes, local save resume, privacy disclosures, and redacted diagnostic export."
+}

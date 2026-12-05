@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#162436">
+    <title>KnC: Kryvavitsa and the Monster</title>
+    <link rel="icon" type="image/svg+xml" href="knc-icon.svg">
+    <link rel="apple-touch-icon" href="knc-apple-touch.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main id="knc-root" class="knc-shell">
+        <header class="knc-header">
+            <div class="knc-brand">
+                <img class="knc-app-icon" src="knc-icon.svg" alt="" width="32" height="32">
+                <h1 id="knc-title" class="knc-title">KnC: Kryvavitsa and the Monster</h1>
+            </div>
+            <div class="knc-header-actions">
+                <button id="knc-btn-restart" data-help-anchor="restart" data-help-text="help_keys_restart" data-help-disabled="help_restart_disabled" type="button">Restart level</button>
+                <button id="knc-btn-new-game" data-help-anchor="new-game" data-help-text="help_keys_new_game" type="button">New game</button>
+                <button id="knc-rankings-open" type="button" hidden>Rankings</button>
+                <button id="knc-help-open" class="knc-help-button" type="button" aria-label="Help (F1)" title="Help (F1)"></button>
+                <button id="knc-about-open" data-help-anchor="about" data-help-text="help_about" type="button">About</button>
+            </div>
+        </header>
+
+        <section class="knc-controls" aria-label="Game options">
+            <label class="knc-field" for="knc-board-select">
+                <span id="knc-board-label">Board</span>
+                <select id="knc-board-select" data-help-anchor="board" data-help-text="game_help_board_type" data-help-label="board_label"></select>
+            </label>
+            <label class="knc-field" for="knc-mode-select">
+                <span id="knc-mode-label">Mode</span>
+                <select id="knc-mode-select" data-help-anchor="mode" data-help-text="game_help_visual_mode" data-help-label="mode_label"></select>
+            </label>
+            <label class="knc-field" for="knc-lang-select">
+                <span id="knc-lang-label">Language</span>
+                <select id="knc-lang-select" data-help-anchor="language" data-help-text="help_language" data-help-label="language_label"></select>
+            </label>
+        </section>
+
+        <section class="knc-hud" aria-live="polite">
+            <span id="knc-hud-board-type" data-help-anchor="board-type" data-help-text="game_help_board_type" class="knc-badge">Square board</span>
+            <span id="knc-hud-level" data-help-anchor="level" data-help-text="help_level" class="knc-stat">Level 1</span>
+            <span id="knc-hud-turns" data-help-anchor="turns" data-help-text="help_turns" class="knc-stat">Turns: 0</span>
+            <span id="knc-hud-score" data-help-anchor="score" data-help-text="help_score" class="knc-stat">Score: 0</span>
+        </section>
+
+        <div id="knc-notice-bar" class="knc-banner knc-banner-warn" role="status" hidden>
+            <span id="knc-notice-text"></span>
+            <button id="knc-notice-dismiss" data-help-anchor="dismiss-notice" data-help-text="help_notice" type="button">Dismiss</button>
+        </div>
+
+        <div id="knc-outcome-bar" class="knc-banner knc-banner-outcome" role="status" aria-live="polite" hidden>
+            <strong id="knc-outcome-text"></strong>
+            <div class="knc-banner-actions">
+                <button id="knc-outcome-primary" data-help-anchor="continue" data-help-text="help_keys_continue" type="button">Continue</button>
+                <button id="knc-outcome-secondary" data-help-anchor="outcome-new-game" data-help-text="help_keys_new_game" type="button" hidden>New game</button>
+            </div>
+        </div>
+
+        <div class="knc-stage">
+            <canvas id="knc-board-canvas" data-help-anchor="game-board" data-help-text="help_keys_move" data-help-label="game_board_content_description" tabindex="0" role="img" aria-label="Game board">
+                Your browser does not support HTML5 Canvas.
+            </canvas>
+        </div>
+
+        <section class="knc-pad" aria-label="Directional controls">
+            <div class="knc-pad-grid">
+                <button id="knc-btn-up" data-help-anchor="up" data-help-text="help_keys_move" data-help-disabled="help_move_disabled" class="knc-pad-btn knc-pad-up" type="button" aria-label="Move up">&#9650;</button>
+                <button id="knc-btn-left" data-help-anchor="left" data-help-text="help_keys_move" data-help-disabled="help_move_disabled" class="knc-pad-btn knc-pad-left" type="button" aria-label="Move left">&#9664;</button>
+                <button id="knc-btn-skip" data-help-anchor="skip" data-help-text="help_keys_skip" data-help-disabled="help_move_disabled" class="knc-pad-btn knc-pad-skip" type="button">Skip turn</button>
+                <button id="knc-btn-right" data-help-anchor="right" data-help-text="help_keys_move" data-help-disabled="help_move_disabled" class="knc-pad-btn knc-pad-right" type="button" aria-label="Move right">&#9654;</button>
+                <button id="knc-btn-down" data-help-anchor="down" data-help-text="help_keys_move" data-help-disabled="help_move_disabled" class="knc-pad-btn knc-pad-down" type="button" aria-label="Move down">&#9660;</button>
+            </div>
+        </section>
+
+        <footer class="knc-footer">
+            <p id="knc-status-line" data-help-anchor="status" data-help-text="help_status" data-help-label="help_status_label" class="knc-status-line"></p>
+        </footer>
+    </main>
+
+    <dialog id="knc-help-dialog" class="knc-help-layer" aria-labelledby="knc-help-title">
+        <div id="knc-help-panel" class="knc-dialog knc-help-panel">
+            <div class="knc-dialog-heading">
+                <div class="knc-help-heading">
+                    <img src="knc-help-mark.png" alt="KnC: Kryvavitsa and the Monster" width="64" height="64">
+                    <h2 id="knc-help-title">How to play</h2>
+                </div>
+                <button id="knc-help-close" type="button">Close</button>
+            </div>
+            <div id="knc-help-body" class="knc-dialog-body" tabindex="0"></div>
+            <div id="knc-help-answer" class="knc-help-answer" aria-live="polite" hidden>
+                <h3 id="knc-help-answer-title"></h3>
+                <p id="knc-help-answer-text"></p>
+            </div>
+            <button id="knc-help-overview" type="button" hidden>Overview</button>
+        </div>
+        <div id="knc-help-markers"></div>
+        <button id="knc-help-toggle" class="knc-help-button knc-help-toggle" type="button" aria-label="Close" hidden></button>
+    </dialog>
+
+    <dialog id="knc-about-dialog" class="knc-dialog" aria-labelledby="knc-about-title">
+        <div class="knc-dialog-heading">
+            <h2 id="knc-about-title">About</h2>
+            <button id="knc-about-help-open" class="knc-help-button" type="button" aria-label="Help (F1)" title="Help (F1)"></button>
+        </div>
+        <div class="knc-dialog-body">
+            <div class="knc-about-hero">
+                <img src="knc-icon.svg" alt="" width="48" height="48">
+                <div>
+                    <p id="knc-about-app-name" class="knc-about-name">KnC: Kryvavitsa and the Monster</p>
+                    <p id="knc-about-version" data-help-anchor="version" data-help-text="help_version" data-help-label="help_version_label" class="knc-muted"></p>
+                </div>
+            </div>
+            <p id="knc-about-description">Turn-based survival puzzle game based on the 1999 DOS original.</p>
+            <p id="knc-about-author" data-help-anchor="author" data-help-text="help_author" data-help-label="about_author_label">Author: Serhii Zhyhunenko - <a href="https://sza.od.ua" target="_blank" rel="noopener noreferrer">https://sza.od.ua</a></p>
+            <section class="knc-about-section" aria-labelledby="knc-about-companions-heading">
+                <h3 id="knc-about-companions-heading" data-help-anchor="editions" data-help-text="about_companions_text">Other versions</h3>
+                <p id="knc-about-companions-text"></p>
+            </section>
+            <section id="knc-about-support" class="knc-about-section" aria-labelledby="knc-about-support-heading">
+                <h3 id="knc-about-support-heading" data-help-anchor="support" data-help-text="about_privacy_summary">Privacy and support</h3>
+                <p id="knc-about-privacy-summary">Offline only. Zero telemetry, zero analytics, zero ads. Your game state stays locally in this browser.</p>
+                <p id="knc-about-support-contact"></p>
+                <p id="knc-about-support-response"></p>
+                <p id="knc-about-support-retention">Diagnostic bundles sent to support are kept up to 90 days and deleted on request.</p>
+                <p id="knc-about-live-links" hidden>
+                    <a id="knc-about-privacy-link" data-help-anchor="privacy" data-help-text="help_privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                    -
+                    <a id="knc-about-issues-link" data-help-anchor="issues" data-help-text="help_issues" target="_blank" rel="noopener noreferrer">Report a bug (GitHub Issues)</a>
+                </p>
+            </section>
+        </div>
+        <div class="knc-dialog-actions">
+            <button id="knc-diag-open" data-help-anchor="export" data-help-text="diag_privacy_notice" type="button">Export diagnostics</button>
+            <button id="knc-about-close" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <dialog id="knc-diag-dialog" class="knc-dialog" aria-labelledby="knc-diag-title">
+        <div class="knc-dialog-heading">
+            <h2 id="knc-diag-title">Diagnostic bundle</h2>
+            <button id="knc-diag-help-open" class="knc-help-button" type="button" aria-label="Help (F1)" title="Help (F1)"></button>
+        </div>
+        <div class="knc-dialog-body">
+            <p id="knc-diag-notice">Nothing is sent automatically. Paths and secrets are redacted below before you download or share.</p>
+            <p id="knc-diag-file-info" data-help-anchor="archive" data-help-text="help_archive" data-help-label="help_archive_label"></p>
+            <h3 id="knc-diag-entries-label">Included entries:</h3>
+            <ul id="knc-diag-entries" data-help-anchor="included" data-help-text="help_included" data-help-label="diag_entries_label"></ul>
+            <h3 id="knc-diag-preview-label">Redacted preview:</h3>
+            <pre id="knc-diag-preview" data-help-anchor="preview" data-help-text="help_preview" data-help-label="diag_preview_label" class="knc-diag-preview" tabindex="0"></pre>
+            <p id="knc-diag-status" class="knc-diag-status" role="status"></p>
+        </div>
+        <div class="knc-dialog-actions">
+            <button id="knc-diag-share" data-help-anchor="share" data-help-text="help_share" type="button">Download / Share ZIP</button>
+            <button id="knc-diag-copy" data-help-anchor="copy" data-help-text="help_copy" type="button">Copy JSON</button>
+            <a id="knc-diag-mailto" data-help-anchor="email" data-help-text="help_email" class="knc-link-button" hidden>Open email composer</a>
+            <button id="knc-diag-cancel" type="button">Cancel</button>
+        </div>
+    </dialog>
+
+    <dialog id="knc-confirm-dialog" class="knc-dialog knc-dialog-compact" aria-labelledby="knc-confirm-title">
+        <h2 id="knc-confirm-title">Confirm</h2>
+        <div class="knc-dialog-body">
+            <p id="knc-confirm-message"></p>
+        </div>
+        <div class="knc-dialog-actions">
+            <button id="knc-confirm-cancel" type="button">Cancel</button>
+            <button id="knc-confirm-accept" type="button" class="knc-btn-primary">Confirm</button>
+        </div>
+    </dialog>
+
+    <dialog id="knc-rankings-dialog" class="knc-dialog" aria-labelledby="knc-rankings-title">
+        <div class="knc-dialog-heading">
+            <h2 id="knc-rankings-title">Rankings</h2>
+        </div>
+        <div class="knc-dialog-body">
+            <p id="knc-rankings-scope"></p>
+            <p id="knc-rankings-season" hidden></p>
+            <p id="knc-rankings-guest" hidden></p>
+            <p id="knc-rankings-submission" hidden></p>
+            <p id="knc-rankings-status" role="status"></p>
+            <ul id="knc-rankings-list"></ul>
+        </div>
+        <div class="knc-dialog-actions">
+            <button id="knc-rankings-retry" type="button">Retry</button>
+            <button id="knc-rankings-delete" type="button">Delete my data</button>
+            <button id="knc-rankings-close" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <script src="web.js"></script>
+</body>
+</html>

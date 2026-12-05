@@ -1,0 +1,28 @@
+# winget singleton manifest template for KnC: Kryvavitsa and the Monster
+# Fill __VERSION__ and __SHA256__ from the published GitHub Release asset before PR submission.
+PackageIdentifier: SZA.KnC
+PackageVersion: __VERSION__
+PackageLocale: en-US
+Publisher: SZA
+PublisherUrl: https://sza.od.ua
+PublisherSupportUrl: https://github.com/SerZhyAle/knc/issues
+PrivacyUrl: https://knc.sza.od.ua/privacy/
+PackageName: KnC: Kryvavitsa and the Monster
+PackageUrl: https://knc.sza.od.ua
+License: MIT (project-owned code; historical KnC assets under their recorded terms)
+LicenseUrl: https://github.com/SerZhyAle/knc/blob/main/LICENSE
+ShortDescription: Turn-based survival puzzle game based on the 1999 DOS original.
+InstallationNotes: Windows SmartScreen guidance for unsigned portable builds: https://knc.sza.od.ua/install-trust/
+Moniker: knc
+ReleaseDate: __RELEASE_DATE__
+Installers:
+  - Architecture: x64
+    InstallerType: zip
+    NestedInstallerType: portable
+    NestedInstallerFiles:
+      - RelativeFilePath: KnC\KnC.exe
+        PortableCommandAlias: knc
+    InstallerUrl: https://github.com/SerZhyAle/knc/releases/download/desktop-v__VERSION__/KnC-__VERSION__-windows-x64.zip
+    InstallerSha256: __SHA256__
+ManifestType: singleton
+ManifestVersion: 1.6.0

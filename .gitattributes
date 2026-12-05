@@ -1,0 +1,22 @@
+# The identity manifest records byte hashes.
+content/svg/ic_app_game.svg text eol=lf
+assets/identity/identity-manifest.json text eol=lf
+**/knc_launcher.xml text eol=lf
+**/knc_identity_foreground.xml text eol=lf
+**/knc_identity_colors.xml text eol=lf
+android/src/main/res/drawable/tv_banner_knc.xml text eol=lf
+web/src/jsMain/resources/knc-icon.svg text eol=lf
+publishing/msix/listing/fixture-empty-export.csv -text
+publishing/winget/*.yaml text eol=crlf
+site/**/*.html text eol=lf
+site/**/*.css text eol=lf
+site/assets/sza-kit.css -text
+site/**/*.js text eol=lf
+site/**/*.json text eol=lf
+site/**/*.xml text eol=lf
+site/**/*.txt text eol=lf
+site/**/*.svg text eol=lf
+site/CNAME text eol=lf
+site/site.webmanifest text eol=lf
+tools/site/*.json text eol=lf
+tools/site/*.ps1 text eol=lf

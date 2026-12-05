@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - KnC: Kryvavitsa and the Monster</title>
+    <style>
+        body { font-family: system-ui, -apple-system, Segoe UI, sans-serif; line-height: 1.55; max-width: 760px; margin: 2rem auto; padding: 0 1rem; color: #1a1f24; background: #ffffff; }
+        h1, h2 { color: #102a43; }
+        table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+        th, td { border: 1px solid #d9e2ec; padding: 0.5rem 0.65rem; text-align: left; vertical-align: top; }
+        th { background: #f0f4f8; }
+        code { background: #f0f4f8; padding: 0.1rem 0.3rem; border-radius: 3px; }
+        footer { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid #d9e2ec; font-size: 0.92rem; color: #486581; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Privacy Policy - KnC: Kryvavitsa and the Monster</h1>
+    <p><strong>Effective and reconciled:</strong> 2026-12-04</p>
+    <p>KnC: Kryvavitsa and the Monster is a local-first turn-based survival puzzle game distributed for Android (phone, tablet, TV), Wear OS, Windows desktop, and web browsers.</p>
+
+    <h2>1. No telemetry, no tracking, no accounts</h2>
+    <ul>
+        <li>KnC collects <strong>no personal data</strong>, runs <strong>no analytics or crash telemetry</strong>, displays <strong>no ads</strong>, and requires <strong>no user account</strong>.</li>
+        <li>KnC does not generate or transmit any device, install, advertising, or session identifier.</li>
+        <li>Game state (current board, level, score, turns, visual mode, and Windows window position) is stored only locally on your device.</li>
+    </ul>
+
+    <h2>2. Local storage and platform permissions</h2>
+    <table>
+        <thead>
+            <tr><th>Edition</th><th>Local storage and capabilities</th><th>Cloud backup / network</th></tr>
+        </thead>
+        <tbody>
+            <tr><td>Android (<code>com.sza.knc</code>)</td><td>App-private DataStore for saved game state; temporary app-cache ZIP only when you export diagnostics.</td><td>No runtime permissions; <code>android:allowBackup="false"</code>; no background network access.</td></tr>
+            <tr><td>Wear OS (<code>com.sza.knc</code>)</td><td>App-private DataStore for saved game state; optional watch tile guarded by system <code>BIND_TILE_PROVIDER</code>.</td><td>Standalone watch app; <code>android:allowBackup="false"</code>; no background network access.</td></tr>
+            <tr><td>Windows Desktop (<code>SZA.KnC</code>)</td><td>Local profile file under <code>%APPDATA%\KnC\</code>. The Microsoft Store MSIX declares <code>runFullTrust</code> only to run the self-contained JVM desktop runtime and read/write that local save file.</td><td>No network sockets, no keylogging, no telemetry.</td></tr>
+            <tr><td>Web (<code>https://knc.sza.od.ua/play/</code>)</td><td>Browser local storage for game state and in-memory diagnostic ZIP generation on user request.</td><td>Static files served over HTTPS via GitHub Pages (which may log standard HTTP requests under GitHub's own policy). KnC loads zero third-party analytics or ad scripts.</td></tr>
+        </tbody>
+    </table>
+
+    <h2>3. External links and manual diagnostics</h2>
+    <ul>
+        <li>External links (author site, privacy policy, issue tracker, or support mail) open only when you click or tap them.</li>
+        <li>When you choose <strong>Export diagnostics</strong>, KnC builds a redacted diagnostic archive (removing local profile paths and any secret patterns) and shows you its file name, size, entry list, and preview before you decide to share, mail, or save it locally. Cancelling discards any temporary archive.</li>
+    </ul>
+
+    <h2>4. Support contact and retention</h2>
+    <ul>
+        <li><strong>Public bug reports:</strong> <a href="https://github.com/SerZhyAle/knc/issues">https://github.com/SerZhyAle/knc/issues</a></li>
+        <li><strong>Private support and diagnostic bundles:</strong> <a href="mailto:SZA@ukr.net">SZA@ukr.net</a></li>
+        <li><strong>Response expectation:</strong> Best-effort, usually within a few days.</li>
+        <li><strong>Retention and deletion:</strong> Diagnostic bundles sent to support are kept for at most 90 days for troubleshooting and deleted sooner upon request to <a href="mailto:SZA@ukr.net">SZA@ukr.net</a>.</li>
+    </ul>
+
+    <h2>5. Future online leaderboard</h2>
+    <p>This version operates strictly offline. If a future release enables the optional online leaderboard, this privacy policy and every store Data safety declaration will be updated in that same release before online features are activated.</p>
+</main>
+<footer>
+    <p>KnC: Kryvavitsa and the Monster - <a href="https://knc.sza.od.ua">https://knc.sza.od.ua</a> - Support: <a href="mailto:SZA@ukr.net">SZA@ukr.net</a></p>
+</footer>
+</body>
+</html>

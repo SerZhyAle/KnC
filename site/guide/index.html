@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f0a">
+  <title>How to play - KnC: Kryvavitsa and the Monster</title>
+  <meta name="description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <link rel="canonical" href="https://knc.sza.od.ua/guide/">
+  <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/guide/">
+  <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/guide/">
+  <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:title" content="How to play - KnC: Kryvavitsa and the Monster">
+  <meta property="og:description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <meta property="og:url" content="https://knc.sza.od.ua/guide/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KnC: Kryvavitsa and the Monster game preview card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to play - KnC: Kryvavitsa and the Monster">
+  <meta name="twitter:description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+(function(){try{
+  var h=document.documentElement;
+  var t=localStorage.getItem('sza-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  h.setAttribute('data-theme',t);
+  h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
+}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/assets/sza-kit.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to play - KnC: Kryvavitsa and the Monster","description":"Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.","url":"https://knc.sza.od.ua/guide/","inLanguage":"en","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<header class="site-header">
+  <a class="brand" href="/">KnC<span class="dot">.</span></a>
+  <nav class="header-nav" aria-label="Site navigation">
+    <a class="header-link" href="/guide/" aria-current="page">Guide</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" data-href="/ru/guide/" aria-pressed="false">RU</button><button type="button" data-lang="en" data-href="/guide/" aria-pressed="true">EN</button><button type="button" data-lang="ua" data-href="/uk/guide/" aria-pressed="false">UA</button>
+  </div>
+  <button type="button" class="theme-btn" id="themeBtn" data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
+    <a class="btn btn-primary" href="/#get"><span>Play / Get</span></a>
+</header>
+<main class="container">
+  <section class="hero">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span>How to play KnC</span>
+  </nav>
+    <p class="kicker">Player guide</p>
+    <h1>How to play KnC</h1>
+    <p class="lead">Objective, board modes, turn resolution, and controls across every platform.</p>
+  </section>
+  <section class="section" id="objective" aria-labelledby="h-objective">
+    <div class="section-head"><h2 id="h-objective">Objective and pieces</h2></div>
+    <p>Move the Monster onto the green Exit tile to clear the level. Each step advances one turn. Kryvavitsa is lethal on contact, walls block movement, and shuffled Shadows patrol the board after every turn.</p>
+    <p>You can pass a turn in place (Skip turn / Space) to let Shadows shift without stepping into danger.</p>
+  </section>
+  <section class="section" id="boards" aria-labelledby="h-boards">
+    <div class="section-head"><h2 id="h-boards">Two board types</h2></div>
+    <p>SQUARE_GROWING expands the grid as you progress through levels, testing long-range routing and escape timing.</p>
+    <p>ROUND_FIXED keeps a circular coordinate grid designed for round Wear OS watches and available on every client for quick tactical sessions.</p>
+  </section>
+  <section class="section" id="controls" aria-labelledby="h-controls">
+    <div class="section-head"><h2 id="h-controls">Controls and built-in help by platform</h2></div>
+
+    <ul class="prose-list">
+      <li>Android (phone, tablet, TV): tap directional pads or swipe on the board, use D-pad on TV, open Help with F1 or the Help button in the game, About, either picker or the diagnostic bundle dialog.</li>
+      <li>Wear OS: swipe on the board to move, tap Skip turn on the right to pass, press and hold the board for the menu, tap Back or swipe right from the left edge to exit, and open Rules from the game menu, either picker or About.</li>
+      <li>Windows desktop: move with arrow keys, WASD, or a mouse click. Press Space to skip a turn. In the game, Settings or the diagnostic bundle dialog, press F1 or click the Help button.</li>
+      <li>Web browser (/play/): move with arrow keys, WASD, a tap, or the on-screen pad. Press F1 or click the Help button in the game, About, or the diagnostic bundle dialog.</li>
+      <li>On Android, Windows and the web, choose a numbered marker to see what the control does.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/guide/">How to play</a>
+      <a href="/history/">History (1999-2026)</a>
+      <a href="/whats-new/">What&#39;s new</a>
+      <a href="/install-trust/">Windows install trust</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/support/">Support</a>
+    </nav>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Author: <a href="https://sza.od.ua">Serhii Zhyhunenko</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+    </div>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="Scroll to top" title="Scroll to top"><span class="gi gi-top" aria-hidden="true"></span></button>
+<span class="sr" role="status" aria-live="polite" id="status"></span>
+<script src="/assets/site.js"></script>
+</body>
+</html>

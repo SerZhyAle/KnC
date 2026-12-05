@@ -1,0 +1,35 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "publicName": "KnC: Kryvavitsa and the Monster",
+  "homepage": "https://knc.sza.od.ua",
+  "repository": "SerZhyAle/knc",
+  "tagline": "Fast turn-based survival puzzle from 1999 across Android, Wear OS, Windows, and web.",
+  "githubDescription": "Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows desktop, and web browsers (Kotlin Multiplatform, zero telemetry).",
+  "githubTopics": [
+    "puzzle-game",
+    "turn-based",
+    "survival-puzzle",
+    "kotlin-multiplatform",
+    "android",
+    "wear-os",
+    "compose-desktop",
+    "kotlin-js",
+    "offline-first",
+    "retro-game"
+  ],
+  "socialCards": {
+    "ogImage": "site/assets/social-card.png",
+    "ogDimensions": "1200x630",
+    "githubSocialPreview": "publishing/promotion/github-social-preview.png",
+    "githubDimensions": "1280x640"
+  },
+  "audience": "Everyday players looking for a fast, deterministic offline turn-based puzzle game on phone, watch, Windows PC, or browser without ads or tracking.",
+  "category": "Turn-based survival puzzle game",
+  "pillars": [
+    "Two deterministic board modes (SQUARE_GROWING and ROUND_FIXED) on one shared Kotlin Multiplatform core",
+    "Three visual modes (Original 1999 DOS, Windows 2003 animated GIFs, Color SVG) preserving 27 years of assets",
+    "Thirteen UI languages with built-in rules on Android, Wear OS, Windows desktop, and browser (/play/)",
+    "Offline-first zero telemetry, zero ads, and redacted pre-send diagnostic export"
+  ]
+}

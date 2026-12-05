@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KnC" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/knc_primary</item>
+        <item name="colorOnPrimary">@color/knc_on_primary</item>
+        <item name="colorSecondary">@color/knc_secondary</item>
+        <item name="colorSurface">@color/knc_surface</item>
+        <item name="colorOnSurface">@color/knc_on_surface</item>
+        <item name="android:windowBackground">@color/knc_surface</item>
+        <item name="android:statusBarColor">@color/knc_surface</item>
+        <item name="android:navigationBarColor">@color/knc_surface</item>
+    </style>
+</resources>

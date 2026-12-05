@@ -1,0 +1,60 @@
+/* KnC page-layer stylesheet extending byte-identical sza-kit.css (PAGE-STYLE 3.14).
+   Never sets max-width on containers or text wrappers and never alters --wide. */
+
+.header-nav{display:inline-flex;align-items:center;gap:var(--ui-gap);flex-wrap:wrap}
+.header-link{display:inline-flex;align-items:center;min-height:var(--ui-target);padding:0 calc(6px*var(--ui-scale));
+  font-family:var(--font-heading);font-weight:700;font-size:var(--ui-font);color:var(--text-2);border-radius:var(--ui-radius)}
+.header-link:hover,.header-link[aria-current="page"]{color:var(--acc-strong)}
+
+.section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:1.1rem}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800}
+.section-intro{color:var(--text-2);margin-bottom:1.15rem}
+
+.card h3{font-size:1.06rem;font-weight:800;margin-bottom:.45rem;color:var(--text)}
+.card p,.card li{color:var(--text-2);font-size:.94rem}
+.card ul{padding-inline-start:1.15rem;display:grid;gap:.35rem;margin-top:.4rem}
+
+.proof-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:1rem;margin:1rem 0 1.4rem}
+.proof-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.1rem 1.2rem}
+.proof-card .kicker{margin-bottom:.35rem}
+.proof-card strong{display:block;font-family:var(--font-heading);font-size:1.02rem;margin-bottom:.25rem;color:var(--text)}
+.proof-card p{color:var(--text-2);font-size:.9rem}
+
+.get .channels{margin-top:.2rem}
+.get-meta{color:var(--muted);font-size:.86rem}
+.trust-inline{color:var(--text-2);font-size:.9rem}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);margin:1rem 0}
+.data-table{width:100%;border-collapse:collapse;font-size:.92rem}
+.data-table th,.data-table td{padding:.7rem .9rem;text-align:start;border-bottom:1px solid var(--border);vertical-align:top}
+.data-table th{background:var(--bg-2);font-family:var(--font-heading);font-weight:700;color:var(--text)}
+.data-table tr:last-child td{border-bottom:0}
+.data-table code{font-size:.86em;background:var(--bg-3);padding:.1em .35em;border-radius:4px}
+
+.timeline{display:grid;gap:1rem;margin:1rem 0}
+.milestone{background:var(--card);border:1px solid var(--border);border-inline-start:3px solid var(--acc);
+  border-radius:var(--radius-sm);padding:1.05rem 1.2rem}
+.milestone-date{font-family:var(--font-heading);font-size:.76rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
+.milestone h2,.milestone h3{font-size:1.08rem;margin:.25rem 0 .4rem}
+.milestone p{color:var(--text-2);font-size:.94rem}
+
+.trust-quote{background:var(--bg-2);border:1px solid var(--border);border-inline-start:3px solid var(--gold);
+  border-radius:var(--radius-sm);padding:1rem 1.2rem;margin:.8rem 0 1.2rem;font-family:var(--font-heading);font-weight:700;color:var(--text)}
+.trust-quote small{display:block;font-family:var(--font-body);font-weight:400;color:var(--muted);margin-top:.25rem}
+
+.prose-list{padding-inline-start:1.25rem;display:grid;gap:.45rem;margin:.6rem 0 1rem;color:var(--text-2)}
+.prose-list strong{color:var(--text)}
+
+.breadcrumbs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:.9rem}
+.breadcrumbs a{color:var(--text-2)}
+.breadcrumbs a:hover{color:var(--acc-strong)}
+
+.footer-links{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;margin-bottom:1.1rem;font-size:.88rem}
+.footer-links a{color:var(--text-2)}
+.footer-links a:hover{color:var(--acc-strong)}
+.footer-section-title{font-family:var(--font-heading);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+
+.release-entry{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.2rem 1.35rem;margin-bottom:1rem}
+.release-entry h2{font-size:1.15rem;margin-bottom:.5rem}
+.release-entry h3{font-size:.94rem;color:var(--acc-strong);margin:.8rem 0 .35rem}
+.release-entry ul{padding-inline-start:1.2rem;display:grid;gap:.35rem;color:var(--text-2);font-size:.93rem}

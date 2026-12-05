@@ -1,0 +1,798 @@
+{
+  "origin": "https://github.com/SerZhyAle/knc_26",
+  "rights": "Owner confirmed ownership and transfer on 2026-11-28; no predecessor licence was supplied.",
+  "sourceReadme": "README.md#history",
+  "soundSource": "src/audio/sounds.ts:playStompSound",
+  "files": [
+    {
+      "source": "OLD/K&C/.~lock.K&C.DOC#",
+      "destination": "knc26/OLD/K&C/.~lock.K&C.DOC#",
+      "sha256": "2be91c8044a8039ce80ef400c72996b8dbeb5390acc82c1858a774761df49450"
+    },
+    {
+      "source": "OLD/K&C/dosbox.conf",
+      "destination": "knc26/OLD/K&C/dosbox.conf",
+      "sha256": "ee840c5f78a3a6eb652fcca4e9f72b8314766c0906a9112a95039201e441df66"
+    },
+    {
+      "source": "OLD/K&C/K&C.DOC",
+      "destination": "knc26/OLD/K&C/K&C.DOC",
+      "sha256": "200ee4423f4ee6fda8df2de56e770550e50de185b67377f32af1232e38af118c"
+    },
+    {
+      "source": "OLD/K&C/K&C.EXE",
+      "destination": "knc26/OLD/K&C/K&C.EXE",
+      "sha256": "304db5516dbd253cdeac1cd732aa1ebde91a61f15da3c46d8e4d6f3cbcd5efc1"
+    },
+    {
+      "source": "OLD/K&C/K&C.K&C",
+      "destination": "knc26/OLD/K&C/K&C.K&C",
+      "sha256": "7f60e221e4841f1436e3858bffb87c62003cedb06bab5e1c134f6363644e325b"
+    },
+    {
+      "source": "OLD/K&C/k&c_000.avi",
+      "destination": "knc26/OLD/K&C/k&c_000.avi",
+      "sha256": "5689a626a5cc3160770fdf7600e97a506b65b9f87e2f4befa368fa87a4e35e3a"
+    },
+    {
+      "source": "OLD/K&C/k&c_001.avi",
+      "destination": "knc26/OLD/K&C/k&c_001.avi",
+      "sha256": "458accc521478b1daa2cc89adb0f1a56e9eb2cfec645823ccfc4dae85e02683b"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.exe",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.exe",
+      "sha256": "56cc1ccd9805c5f9ff4bc729c7eb5e0718b42b09638bc1f09b4d9c70761fb217"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.exe.CodeAnalysisLog.xml",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.exe.CodeAnalysisLog.xml",
+      "sha256": "d1445512bf3294b95b443067074806b57cd5df72931bfe1e4646015ca34533a9"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.exe.lastcodeanalysissucceeded",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.exe.lastcodeanalysissucceeded",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.pdb",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.pdb",
+      "sha256": "b3b7a73e219b9e48e33b5e128ae2e39684ee2b7af360db38b617d405df2a8b57"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.vshost.exe",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.vshost.exe",
+      "sha256": "3df9103075345e3f85d58efe8f420bf49338415f293e009deab150b2c7e5e94a"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/KnC.xml",
+      "destination": "knc26/OLD/KnC/bin/Debug/KnC.xml",
+      "sha256": "f6f6b021dd0cd282423eb55b4d5280eb9b76afa951de7192541fdb10155cee66"
+    },
+    {
+      "source": "OLD/KnC/bin/Debug/WindowsApplication1.vshost.exe.manifest",
+      "destination": "knc26/OLD/KnC/bin/Debug/WindowsApplication1.vshost.exe.manifest",
+      "sha256": "c0085eb467d2fc9c9f395047e057183b3cd1503a4087d0db565161c13527a76f"
+    },
+    {
+      "source": "OLD/KnC/bin/Release/KnC.exe",
+      "destination": "knc26/OLD/KnC/bin/Release/KnC.exe",
+      "sha256": "56cc1ccd9805c5f9ff4bc729c7eb5e0718b42b09638bc1f09b4d9c70761fb217"
+    },
+    {
+      "source": "OLD/KnC/bin/Release/NETCFv2.wce5.armv4i.cab",
+      "destination": "knc26/OLD/KnC/bin/Release/NETCFv2.wce5.armv4i.cab",
+      "sha256": "37a2fa9e1f70fa2783ed059ffc602f27ceb32d09f70a4ee153cd9322da91eadb"
+    },
+    {
+      "source": "OLD/KnC/bin/Release/NETCFv2.wm.armv4i.cab",
+      "destination": "knc26/OLD/KnC/bin/Release/NETCFv2.wm.armv4i.cab",
+      "sha256": "86a146134edf83001645f685b5edf30ade63eb3de8c59fe617e9837f90be1450"
+    },
+    {
+      "source": "OLD/KnC/Form1.Designer.vb",
+      "destination": "knc26/OLD/KnC/Form1.Designer.vb",
+      "sha256": "b8fc61defb9872fe0210816d9e4bc6ca0f7a2a2de696f4049d5e80e0898439a9"
+    },
+    {
+      "source": "OLD/KnC/Form1.resx",
+      "destination": "knc26/OLD/KnC/Form1.resx",
+      "sha256": "7263987e93baf4088e047f82d73a78d628e18bed376a1dad0797a8b87d64b068"
+    },
+    {
+      "source": "OLD/KnC/Form1.vb",
+      "destination": "knc26/OLD/KnC/Form1.vb",
+      "sha256": "6039cecce4a271ba591ec93b54234514c63c7737cdb4a326599fd054cbea3266"
+    },
+    {
+      "source": "OLD/KnC/KNC.ICO",
+      "destination": "knc26/OLD/KnC/KNC.ICO",
+      "sha256": "0d77384ce193361d01cbbce16e4aa7c138cc7ecb1f471d1b14cc0289dab6d681"
+    },
+    {
+      "source": "OLD/KnC/KnC.vbproj",
+      "destination": "knc26/OLD/KnC/KnC.vbproj",
+      "sha256": "28a8831c42f39f36e212004599ddd629898aae11620efa55af76fcb6f0477bab"
+    },
+    {
+      "source": "OLD/KnC/KnC.vbproj.user",
+      "destination": "knc26/OLD/KnC/KnC.vbproj.user",
+      "sha256": "43079ffbee6f18e9dce87b6ddd0eac59b02aaa604a78fda9a4d62500e98b535d"
+    },
+    {
+      "source": "OLD/KnC/My Project/Application.Designer.vb",
+      "destination": "knc26/OLD/KnC/My Project/Application.Designer.vb",
+      "sha256": "9ed42e7e6b267840688c96a4732b9afb8292a95df0ccadc1466cc8216dc805a1"
+    },
+    {
+      "source": "OLD/KnC/My Project/Application.myapp",
+      "destination": "knc26/OLD/KnC/My Project/Application.myapp",
+      "sha256": "d0b7a2819d990553936e97356d5f76e83e584deb52f210f5326f43f0ba380402"
+    },
+    {
+      "source": "OLD/KnC/My Project/AssemblyInfo.vb",
+      "destination": "knc26/OLD/KnC/My Project/AssemblyInfo.vb",
+      "sha256": "f7396f4e10060ffb9be3ee7ca8cd56ed7f54d410b3d2dd2d7a94813909517bbc"
+    },
+    {
+      "source": "OLD/KnC/My Project/Resources.Designer.vb",
+      "destination": "knc26/OLD/KnC/My Project/Resources.Designer.vb",
+      "sha256": "94b7c9a2676eb362c08e1f40529a9a66b9514a58e41f1697945d5d440541adb6"
+    },
+    {
+      "source": "OLD/KnC/My Project/Resources.resx",
+      "destination": "knc26/OLD/KnC/My Project/Resources.resx",
+      "sha256": "66b5ebd1b0fc73f041ba669ce2184f6f471d5e3524efa34ca31233e9f5395262"
+    },
+    {
+      "source": "OLD/KnC/My Project/Settings.Designer.vb",
+      "destination": "knc26/OLD/KnC/My Project/Settings.Designer.vb",
+      "sha256": "009931fd54a8832dec7c8939a732ac7330d092ab44f0230b8905994444b6c2ab"
+    },
+    {
+      "source": "OLD/KnC/My Project/Settings.settings",
+      "destination": "knc26/OLD/KnC/My Project/Settings.settings",
+      "sha256": "aee1c3cda12a474a7a8ead292418eb734cde3c4a74a4977e0bb0ed160613a1eb"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/DesignTimeResolveAssemblyReferencesInput.cache",
+      "sha256": "b78c4dfd20830fa66f74b217ca3e554464e31c5768ccd8611bcb14a93be43f10"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/GenerateResource-ResGen.read.1.tlog",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/GenerateResource-ResGen.read.1.tlog",
+      "sha256": "849de5ba0b4c43e22298d6d9a0d4d649ef04cbade08642fc916f6797e484ba4d"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/GenerateResource-ResGen.write.1.tlog",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/GenerateResource-ResGen.write.1.tlog",
+      "sha256": "ebb7bd01e9cff41261880498878d101f0fbaba3dec722cf2360be7797b14e8b8"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.exe",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.exe",
+      "sha256": "56cc1ccd9805c5f9ff4bc729c7eb5e0718b42b09638bc1f09b4d9c70761fb217"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.Form1.resources",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.Form1.resources",
+      "sha256": "a3237a994521c1904b0367691fdafc8b4b309371b845157bd149f27b53849d76"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.pdb",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.pdb",
+      "sha256": "b3b7a73e219b9e48e33b5e128ae2e39684ee2b7af360db38b617d405df2a8b57"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.Resources.resources",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.Resources.resources",
+      "sha256": "a3237a994521c1904b0367691fdafc8b4b309371b845157bd149f27b53849d76"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.vbproj.FileListAbsolute.txt",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.vbproj.FileListAbsolute.txt",
+      "sha256": "ca2357fa24c1e338f56dca332422e287ff2137a73eea8906ac1088ee630526d9"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/KnC.xml",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/KnC.xml",
+      "sha256": "f6f6b021dd0cd282423eb55b4d5280eb9b76afa951de7192541fdb10155cee66"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/TempPE/My Project.Resources.Designer.vb.dll",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/TempPE/My Project.Resources.Designer.vb.dll",
+      "sha256": "dd8cba040d839137fa76c7d6d822285bb5eecab88f5e11d5b9a8a2537e3cf6ea"
+    },
+    {
+      "source": "OLD/KnC/obj/x86/Debug/WindowsApplication1.vbproj.FileListAbsolute.txt",
+      "destination": "knc26/OLD/KnC/obj/x86/Debug/WindowsApplication1.vbproj.FileListAbsolute.txt",
+      "sha256": "e768d9746ac10219bccb87ef4c62ca2b2d967007e2520bccb253a0d1c4652db7"
+    },
+    {
+      "source": "OLD/KnC.DAt",
+      "destination": "knc26/OLD/KnC.DAt",
+      "sha256": "5cb0ba233018660156ca5d40bf8aa792b2a2ecaeafb5cfa746e9db32c2e2e4e2"
+    },
+    {
+      "source": "OLD/KnC.exe",
+      "destination": "knc26/OLD/KnC.exe",
+      "sha256": "4124247e5b958cd1a43636be14bc4d0bba1e27ff6f9b60aca688a37811d1f197"
+    },
+    {
+      "source": "OLD/KnC.sln",
+      "destination": "knc26/OLD/KnC.sln",
+      "sha256": "ccf647ea4932faf820636c37f909a22c56f2f461c4b484d666e6224c634d7db1"
+    },
+    {
+      "source": "OLD/KnC.suo",
+      "destination": "knc26/OLD/KnC.suo",
+      "sha256": "20024ad4fe1b7dd00f532b6bdefd4ee2bd42d11e919ceca926210912b846398b"
+    },
+    {
+      "source": "OLD/KNC3/ENG.LNG",
+      "destination": "knc26/OLD/KNC3/ENG.LNG",
+      "sha256": "fa6b177a8f2397ba35d4ea79a796c0385922848afa93c2ed7ac54c8504f281a0"
+    },
+    {
+      "source": "OLD/KNC3/F1.FRM",
+      "destination": "knc26/OLD/KNC3/F1.FRM",
+      "sha256": "e55b48164ab7853c8f7e09358f71aeceebac35e7181d5b010c31bdb711a494cb"
+    },
+    {
+      "source": "OLD/KNC3/F1.FRX",
+      "destination": "knc26/OLD/KNC3/F1.FRX",
+      "sha256": "b229602cbc2713e417951597681e5221bd188e38c679235cb5dc6173bd6554c2"
+    },
+    {
+      "source": "OLD/KNC3/F2.FRM",
+      "destination": "knc26/OLD/KNC3/F2.FRM",
+      "sha256": "843e8c2bfce5f4d041112fac7a103e41b1818267ab568da7fa6eeef266fdb115"
+    },
+    {
+      "source": "OLD/KNC3/KNC3.BAS",
+      "destination": "knc26/OLD/KNC3/KNC3.BAS",
+      "sha256": "69b725061d812a965fb2d3d6f5f748627929f47473b392c3636a32cff65546f0"
+    },
+    {
+      "source": "OLD/KNC3/KNC3.EXE",
+      "destination": "knc26/OLD/KNC3/KNC3.EXE",
+      "sha256": "582fce5702912cce06248f4c5ff583a06c45eb9131ff498d462a036b49315833"
+    },
+    {
+      "source": "OLD/KNC3/KNC3.VBP",
+      "destination": "knc26/OLD/KNC3/KNC3.VBP",
+      "sha256": "1bf074acd5ee252685fdc43a23dc5a6fdfe5dbf69dae4013075eb0cdb9e7194c"
+    },
+    {
+      "source": "OLD/KNC3/KNC3.VBW",
+      "destination": "knc26/OLD/KNC3/KNC3.VBW",
+      "sha256": "41f490bd08b986f8d9b4576466b17577bd03cca14771bb8ac2b6605ec02ee623"
+    },
+    {
+      "source": "OLD/KNC3/MSSCCPRJ.SCC",
+      "destination": "knc26/OLD/KNC3/MSSCCPRJ.SCC",
+      "sha256": "380c312b150d1fb726696d076ed69b655fbf6e2eeab65cb02d0fe5bc6d05e2d6"
+    },
+    {
+      "source": "OLD/KNC3/RUS.LNG",
+      "destination": "knc26/OLD/KNC3/RUS.LNG",
+      "sha256": "01de270b2c39c22d818568145e530191ff42d48975d16f5777648633fff32c60"
+    },
+    {
+      "source": "OLD/KNC3/UN.BAS",
+      "destination": "knc26/OLD/KNC3/UN.BAS",
+      "sha256": "4691f96b294f4fabbcd0b259280db01ac1af65767f10b0404cd9a15c5246bbdd"
+    },
+    {
+      "source": "OLD/KNC3/UN.FRM",
+      "destination": "knc26/OLD/KNC3/UN.FRM",
+      "sha256": "c7b0a6091a39666615550ec0c08d67179d0d4fb86081b0bcf3db770f13d14689"
+    },
+    {
+      "source": "OLD/KnC_NEW/1.LST",
+      "destination": "knc26/OLD/KnC_NEW/1.LST",
+      "sha256": "d8c1141f505a7dc0edce570aa2230dc2557112ec21bd1c4efed16e2777ee1a91"
+    },
+    {
+      "source": "OLD/KnC_NEW/DISK1.ZIP",
+      "destination": "knc26/OLD/KnC_NEW/DISK1.ZIP",
+      "sha256": "0cf8c170b95cd53aa559f87ce362576d67b1ec58fe98126c49a165bd8fecee5a"
+    },
+    {
+      "source": "OLD/KnC_NEW/DISK2.ZIP",
+      "destination": "knc26/OLD/KnC_NEW/DISK2.ZIP",
+      "sha256": "46c7c6f6da7254eb1b2ea7fcbb283c6ba445c30466940d4b5949c3b6083692b4"
+    },
+    {
+      "source": "OLD/KnC_NEW/DISK3.ZIP",
+      "destination": "knc26/OLD/KnC_NEW/DISK3.ZIP",
+      "sha256": "e67f814e59870be3f4d20cb212a6cfa43f45c26ec6b66843a455e407f164acb4"
+    },
+    {
+      "source": "OLD/KnC_NEW/DISK4.ZIP",
+      "destination": "knc26/OLD/KnC_NEW/DISK4.ZIP",
+      "sha256": "300a575f48bf644dc07879400cda41d8437e7a98e395492abb7c36f2263a02d9"
+    },
+    {
+      "source": "OLD/KnC_NEW/EXIT.GIF",
+      "destination": "knc26/OLD/KnC_NEW/EXIT.GIF",
+      "sha256": "3799064cc5ae9ff328310b80e443c023acdddedf45a7e1061b495e2ea9746437"
+    },
+    {
+      "source": "OLD/KnC_NEW/FILL.BAT",
+      "destination": "knc26/OLD/KnC_NEW/FILL.BAT",
+      "sha256": "bc972eecc639fab6f61b2a836d5401302e863c4c43bd30df371100a3137c455a"
+    },
+    {
+      "source": "OLD/KnC_NEW/FILL.EXE",
+      "destination": "knc26/OLD/KnC_NEW/FILL.EXE",
+      "sha256": "75172108a9e18780bb48e0e65ac75a5f6573fdacb759eea5a0900f8ee76548d7"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1.frm",
+      "destination": "knc26/OLD/KnC_NEW/Form1.frm",
+      "sha256": "a383f7b9934975fde716c89c5cba9700d1003297a5ce25987e3c787f565ab69a"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1.frx",
+      "destination": "knc26/OLD/KnC_NEW/Form1.frx",
+      "sha256": "f568d338f17693f286a172a65809a281e0a94b86892b0f6973489e08258f0be8"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1_2.frm",
+      "destination": "knc26/OLD/KnC_NEW/Form1_2.frm",
+      "sha256": "666e1bdbdb28e5c2bc868eae4c79d015158a9afa9ea79a4b012cca30ef5e5ccf"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1_2.frx",
+      "destination": "knc26/OLD/KnC_NEW/Form1_2.frx",
+      "sha256": "4facafa5d98cb840f111bbda06d51ee49191716533d31b7d5957fb3080c237e7"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1cost.frm",
+      "destination": "knc26/OLD/KnC_NEW/Form1cost.frm",
+      "sha256": "0e42046d841eba682ef2e35f32975d96cbd3b0b92c564e1a4d51d2ca323423ee"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form1cost.frx",
+      "destination": "knc26/OLD/KnC_NEW/Form1cost.frx",
+      "sha256": "4facafa5d98cb840f111bbda06d51ee49191716533d31b7d5957fb3080c237e7"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form_knclite.frm",
+      "destination": "knc26/OLD/KnC_NEW/Form_knclite.frm",
+      "sha256": "2f92e49c02ec72394e6822845fe9a1494b6f5ad6e4218c3359bcba65954d9291"
+    },
+    {
+      "source": "OLD/KnC_NEW/Form_knclite.frx",
+      "destination": "knc26/OLD/KnC_NEW/Form_knclite.frx",
+      "sha256": "a254f3fc579e4ee26d65cb4b6bb5afe8537fda1bcf1fad62c5e5bd37f2df82d5"
+    },
+    {
+      "source": "OLD/KnC_NEW/KnC.exe",
+      "destination": "knc26/OLD/KnC_NEW/KnC.exe",
+      "sha256": "d17f17ca4d6c98005c69417e87bafbcc42dbb6bfa722b3e46f0501cfd3363823"
+    },
+    {
+      "source": "OLD/KnC_NEW/KNC.ICO",
+      "destination": "knc26/OLD/KnC_NEW/KNC.ICO",
+      "sha256": "0d77384ce193361d01cbbce16e4aa7c138cc7ecb1f471d1b14cc0289dab6d681"
+    },
+    {
+      "source": "OLD/KnC_NEW/KnC_TAK.exe",
+      "destination": "knc26/OLD/KnC_NEW/KnC_TAK.exe",
+      "sha256": "962cf4cda22031805b2c5e355c7360717259760b1452b5d3c24e48037f13b1cb"
+    },
+    {
+      "source": "OLD/KnC_NEW/KnCLite.exe",
+      "destination": "knc26/OLD/KnC_NEW/KnCLite.exe",
+      "sha256": "4961c3678a42ae2a7b332cda347351c7a36dc646b5c8e10268baa2bdaf37c803"
+    },
+    {
+      "source": "OLD/KnC_NEW/LENA.GIF",
+      "destination": "knc26/OLD/KnC_NEW/LENA.GIF",
+      "sha256": "561084a95347c453b5828d60a50bd7ac3fa49bef338d68d517f9c21bde5fb722"
+    },
+    {
+      "source": "OLD/KnC_NEW/LENA2.GIF",
+      "destination": "knc26/OLD/KnC_NEW/LENA2.GIF",
+      "sha256": "62f09864ed55ee1431e46a4f0fd1170536fa5b621f0c109ceab64b1655ec7a75"
+    },
+    {
+      "source": "OLD/KnC_NEW/LENA3.GIF",
+      "destination": "knc26/OLD/KnC_NEW/LENA3.GIF",
+      "sha256": "753951a78afb140442fc6666428a159b0c304be7ac84866bb4673fb99a0bb383"
+    },
+    {
+      "source": "OLD/KnC_NEW/LENA4.GIF",
+      "destination": "knc26/OLD/KnC_NEW/LENA4.GIF",
+      "sha256": "9776bba751b88aabb7dc080b24b15e15a85019be1af653de7af21bcb934ce078"
+    },
+    {
+      "source": "OLD/KnC_NEW/LENA5.GIF",
+      "destination": "knc26/OLD/KnC_NEW/LENA5.GIF",
+      "sha256": "3dd8902ccaeb206281d353202fab238028b98422657d7dff46b8f68812370714"
+    },
+    {
+      "source": "OLD/KnC_NEW/LITE/Form1.frm",
+      "destination": "knc26/OLD/KnC_NEW/LITE/Form1.frm",
+      "sha256": "dbdbef188d34a7be25c11ce2f47f39f64118e42a597e86a0ce6880890989e30b"
+    },
+    {
+      "source": "OLD/KnC_NEW/LITE/Form1.frx",
+      "destination": "knc26/OLD/KnC_NEW/LITE/Form1.frx",
+      "sha256": "a254f3fc579e4ee26d65cb4b6bb5afe8537fda1bcf1fad62c5e5bd37f2df82d5"
+    },
+    {
+      "source": "OLD/KnC_NEW/LITE/Project_lite.vbp",
+      "destination": "knc26/OLD/KnC_NEW/LITE/Project_lite.vbp",
+      "sha256": "75447f7413cab96eb8410f1d36e6207787b56152ddee73bebaa24bc58c17db24"
+    },
+    {
+      "source": "OLD/KnC_NEW/LITE/Project_lite.vbw",
+      "destination": "knc26/OLD/KnC_NEW/LITE/Project_lite.vbw",
+      "sha256": "9d2ad5c90169b8a9b9a34bb33ca25c4ae69ca501e12abd5bdb82960cd07a537f"
+    },
+    {
+      "source": "OLD/KnC_NEW/LITE/STUCTURE.SET",
+      "destination": "knc26/OLD/KnC_NEW/LITE/STUCTURE.SET",
+      "sha256": "dba5166ad9db9ba648c1032ebbd34dcd0d085b50023b839ef5c68ca1db93a563"
+    },
+    {
+      "source": "OLD/KnC_NEW/MAINL.BAT",
+      "destination": "knc26/OLD/KnC_NEW/MAINL.BAT",
+      "sha256": "2e57f8d19a93f5b759df360d673871675d97bba34f4557ba23b554861d3ee9fe"
+    },
+    {
+      "source": "OLD/KnC_NEW/MSSCCPRJ.SCC",
+      "destination": "knc26/OLD/KnC_NEW/MSSCCPRJ.SCC",
+      "sha256": "b37d4428d76abc0c1ae48f574e763f097d90e65b0fc1167241762785c0c68b27"
+    },
+    {
+      "source": "OLD/KnC_NEW/NEWS.RTF",
+      "destination": "knc26/OLD/KnC_NEW/NEWS.RTF",
+      "sha256": "53d3acfcfc597b704b85fd9242e4b5857263129328464e38777eae275c5d6a36"
+    },
+    {
+      "source": "OLD/KnC_NEW/PLACE.GIF",
+      "destination": "knc26/OLD/KnC_NEW/PLACE.GIF",
+      "sha256": "64dbb6d7e2ad4c72b64a8c443a73cbb5d1d75c5f9bfb2c88c9bdfd5a165a5912"
+    },
+    {
+      "source": "OLD/KnC_NEW/PLAY.GIF",
+      "destination": "knc26/OLD/KnC_NEW/PLAY.GIF",
+      "sha256": "a18d5791ac0b729ba8eda8ba4ee0d7871a45be4a394f82c8339f3152c966afe9"
+    },
+    {
+      "source": "OLD/KnC_NEW/PLAY2.GIF",
+      "destination": "knc26/OLD/KnC_NEW/PLAY2.GIF",
+      "sha256": "0fe935e3a16354de8a0d9dba4a8192effd6874695652a647aa0f2d1897bf1b41"
+    },
+    {
+      "source": "OLD/KnC_NEW/PLAY2.ICO",
+      "destination": "knc26/OLD/KnC_NEW/PLAY2.ICO",
+      "sha256": "28bc54df0b1b302b4985be01a3faafdf8609b04fd472a0eb069867aae015b752"
+    },
+    {
+      "source": "OLD/KnC_NEW/PLAY3.GIF",
+      "destination": "knc26/OLD/KnC_NEW/PLAY3.GIF",
+      "sha256": "da42d400d78e499f31443e40078f042ae4aaa8dad85eed214ac7f122d8b3b0c3"
+    },
+    {
+      "source": "OLD/KnC_NEW/Project1.vbp",
+      "destination": "knc26/OLD/KnC_NEW/Project1.vbp",
+      "sha256": "cca9e0ebff1a57e3fea626ce2b53a6879d11691f67c69fc9ab0f3405a5729a7d"
+    },
+    {
+      "source": "OLD/KnC_NEW/Project1.vbw",
+      "destination": "knc26/OLD/KnC_NEW/Project1.vbw",
+      "sha256": "cacc7a5df1f5427752e762ea41db7c5bda97b2a179e347f9f91147acd2b56897"
+    },
+    {
+      "source": "OLD/KnC_NEW/Project1cost.vbp",
+      "destination": "knc26/OLD/KnC_NEW/Project1cost.vbp",
+      "sha256": "d40c7f7cc326993aae27651298a8d7c2f89213c9de89c184097ffaba5b5aa7da"
+    },
+    {
+      "source": "OLD/KnC_NEW/Project1cost.vbw",
+      "destination": "knc26/OLD/KnC_NEW/Project1cost.vbw",
+      "sha256": "194715c6227610c576195a3bbe8b21058d534ee7d3fe0e3719bfff92eee319c1"
+    },
+    {
+      "source": "OLD/KnC_NEW/RELEASE.TXT",
+      "destination": "knc26/OLD/KnC_NEW/RELEASE.TXT",
+      "sha256": "c02c1436491f64eef07528da7783749aa3de3dbb80528fb33fd03cd3510f995d"
+    },
+    {
+      "source": "OLD/KnC_NEW/RP04Q3.EXE",
+      "destination": "knc26/OLD/KnC_NEW/RP04Q3.EXE",
+      "sha256": "b6445ee5a40451714d997abe653bbbb2d55d1776ff28b81857e05a260f3b0aa7"
+    },
+    {
+      "source": "OLD/KnC_NEW/RP04Q3.TXT",
+      "destination": "knc26/OLD/KnC_NEW/RP04Q3.TXT",
+      "sha256": "504cc4b56760c9f71b02ba6ac71b76e604c132601fe91040ec3cf7deeeec0199"
+    },
+    {
+      "source": "OLD/KnC_NEW/RUN_LIST.LST",
+      "destination": "knc26/OLD/KnC_NEW/RUN_LIST.LST",
+      "sha256": "e5a067a270411520e5118138e5471db630cfe5e896f784c022d74c628b969509"
+    },
+    {
+      "source": "OLD/KnC_NEW/RunList.exe",
+      "destination": "knc26/OLD/KnC_NEW/RunList.exe",
+      "sha256": "9195e9fd5cdbca509cbe68cbf9f2e65eee3fca0bebec3c4e3117dca8a7934d7a"
+    },
+    {
+      "source": "OLD/KnC_NEW/RunList.vbp",
+      "destination": "knc26/OLD/KnC_NEW/RunList.vbp",
+      "sha256": "6541d3100acb4eda75978c932d10e5df9ad144076708c6999b078078b6c039d9"
+    },
+    {
+      "source": "OLD/KnC_NEW/RunList.vbw",
+      "destination": "knc26/OLD/KnC_NEW/RunList.vbw",
+      "sha256": "311c9cdeaf9350df0aec53efb1ab6e866f632f22f943859356887481b667e7c9"
+    },
+    {
+      "source": "OLD/KnC_NEW/STUCTURE.SET",
+      "destination": "knc26/OLD/KnC_NEW/STUCTURE.SET",
+      "sha256": "0bf766aab52df0750b849082fe6ad2813bb87005a6ae84ccbfb934c511e8bd65"
+    },
+    {
+      "source": "OLD/KnC_NEW/Thumbs.db",
+      "destination": "knc26/OLD/KnC_NEW/Thumbs.db",
+      "sha256": "6f6b20503b846d65e5a0a48160b0dc238654d7d86ec363c69ec47772ea7bfd38"
+    },
+    {
+      "source": "OLD/KnC_NEW/TRANREF.Efd",
+      "destination": "knc26/OLD/KnC_NEW/TRANREF.Efd",
+      "sha256": "5348b9a59ca2a4e7400808a979b7c7606ec032b1bdacc7117951e83b0cec7128"
+    },
+    {
+      "source": "OLD/KnC_NEW/TRANREF.ERT",
+      "destination": "knc26/OLD/KnC_NEW/TRANREF.ERT",
+      "sha256": "aa00906f6203f69623a051332f07ccd63ec7de956ea2640684bd73474a4cc453"
+    },
+    {
+      "source": "OLD/KnC_NEW/Untitled-1.JPG",
+      "destination": "knc26/OLD/KnC_NEW/Untitled-1.JPG",
+      "sha256": "0918699d5aba7a23beb44b20e79c8656320059057f57a1fdfb1f010eeb3463e1"
+    },
+    {
+      "source": "OLD/KnC_NEW/UPDATE.TXT",
+      "destination": "knc26/OLD/KnC_NEW/UPDATE.TXT",
+      "sha256": "6053b6fae35fc15d32e6f1d1317a45e1864aa2b77c5d503882ef897f58a515c3"
+    },
+    {
+      "source": "OLD/KnC_NEW/WALL.GIF",
+      "destination": "knc26/OLD/KnC_NEW/WALL.GIF",
+      "sha256": "6c98cbb5fda57e93e6747f8fc487e1432417e6fd155cde873b8105e3c21943a3"
+    },
+    {
+      "source": "OLD/KnC_NEW/WALL2.GIF",
+      "destination": "knc26/OLD/KnC_NEW/WALL2.GIF",
+      "sha256": "cc9e4e7fc735bfde3f7f7fa28704618ba342b6bec3d4d382ea62a094b19700d5"
+    },
+    {
+      "source": "OLD/KnC_NEW/WALL3.GIF",
+      "destination": "knc26/OLD/KnC_NEW/WALL3.GIF",
+      "sha256": "a39a68781552e5ced2563b82aa1df99cc1688d865e628fcd20883dbd8a35c0a0"
+    },
+    {
+      "source": "OLD/KnC_NEW/warGIF.GIF",
+      "destination": "knc26/OLD/KnC_NEW/warGIF.GIF",
+      "sha256": "576ff2d38eec12e4849c4cb8ad79094d735d7a61bb91e95e89ed940ca552c8e6"
+    },
+    {
+      "source": "OLD/KnC_TAK.exe",
+      "destination": "knc26/OLD/KnC_TAK.exe",
+      "sha256": "144b2174ec4fc72a11278210c3f89ff11a18fb002e58664b26812be1706ad6f1"
+    },
+    {
+      "source": "OLD/KnCanother.exe",
+      "destination": "knc26/OLD/KnCanother.exe",
+      "sha256": "d17f17ca4d6c98005c69417e87bafbcc42dbb6bfa722b3e46f0501cfd3363823"
+    },
+    {
+      "source": "OLD/KnCLite.exe",
+      "destination": "knc26/OLD/KnCLite.exe",
+      "sha256": "4961c3678a42ae2a7b332cda347351c7a36dc646b5c8e10268baa2bdaf37c803"
+    },
+    {
+      "source": "OLD/prg/k&c.cfg",
+      "destination": "knc26/OLD/prg/k&c.cfg",
+      "sha256": "c602343d90c99aa81126259386d891b0457178cbe60028915a344fcedd2e1f14"
+    },
+    {
+      "source": "OLD/prg/KnC.exe",
+      "destination": "knc26/OLD/prg/KnC.exe",
+      "sha256": "9bb58304479f6a109e497f6d5d4d2519ea51770d309422583a87214831fb3c58"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄ3àèÆ1.vbp",
+      "destination": "knc26/OLD/prg/ÅÉÄ3àèÆ1.vbp",
+      "sha256": "24570d4bd0fdb064404bad88f05ee0714ac7a94359b8bd4f0007dec6a0129d14"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄ3àèÆ1.vbw",
+      "destination": "knc26/OLD/prg/ÅÉÄ3àèÆ1.vbw",
+      "sha256": "ea57debda5389c29fb3693e5f228f7961128ad9483c776f04cd55967a8a70a83"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄ5àèÆ1.vbp",
+      "destination": "knc26/OLD/prg/ÅÉÄ5àèÆ1.vbp",
+      "sha256": "dde10dd9f6d7d888a745072cef8a582978a5a0a95fc9107de5840297da89f855"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄ5àèÆ1.vbw",
+      "destination": "knc26/OLD/prg/ÅÉÄ5àèÆ1.vbw",
+      "sha256": "9d2ec2b4a6f810ecd609d282807876ede37d63cfc47fc420a45d73140b14b033"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄà4èÆ1.vbp",
+      "destination": "knc26/OLD/prg/ÅÉÄà4èÆ1.vbp",
+      "sha256": "1afbe610bccc9b93218579b34d6e4ba1b7097293c0e3349706f910c0cf1ca0ea"
+    },
+    {
+      "source": "OLD/prg/ÅÉÄà4èÆ1.vbw",
+      "destination": "knc26/OLD/prg/ÅÉÄà4èÆ1.vbw",
+      "sha256": "0ec5361879308b0732bd0f53a591da43a259a9fccd80bccfd88294022b1b8d74"
+    },
+    {
+      "source": "OLD/prg/öÄÉ4îÇ1.frm",
+      "destination": "knc26/OLD/prg/öÄÉ4îÇ1.frm",
+      "sha256": "035c6ae58eee670691bafb8eed304a49f5076ced22a182567800b7c025bfbf8d"
+    },
+    {
+      "source": "OLD/prg/öÄÉî3Ç1.frm",
+      "destination": "knc26/OLD/prg/öÄÉî3Ç1.frm",
+      "sha256": "1a640f06560b2765922377525ccd409f8cf0326758f0b8639234e27204643868"
+    },
+    {
+      "source": "OLD/prg/öÄÉî4Ç1.frm",
+      "destination": "knc26/OLD/prg/öÄÉî4Ç1.frm",
+      "sha256": "ac06197a1768a0818cb6106a96f591a0542e01ffc2f689e330e8db84790228b7"
+    },
+    {
+      "source": "public/assets/.gitkeep",
+      "destination": "knc26/public/assets/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "source": "public/assets/icons/icon-192.png",
+      "destination": "knc26/public/assets/icons/icon-192.png",
+      "sha256": "e5d0079cfb3fef047f62ffa29f0b5546de9e6a2185eca103dc3f23a6f9641374"
+    },
+    {
+      "source": "public/assets/icons/icon-512.png",
+      "destination": "knc26/public/assets/icons/icon-512.png",
+      "sha256": "6638abdb5add0b10c09aa40ab9e61100971e2fe9470aab0f4b74700661251904"
+    },
+    {
+      "source": "public/assets/icons/maskable-192.png",
+      "destination": "knc26/public/assets/icons/maskable-192.png",
+      "sha256": "741ddad24846aadc30bb940be6a0b772a861da2df6c9a6d7a51292d5f1a139d8"
+    },
+    {
+      "source": "public/assets/icons/maskable-512.png",
+      "destination": "knc26/public/assets/icons/maskable-512.png",
+      "sha256": "e539b0c55b68ae5698fa7bc7488176a54fa0a280822069636d676bba987a8f55"
+    },
+    {
+      "source": "public/assets/og-image.png",
+      "destination": "knc26/public/assets/og-image.png",
+      "sha256": "d4acde4d8c5bdbbc940c86d71a4106df79ccd13de1cd72785222e9cb3f115412"
+    },
+    {
+      "source": "public/assets/original-1999/exit.png",
+      "destination": "knc26/public/assets/original-1999/exit.png",
+      "sha256": "a4745e82d9d30d76e43376c1e3de1810fb69a380516badd9cd5d8df40cefc27f"
+    },
+    {
+      "source": "public/assets/original-1999/intro-sz.png",
+      "destination": "knc26/public/assets/original-1999/intro-sz.png",
+      "sha256": "6b08c2f0fce15a2222f547c4c052883866bde6170b8031bd511a8f6ee2fc38d5"
+    },
+    {
+      "source": "public/assets/original-1999/kryvavitsa.png",
+      "destination": "knc26/public/assets/original-1999/kryvavitsa.png",
+      "sha256": "8a85255bcfba0ae6188594aa5da2b78d12315c6978d8f4c611b7e48b29bd1a05"
+    },
+    {
+      "source": "public/assets/original-1999/monster.png",
+      "destination": "knc26/public/assets/original-1999/monster.png",
+      "sha256": "32b0568f6222420a2e39d22aafcbfcae8dffe1c1dab39b11ea253149335d5f05"
+    },
+    {
+      "source": "public/assets/original-1999/shadow.png",
+      "destination": "knc26/public/assets/original-1999/shadow.png",
+      "sha256": "10770718a0e853b601a1beab3d47e80851c1f7c0c83a6375129c1cc8841a29bd"
+    },
+    {
+      "source": "public/assets/original-1999/title-composite.png",
+      "destination": "knc26/public/assets/original-1999/title-composite.png",
+      "sha256": "912928d5a3a77f7c1ec0dc427ea5a8cdefd5a32c084f5af6266e74b67758d9e3"
+    },
+    {
+      "source": "public/assets/original-1999/wall.png",
+      "destination": "knc26/public/assets/original-1999/wall.png",
+      "sha256": "384a5a1669192cb613c8588fd927236b745e7c7a3d5a98ae2e20506f9a275603"
+    },
+    {
+      "source": "public/assets/windows-2003/exit.gif",
+      "destination": "knc26/public/assets/windows-2003/exit.gif",
+      "sha256": "3799064cc5ae9ff328310b80e443c023acdddedf45a7e1061b495e2ea9746437"
+    },
+    {
+      "source": "public/assets/windows-2003/kryvavitsa.gif",
+      "destination": "knc26/public/assets/windows-2003/kryvavitsa.gif",
+      "sha256": "576ff2d38eec12e4849c4cb8ad79094d735d7a61bb91e95e89ed940ca552c8e6"
+    },
+    {
+      "source": "public/assets/windows-2003/monster.gif",
+      "destination": "knc26/public/assets/windows-2003/monster.gif",
+      "sha256": "da42d400d78e499f31443e40078f042ae4aaa8dad85eed214ac7f122d8b3b0c3"
+    },
+    {
+      "source": "public/assets/windows-2003/place.gif",
+      "destination": "knc26/public/assets/windows-2003/place.gif",
+      "sha256": "64dbb6d7e2ad4c72b64a8c443a73cbb5d1d75c5f9bfb2c88c9bdfd5a165a5912"
+    },
+    {
+      "source": "public/assets/windows-2003/shadow-1.gif",
+      "destination": "knc26/public/assets/windows-2003/shadow-1.gif",
+      "sha256": "561084a95347c453b5828d60a50bd7ac3fa49bef338d68d517f9c21bde5fb722"
+    },
+    {
+      "source": "public/assets/windows-2003/shadow-2.gif",
+      "destination": "knc26/public/assets/windows-2003/shadow-2.gif",
+      "sha256": "62f09864ed55ee1431e46a4f0fd1170536fa5b621f0c109ceab64b1655ec7a75"
+    },
+    {
+      "source": "public/assets/windows-2003/shadow-3.gif",
+      "destination": "knc26/public/assets/windows-2003/shadow-3.gif",
+      "sha256": "753951a78afb140442fc6666428a159b0c304be7ac84866bb4673fb99a0bb383"
+    },
+    {
+      "source": "public/assets/windows-2003/shadow-4.gif",
+      "destination": "knc26/public/assets/windows-2003/shadow-4.gif",
+      "sha256": "9776bba751b88aabb7dc080b24b15e15a85019be1af653de7af21bcb934ce078"
+    },
+    {
+      "source": "public/assets/windows-2003/shadow-5.gif",
+      "destination": "knc26/public/assets/windows-2003/shadow-5.gif",
+      "sha256": "3dd8902ccaeb206281d353202fab238028b98422657d7dff46b8f68812370714"
+    },
+    {
+      "source": "public/assets/windows-2003/wall.gif",
+      "destination": "knc26/public/assets/windows-2003/wall.gif",
+      "sha256": "6c98cbb5fda57e93e6747f8fc487e1432417e6fd155cde873b8105e3c21943a3"
+    },
+    {
+      "source": "docs/screenshots/1999_original/01_intro_logo.png",
+      "destination": "knc26/docs/screenshots/1999_original/01_intro_logo.png",
+      "sha256": "2db4f8909c0f10476f7048d6ed96fc26e541ed3fbfad8e0e63e6b455cca26362"
+    },
+    {
+      "source": "docs/screenshots/1999_original/02_title_menu.png",
+      "destination": "knc26/docs/screenshots/1999_original/02_title_menu.png",
+      "sha256": "48a7da2c2b53b681dacca6e9ebc98b63ff110a0be634004141ebcd8b3d3df82b"
+    },
+    {
+      "source": "docs/screenshots/1999_original/03_gameplay.png",
+      "destination": "knc26/docs/screenshots/1999_original/03_gameplay.png",
+      "sha256": "4afb9ab139d98d81f003f682dad7a91314a827925b3a68bdae2a79ecc8f2ef39"
+    },
+    {
+      "source": "docs/screenshots/1999_original/README.md",
+      "destination": "knc26/docs/screenshots/1999_original/README.md",
+      "sha256": "e13f8f5cd8060a8ad11b5ca6a1cf8137fd8f4e69a13301d592f75ac7b38399d7"
+    },
+    {
+      "source": "public/favicon.ico",
+      "destination": "knc26/public/favicon.ico",
+      "sha256": "f2412f746c923b0ebc904a57796b9dc61710e7a6642402e02d557900fa1cee79"
+    }
+  ]
+}

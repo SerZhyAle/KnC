@@ -1,0 +1,14 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "channel": "microsoft-store",
+  "storeReservationName": "KnC: Kryvavitsa and the Monster",
+  "privacyPolicyUrl": "https://knc.sza.od.ua/privacy/",
+  "supportUrl": "https://github.com/SerZhyAle/knc/issues",
+  "supportEmail": "SZA@ukr.net",
+  "dataCollected": false,
+  "dataShared": false,
+  "usesAdvertisingId": false,
+  "runFullTrustJustification": "KnC: Kryvavitsa and the Monster is an offline turn-based survival puzzle game packaged with a self-contained OpenJDK 21 / Compose Desktop runtime (KnC.exe). It declares runFullTrust solely to launch its bundled JVM desktop process and save local game progress and window placement inside the user's profile folder (%APPDATA%\\KnC\\knc-desktop.properties). It opens no network sockets, collects no telemetry or analytics, installs no global hooks, and leaves the user's files untouched outside its own save folder.",
+  "runFullTrustJustificationShort": "Required solely to run the bundled OpenJDK 21 / Compose Desktop puzzle game (KnC.exe) and save local progress under %APPDATA%\\KnC. Offline only, zero telemetry, zero network calls."
+}

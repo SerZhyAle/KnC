@@ -1,0 +1,37 @@
+{
+  "source": "src/render/assets.ts and src/render/canvas.ts",
+  "modes": {
+    "original1999": {
+      "fieldColor": "#00aaaa",
+      "sprites": {
+        "monster": "original-1999/monster.png",
+        "kryvavitsa": "original-1999/kryvavitsa.png",
+        "shadow": "original-1999/shadow.png",
+        "wall": "original-1999/wall.png",
+        "exit": "original-1999/exit.png",
+        "intro": "original-1999/intro-sz.png",
+        "title": "original-1999/title-composite.png"
+      }
+    },
+    "windows2003": {
+      "fieldColor": "#ffffff",
+      "sprites": {
+        "empty": "windows-2003/place.gif",
+        "monster": "windows-2003/monster.gif",
+        "kryvavitsa": "windows-2003/kryvavitsa.gif",
+        "shadows": [
+          "windows-2003/shadow-1.gif",
+          "windows-2003/shadow-2.gif",
+          "windows-2003/shadow-3.gif",
+          "windows-2003/shadow-4.gif",
+          "windows-2003/shadow-5.gif"
+        ],
+        "wall": "windows-2003/wall.gif",
+        "exit": "windows-2003/exit.gif"
+      }
+    },
+    "color": {
+      "sprites": {}
+    }
+  }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f0a">
+  <title>Windows Install Trust - KnC: Kryvavitsa and the Monster</title>
+  <meta name="description" content="Why Windows SmartScreen warns on unsigned portable ZIP and winget builds of KnC, exact steps to run safely, and what KnC never does.">
+  <link rel="canonical" href="https://knc.sza.od.ua/install-trust/">
+  <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/install-trust/">
+  <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/install-trust/">
+  <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/install-trust/">
+  <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/install-trust/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:title" content="Windows Install Trust - KnC: Kryvavitsa and the Monster">
+  <meta property="og:description" content="Why Windows SmartScreen warns on unsigned portable ZIP and winget builds of KnC, exact steps to run safely, and what KnC never does.">
+  <meta property="og:url" content="https://knc.sza.od.ua/install-trust/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KnC: Kryvavitsa and the Monster game preview card">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Windows Install Trust - KnC: Kryvavitsa and the Monster">
+  <meta name="twitter:description" content="Why Windows SmartScreen warns on unsigned portable ZIP and winget builds of KnC, exact steps to run safely, and what KnC never does.">
+  <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+(function(){try{
+  var h=document.documentElement;
+  var t=localStorage.getItem('sza-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  h.setAttribute('data-theme',t);
+  h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
+}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/assets/sza-kit.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Windows Install Trust - KnC: Kryvavitsa and the Monster","description":"Why Windows SmartScreen warns on unsigned portable ZIP and winget builds of KnC, exact steps to run safely, and what KnC never does.","url":"https://knc.sza.od.ua/install-trust/","inLanguage":"en","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<header class="site-header">
+  <a class="brand" href="/">KnC<span class="dot">.</span></a>
+  <nav class="header-nav" aria-label="Site navigation">
+    <a class="header-link" href="/guide/">Guide</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" data-href="/ru/install-trust/" aria-pressed="false">RU</button><button type="button" data-lang="en" data-href="/install-trust/" aria-pressed="true">EN</button><button type="button" data-lang="ua" data-href="/uk/install-trust/" aria-pressed="false">UA</button>
+  </div>
+  <button type="button" class="theme-btn" id="themeBtn" data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
+    <a class="btn btn-primary" href="/#get"><span>Play / Get</span></a>
+</header>
+<main class="container">
+  <section class="hero">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/">Home</a>
+    <span aria-hidden="true">/</span>
+    <span>Windows protected your PC - what to do for KnC</span>
+  </nav>
+    <p class="kicker">INSTALL-TRUST 1.2 guidance</p>
+    <h1>Windows protected your PC - what to do for KnC</h1>
+    <p class="lead">Clear facts about the Windows SmartScreen prompt on standalone portable ZIP and winget downloads.</p>
+  </section>
+
+  <section class="section" aria-labelledby="trust-1">
+    <div class="section-head"><h2 id="trust-1">1. What the warning is</h2></div>
+    <blockquote class="trust-quote">
+      Windows protected your PC
+      <small>Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.</small>
+    </blockquote>
+    <p class="section-intro">This blue dialog appears before KnC.exe starts when you launch an unsigned standalone download for the first time on Windows.</p>
+  </section>
+
+  <section class="section" aria-labelledby="trust-2">
+    <div class="section-head"><h2 id="trust-2">2. Why it appears</h2></div>
+    <ul class="prose-list">
+      <li>Standalone portable ZIP releases from GitHub Releases and winget (SZA.KnC) are not signed with a paid Authenticode certificate: a code-signing certificate costs money every year, and this free game ships without one.</li>
+      <li>SmartScreen bases its warning on digital reputation. Reputation accrues slowly per release build as Windows users run the binary.</li>
+      <li>Channel difference: Microsoft Store MSIX packages are signed by Microsoft Store upon publication and do not trigger this SmartScreen prompt, whereas the portable ZIP and winget channels carry the identical unsigned executable.</li>
+    </ul>
+  </section>
+
+  <section class="section" aria-labelledby="trust-3">
+    <div class="section-head"><h2 id="trust-3">3. Exactly what to click</h2></div>
+    <ol class="quickstart">
+      <li>Unpack the downloaded KnC-*-windows-x64.zip archive into a permanent folder (for example C:\Apps\KnC\) before your first run. Running directly out of a temporary archive folder lowers file reputation.</li>
+      <li>On the blue SmartScreen prompt, click More info.</li>
+      <li>Verify the application name is KnC.exe from your downloaded GitHub Release (or winget SZA.KnC) and click Run anyway.</li>
+      <li>Optional alternative if Microsoft Defender flags the local binary: add a folder exclusion only for that single permanent KnC install folder in Windows Security, leaving real-time protection and SmartScreen enabled everywhere else.</li>
+    </ol>
+    <aside class="note">
+      <span class="tag">Protection stays on</span>
+      <p>Never turn off Windows SmartScreen globally, never disable antivirus protection, and never launch KnC as administrator to bypass prompts.</p>
+    </aside>
+  </section>
+
+  <section class="section" aria-labelledby="trust-4">
+    <div class="section-head"><h2 id="trust-4">4. What KnC never does</h2></div>
+    <ul class="prose-list">
+      <li>Zero telemetry, zero analytics, zero ads, and zero network sockets (consistent with the Privacy Policy and store declarations).</li>
+      <li>KnC never elevates itself and never requests an administrator UAC prompt during installation or gameplay. (If you choose &#39;Run as administrator&#39; yourself or extract into a system-protected folder, Windows raises its own UAC prompt.)</li>
+      <li>When packaged for Microsoft Store, MSIX declares runFullTrust solely to launch the bundled JVM desktop window and save game progress locally.</li>
+      <li>The portable desktop app saves only one unelevated user file: %APPDATA%\KnC\knc-desktop.properties (current board, settings, window position). Delete that folder and the extracted KnC folder to remove every trace cleanly.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/guide/">How to play</a>
+      <a href="/history/">History (1999-2026)</a>
+      <a href="/whats-new/">What&#39;s new</a>
+      <a href="/install-trust/">Windows install trust</a>
+      <a href="/privacy/">Privacy policy</a>
+      <a href="/support/">Support</a>
+    </nav>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Author: <a href="https://sza.od.ua">Serhii Zhyhunenko</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+    </div>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="Scroll to top" title="Scroll to top"><span class="gi gi-top" aria-hidden="true"></span></button>
+<span class="sr" role="status" aria-live="polite" id="status"></span>
+<script src="/assets/site.js"></script>
+</body>
+</html>

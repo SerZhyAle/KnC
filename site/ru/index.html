@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f0a">
+  <title>KnC: Крывавица и Чудовище - логическая игра</title>
+  <meta name="description" content="Пошаговая игра на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.">
+  <link rel="canonical" href="https://knc.sza.od.ua/ru/">
+  <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/">
+  <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/">
+  <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/">
+  <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:title" content="KnC: Крывавица и Чудовище - логическая игра">
+  <meta property="og:description" content="Пошаговая игра на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.">
+  <meta property="og:url" content="https://knc.sza.od.ua/ru/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карточка игры KnC: Kryvavitsa and the Monster">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KnC: Крывавица и Чудовище - логическая игра">
+  <meta name="twitter:description" content="Пошаговая игра на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.">
+  <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+(function(){try{
+  var h=document.documentElement;
+  var t=localStorage.getItem('sza-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  h.setAttribute('data-theme',t);
+  h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
+}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/assets/sza-kit.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","description":"Пошаговая игра на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.","operatingSystem":"Android, Wear OS, Windows 10/11, Web","applicationCategory":"GameApplication","url":"https://knc.sza.od.ua/ru/","installUrl":"https://knc.sza.od.ua/play/","downloadUrl":"https://github.com/SerZhyAle/knc/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua"}}</script>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<header class="site-header">
+  <a class="brand" href="/ru/">KnC<span class="dot">.</span></a>
+  <nav class="header-nav" aria-label="Site navigation">
+    <a class="header-link" href="/ru/guide/">Правила</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" data-href="/ru/" aria-pressed="true">RU</button><button type="button" data-lang="en" data-href="/" aria-pressed="false">EN</button><button type="button" data-lang="ua" data-href="/uk/" aria-pressed="false">UA</button>
+  </div>
+  <button type="button" class="theme-btn" id="themeBtn" data-label-light="Включить светлую тему" data-label-dark="Включить тёмную тему" aria-label="Включить светлую тему" title="Включить светлую тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
+    <a class="btn btn-primary" href="#get"><span>Играть</span></a>
+</header>
+<main class="container">
+  <section class="hero">
+    <div class="identity">
+      <img class="product-icon" src="/assets/icon.png" width="104" height="104" alt="">
+      <div>
+        <p class="product-name">KnC: Kryvavitsa and the Monster</p>
+        <p class="kicker">Пошаговая головоломка на выживание - Android, Wear OS, Windows, Web</p>
+      </div>
+    </div>
+    <h1>Перехитрите Крывавицу и выведите Чудовище к Выходу.</h1>
+    <p class="lead">Быстрая пошаговая игра на выживание, сохранённая из оригинала для DOS от 13 февраля 1999 года.</p>
+    <p class="get whatfor">Вы управляете Чудовищем на растущем квадратном поле или фиксированном круглом поле для часов, просчитываете ходы перемешанных Теней и обходите Крывавицу на четырёх платформах.</p>
+  </section>
+
+  <section class="section" aria-labelledby="proof-title">
+    <div class="section-head">
+      <h2 id="proof-title">Основные режимы игры</h2>
+    </div>
+    <div class="proof-grid">
+      <article class="proof-card">
+        <p class="kicker">Растущее квадратное поле</p>
+        <strong>Проходите уровни на увеличивающемся поле</strong>
+        <p>Каждый новый уровень расширяет поле и усложняет маршруты, сохраняя честные и детерминированные правила.</p>
+      </article>
+      <article class="proof-card">
+        <p class="kicker">Круглое фиксированное поле</p>
+        <strong>Тактические партии для круглого экрана часов</strong>
+        <p>Создано для автономных часов Wear OS и полностью доступно на телефоне, планшете, ТВ, Windows и в браузере.</p>
+      </article>
+      <article class="proof-card">
+        <p class="kicker">Три режима оформления</p>
+        <strong>Классика 1999, Windows 2003 и векторный стиль</strong>
+        <p>Переключайтесь между спрайтами DOS 1999 года, графикой Windows 2003 и современными контрастными фигурами.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="get" id="get" aria-labelledby="get-title">
+    <h2 id="get-title">Играть или установить</h2>
+    <div class="channels">
+      <a class="btn btn-primary" href="/play/"><span>Играть в браузере (/play/)</span></a>
+      <a class="btn" href="https://github.com/SerZhyAle/knc/releases/latest"><span>Релизы на GitHub</span></a>
+      <a class="btn btn-ghost" href="https://github.com/SerZhyAle/knc"><span>Исходный код</span></a>
+      <a class="btn btn-ghost" href="/ru/install-trust/"><span>Памятка по Windows SmartScreen</span></a>
+    </div>
+    <div class="copybox">
+      <span class="cb-text"><span class="tok">winget</span> install SZA.KnC</span>
+      <button type="button" class="copy" data-copy="winget install SZA.KnC"><span class="gi gi-copy" aria-hidden="true"></span><span class="cl"><span class="cl-idle">Копировать</span><span class="cl-done">Скопировано</span></span></button>
+    </div>
+    <p class="get-meta">Доступные издания: веб-версия (/play/), переносимый ZIP и winget для Windows, APK для Android (телефон, планшет, ТВ) и Wear OS.</p>
+    <h3>Быстрый старт</h3>
+    <ol class="quickstart">
+        <li>Откройте веб-версию по ссылке /play/ сразу в браузере или скачайте архив для Windows либо APK в разделе релизов GitHub.</li>
+        <li>Выберите тип поля (квадратное растущее или круглое фиксированное), визуальный режим и один из 13 языков интерфейса.</li>
+        <li>Перемещайте Чудовище стрелками, клавишами WASD, нажатиями или свайпами, пропускайте ход, чтобы отвести Тени, и добирайтесь до зелёного Выхода.</li>
+    </ol>
+  </section>
+
+  <section class="section" aria-labelledby="features-title">
+    <div class="section-head">
+      <h2 id="features-title">Единое ядро на всех платформах</h2>
+    </div>
+    <div class="grid">
+      <article class="card">
+        <h3>Одинаковые правила на четырёх платформах</h3>
+        <ul>
+          <li>Общее ядро на Kotlin Multiplatform работает в клиентах для Android, Wear OS, Windows и веб-браузера.</li>
+          <li>Сохранения фиксируют версию правил и контента для точного продолжения партии.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Удобное управление на любом экране</h3>
+        <ul>
+          <li>На Windows и в браузере работают стрелки, WASD, мышь, касания и справка по клавише F1.</li>
+          <li>На Android TV поддерживается крестовина пульта, а на Wear OS - свайпы, пропуск хода и системный возврат.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>13 языков интерфейса и приватность</h3>
+        <ul>
+          <li>Игровой интерфейс, правила и легенда фигур переведены на 13 языков.</li>
+          <li>Полностью офлайн-работа: никакой телеметрии, рекламы или слежки, только локальное сохранение и обезличенный экспорт диагностики по запросу.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="history-title">
+    <div class="section-head">
+      <h2 id="history-title">История игры с 1999 по 2026 год</h2>
+      <a href="/ru/history/">Читать полную историю (1999-2026)</a>
+    </div>
+    <p class="section-intro">KnC появилась 13 февраля 1999 года на DOS, прошла через версии для Windows 2003-2005 годов и веб-ремейк KnC_26, а сегодня объединена с сохранением оригинальных архивов и спрайтов.</p>
+  </section>
+
+  <section class="section" aria-labelledby="guides-title">
+    <div class="section-head">
+      <h2 id="guides-title">Руководства, изменения и доверие</h2>
+      <a href="/ru/guide/">Правила</a>
+    </div>
+    <p class="section-intro">Все справки, заметки о версиях и сведения о безопасности собраны в одном месте.</p>
+    <div class="grid">
+      <a class="card" href="/ru/guide/">
+        <h3>Правила и управление</h3>
+        <p>Типы полей, поведение Теней, подсчёт очков и горячие клавиши на всех устройствах.</p>
+      </a>
+      <a class="card" href="/ru/whats-new/">
+        <h3>Что нового</h3>
+        <p>Список пользовательских изменений, сформированный напрямую из CHANGELOG.</p>
+      </a>
+      <a class="card" href="/ru/install-trust/">
+        <h3>Предупреждение Windows SmartScreen</h3>
+        <p>Почему появляется окно защиты, что нажать для запуска и чего программа никогда не делает.</p>
+      </a>
+      <a class="card" href="/ru/privacy/">
+        <h3>Политика приватности</h3>
+        <p>Перечень локального хранения, отсутствие телеметрии и 90-дневное хранение обращений.</p>
+      </a>
+      <a class="card" href="/ru/support/">
+        <h3>Поддержка и ошибки</h3>
+        <p>Публичный трекер GitHub Issues, почта sza@ukr.net и сбор обезличенной диагностики.</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="details-title">
+    <div class="section-head">
+      <h2 id="details-title">Технические сведения и совместимость</h2>
+      <div class="btn-row">
+        <button type="button" class="btn btn-ghost" id="expandAllBtn"><span>Развернуть все</span></button>
+        <button type="button" class="btn btn-ghost" id="collapseAllBtn"><span>Свернуть все</span></button>
+      </div>
+    </div>
+    <details class="sec" id="editions">
+      <summary><span class="secnum">01</span><span>Издания и поддерживаемые устройства</span></summary>
+      <p>Версия для Android (KNC_A) поддерживает телефоны, планшеты и Android TV, включая виджет быстрого запуска. Версия для Wear OS (KNC_A_WEAR) работает автономно на часах и содержит опциональную плитку.</p>
+      <p>Клиент для Windows распространяется в виде автономного переносимого архива x64 и пакета winget (SZA.KnC). Браузерная версия открывается по адресу /play/.</p>
+    </details>
+    <details class="sec" id="visuals">
+      <summary><span class="secnum">02</span><span>Режимы оформления и архивные материалы</span></summary>
+      <p>Режим &#171;Классика 1999&#187; использует оригинальные спрайты DOS на бирюзовом поле (#00aaaa). Режим &#171;Windows 2003&#187; воспроизводит анимированные GIF-фигуры из архивов OLD/KnC_NEW/ и OLD/KNC3/.</p>
+      <p>Контрастный режим строит чёткую векторную графику на основе эталонных SVG-фигур.</p>
+    </details>
+    <details class="sec" id="privacy-summary">
+      <summary><span class="secnum">03</span><span>Локальные сохранения и диагностика</span></summary>
+      <p>Состояние партии хранится только локально: в приватном хранилище Android/Wear OS, в файле %APPDATA%\KnC\knc-desktop.properties на Windows или в localStorage браузера.</p>
+      <p>Экспорт диагностики формирует очищенный от путей и секретов ZIP-архив с предварительным просмотром состава перед сохранением или отправкой.</p>
+    </details>
+    <details class="sec" id="credits">
+      <summary><span class="secnum">04</span><span>Авторство и происхождение</span></summary>
+      <p>Автор игры - Сергей Жигуненко (SZA). Оригинал создан в феврале 1999 года и объединён в 2026 году на базе общего ядра Kotlin Multiplatform с сохранением архива KnC_26.</p>
+    </details>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/ru/">Главная</a>
+      <a href="/ru/guide/">Как играть</a>
+      <a href="/ru/history/">История (1999-2026)</a>
+      <a href="/ru/whats-new/">Что нового</a>
+      <a href="/ru/install-trust/">Проверка SmartScreen</a>
+      <a href="/ru/privacy/">Приватность</a>
+      <a href="/ru/support/">Поддержка</a>
+    </nav>
+    <p class="footer-section-title">Другие проекты SZA</p>
+    <div class="tools-grid">
+      <a href="https://serzhyale.github.io/FastMediaSorter_mob_v2/"><b>Fast Media Sorter &amp; Organizer</b><span>Сортировщик медиа для Android</span></a>
+      <a href="https://serzhyale.github.io/FastMediaSorter_Lite/"><b>Fast Media Sorter &amp; Sharing for Windows</b><span>Медиа- и файловый менеджер для Windows</span></a>
+      <a href="https://serzhyale.github.io/FastMediaSorter_WEB/"><b>FastMediaSorter for Web</b><span>Браузерный сортировщик медиа</span></a>
+      <a href="https://serzhyale.github.io/CyrFlip/"><b>CyrFlip</b><span>Исправление раскладки Windows</span></a>
+      <a href="https://serzhyale.github.io/doc-html-translate/"><b>doc-html-translate</b><span>Конвертер и переводчик книг для Windows</span></a>
+      <a href="https://serzhyale.github.io/FileDO/"><b>FileDO</b><span>Консольная утилита проверки накопителей</span></a>
+      <a href="https://serzhyale.github.io/StreamsPlayer/"><b>STREAMS Player</b><span>Плеер потокового видео для Windows</span></a>
+      <a href="https://serzhyale.github.io/OneClickRunner/"><b>OneClickRunner</b><span>Запуск команд из трея Windows</span></a>
+      <a href="https://serzhyale.github.io/universal-agent-kit/"><b>Universal Agent Kit</b><span>Методика разработки с ИИ</span></a>
+      <a href="https://serzhyale.github.io/DeviceInfo_Android/"><b>DeviceInfo</b><span>Сведения об устройстве Android и Wear OS</span></a>
+      <a href="https://serzhyale.github.io/Tourist_Android/"><b>Tourist</b><span>Набор для походов на Android и Wear OS</span></a>
+      <a href="https://serzhyale.github.io/Filler_Android/"><b>Filler</b><span>Тестовое заполнение памяти Android и Wear OS</span></a>
+      <a href="https://sza.od.ua"><b>SZA (hub)</b><span>Портфолио проектов</span></a>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Автор: <a href="https://sza.od.ua">Сергей Жигуненко</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+    </div>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх" title="Наверх"><span class="gi gi-top" aria-hidden="true"></span></button>
+<span class="sr" role="status" aria-live="polite" id="status"></span>
+<script src="/assets/site.js"></script>
+</body>
+</html>

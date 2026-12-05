@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="knc_primary">#FF1976D2</color>
+    <color name="knc_on_primary">#FFFFFFFF</color>
+    <color name="knc_secondary">#FF2E7D32</color>
+    <color name="knc_surface">#FFFAFAFA</color>
+    <color name="knc_on_surface">#FF1F1F1F</color>
+    <color name="knc_banner_bg">#FF162436</color>
+    <color name="delete_button">#FFD32F2F</color>
+    <color name="knc_widget_shadow">#FF000000</color>
+    <color name="knc_widget_text">#FFFFFFFF</color>
+
+    <color name="game_border">#FF3C4043</color>
+    <color name="game_defeat">#FFE53935</color>
+    <color name="game_start_highlight_fill">#55FFD54F</color>
+    <color name="game_start_highlight_stroke">#FFFFD54F</color>
+    <color name="game_defeat_highlight_fill">#66FF5252</color>
+    <color name="game_defeat_highlight_stroke">#FFFF7043</color>
+    <color name="game_grid">#33000000</color>
+    <color name="game_guide_arrow">#FFFFA000</color>
+    <color name="game_focus_ring_idle">#661976D2</color>
+    <color name="game_focus_ring_active">#FFFFA000</color>
+</resources>

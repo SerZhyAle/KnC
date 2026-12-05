@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="@dimen/padding_small">
+
+    <FrameLayout
+        android:id="@+id/gameBoardContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="@dimen/margin_normal"
+        android:contentDescription="@string/game_board_content_description"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintDimensionRatio="1:1"
+        app:layout_constraintEnd_toStartOf="@id/layoutGameSidePanel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/txtGameBoardPlaceholder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="@string/game_loading"
+            android:textColor="?attr/colorOnSurface"
+            android:textSize="@dimen/text_size_normal" />
+    </FrameLayout>
+
+    <ScrollView
+        android:id="@+id/layoutGameSidePanel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.40">
+
+      <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnGameBack"
+                android:layout_width="@dimen/button_height"
+                android:layout_height="@dimen/button_height"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_back"
+                android:focusable="true"
+                android:nextFocusDown="@id/btnGameHelp"
+                android:nextFocusLeft="@id/gameBoardView"
+                android:nextFocusRight="@id/btnGameReset"
+                android:padding="@dimen/padding_normal"
+                android:src="@drawable/ic_arrow_back"
+                app:tint="?attr/colorOnSurface" />
+
+            <TextView
+                android:id="@+id/txtGameTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/game_title"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/text_size_large"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameReset"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:focusable="true"
+                android:insetTop="@dimen/dimension_zero"
+                android:insetBottom="@dimen/dimension_zero"
+                android:minWidth="@dimen/button_height"
+                android:minHeight="@dimen/button_height_small"
+                android:nextFocusDown="@id/btnGameHelp"
+                android:nextFocusLeft="@id/btnGameBack"
+                android:paddingTop="@dimen/padding_small"
+                android:paddingBottom="@dimen/padding_small"
+                android:text="@string/game_new_game" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutGameStats"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/txtGameLevel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/text_size_small" />
+
+            <TextView
+                android:id="@+id/txtGameScore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/text_size_small" />
+
+            <TextView
+                android:id="@+id/txtGameTurns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="@dimen/text_size_small" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtGameStatusBanner"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/margin_small"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_size_small"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameHelp"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:layout_marginTop="@dimen/margin_small"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height"
+            android:minWidth="@dimen/button_height"
+            android:nextFocusDown="@id/btnGameAbout"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameReset"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/game_context_help"
+            app:icon="@drawable/ic_app_help" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameAbout"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:nextFocusDown="@id/btnGameMode"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameHelp"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/about_title" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameRankings"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:nextFocusDown="@id/btnGameMode"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameAbout"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/leaderboard_menu_rankings"
+            android:visibility="gone" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameMode"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:nextFocusDown="@id/btnGameType"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameAbout"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/game_mode_classic" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameType"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:nextFocusDown="@id/btnGameRestartLevel"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameMode"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/game_type_square_growing" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameRestartLevel"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="end"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:nextFocusDown="@id/btnGameUp"
+            android:nextFocusLeft="@id/gameBoardView"
+            android:nextFocusUp="@id/btnGameType"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/game_restart_level"
+            android:visibility="gone" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <GridLayout
+            android:id="@+id/layoutGameControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:columnCount="3"
+            android:rowCount="3">
+
+            <Space
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameUp"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size"
+                android:contentDescription="@string/game_move_up"
+                android:focusable="true"
+                android:minWidth="@dimen/game_control_button_size"
+                android:minHeight="@dimen/game_control_button_size"
+                android:padding="@dimen/padding_small"
+                app:backgroundTint="@android:color/transparent"
+                app:icon="@drawable/ic_game_triangle_up"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/dimension_zero"
+                app:iconSize="@dimen/game_control_icon_size"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="@dimen/stroke_width_normal" />
+
+            <Space
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameLeft"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size"
+                android:contentDescription="@string/game_move_left"
+                android:focusable="true"
+                android:minWidth="@dimen/game_control_button_size"
+                android:minHeight="@dimen/game_control_button_size"
+                android:padding="@dimen/padding_small"
+                app:backgroundTint="@android:color/transparent"
+                app:icon="@drawable/ic_game_triangle_left"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/dimension_zero"
+                app:iconSize="@dimen/game_control_icon_size"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="@dimen/stroke_width_normal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameSkip"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size"
+                android:contentDescription="@string/game_skip_turn"
+                android:focusable="true"
+                android:minWidth="@dimen/game_control_button_size"
+                android:minHeight="@dimen/game_control_button_size"
+                android:padding="@dimen/padding_small"
+                app:backgroundTint="@android:color/transparent"
+                app:icon="@drawable/ic_skip_next"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/dimension_zero"
+                app:iconSize="@dimen/game_control_icon_size"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="@dimen/stroke_width_normal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameRight"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size"
+                android:contentDescription="@string/game_move_right"
+                android:focusable="true"
+                android:minWidth="@dimen/game_control_button_size"
+                android:minHeight="@dimen/game_control_button_size"
+                android:padding="@dimen/padding_small"
+                app:backgroundTint="@android:color/transparent"
+                app:icon="@drawable/ic_game_triangle_right"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/dimension_zero"
+                app:iconSize="@dimen/game_control_icon_size"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="@dimen/stroke_width_normal" />
+
+            <Space
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnGameDown"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size"
+                android:contentDescription="@string/game_move_down"
+                android:focusable="true"
+                android:minWidth="@dimen/game_control_button_size"
+                android:minHeight="@dimen/game_control_button_size"
+                android:padding="@dimen/padding_small"
+                app:backgroundTint="@android:color/transparent"
+                app:icon="@drawable/ic_game_triangle_down"
+                app:iconGravity="textStart"
+                app:iconPadding="@dimen/dimension_zero"
+                app:iconSize="@dimen/game_control_icon_size"
+                app:iconTint="?attr/colorPrimary"
+                app:strokeColor="?attr/colorPrimary"
+                app:strokeWidth="@dimen/stroke_width_normal" />
+
+            <Space
+                android:layout_width="@dimen/game_control_button_size"
+                android:layout_height="@dimen/game_control_button_size" />
+        </GridLayout>
+      </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

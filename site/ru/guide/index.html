@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0a0f0a">
+  <title>Как играть - KnC: Крывавица и Чудовище</title>
+  <meta name="description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <link rel="canonical" href="https://knc.sza.od.ua/ru/guide/">
+  <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/guide/">
+  <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/guide/">
+  <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/guide/">
+  <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:title" content="Как играть - KnC: Крывавица и Чудовище">
+  <meta property="og:description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <meta property="og:url" content="https://knc.sza.od.ua/ru/guide/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Карточка игры KnC: Kryvavitsa and the Monster">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как играть - KnC: Крывавица и Чудовище">
+  <meta name="twitter:description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+(function(){try{
+  var h=document.documentElement;
+  var t=localStorage.getItem('sza-theme');
+  if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
+  h.setAttribute('data-theme',t);
+  h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
+}catch(e){}})();
+</script>
+  <link rel="stylesheet" href="/assets/sza-kit.css">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Как играть - KnC: Крывавица и Чудовище","description":"Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.","url":"https://knc.sza.od.ua/ru/guide/","inLanguage":"ru","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+</head>
+<body>
+<div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<header class="site-header">
+  <a class="brand" href="/ru/">KnC<span class="dot">.</span></a>
+  <nav class="header-nav" aria-label="Site navigation">
+    <a class="header-link" href="/ru/guide/" aria-current="page">Правила</a>
+  </nav>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="ru" data-href="/ru/guide/" aria-pressed="true">RU</button><button type="button" data-lang="en" data-href="/guide/" aria-pressed="false">EN</button><button type="button" data-lang="ua" data-href="/uk/guide/" aria-pressed="false">UA</button>
+  </div>
+  <button type="button" class="theme-btn" id="themeBtn" data-label-light="Включить светлую тему" data-label-dark="Включить тёмную тему" aria-label="Включить светлую тему" title="Включить светлую тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
+    <a class="btn btn-primary" href="/ru/#get"><span>Играть</span></a>
+</header>
+<main class="container">
+  <section class="hero">
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <a href="/ru/">Главная</a>
+    <span aria-hidden="true">/</span>
+    <span>Как играть в KnC</span>
+  </nav>
+    <p class="kicker">Руководство игрока</p>
+    <h1>Как играть в KnC</h1>
+    <p class="lead">Цель игры, типы полей, логика хода и управление на всех поддерживаемых устройствах.</p>
+  </section>
+  <section class="section" id="objective" aria-labelledby="h-objective">
+    <div class="section-head"><h2 id="h-objective">Цель и фигуры</h2></div>
+    <p>Доведите Чудовище до зелёного Выхода, чтобы завершить уровень. Каждый шаг занимает один ход. Столкновение с Крывавицей или Тенью приводит к поражению, стены перекрывают проход, а перемешанные Тени двигаются после вашего хода.</p>
+    <p>Ход можно пропустить на месте, чтобы переждать приближение Тени и открыть безопасный путь.</p>
+  </section>
+  <section class="section" id="boards" aria-labelledby="h-boards">
+    <div class="section-head"><h2 id="h-boards">Два типа игрового поля</h2></div>
+    <p>Растущее квадратное поле (SQUARE_GROWING) расширяется с каждым уровнем и требует расчёта длинных маршрутов.</p>
+    <p>Круглое фиксированное поле (ROUND_FIXED) создано под круглые экраны часов Wear OS и доступно на всех остальных платформах для коротких тактических партий.</p>
+  </section>
+  <section class="section" id="controls" aria-labelledby="h-controls">
+    <div class="section-head"><h2 id="h-controls">Управление и встроенная справка</h2></div>
+
+    <ul class="prose-list">
+      <li>Android (телефон, планшет, ТВ): нажимайте стрелки или проводите по полю, на ТВ используйте крестовину пульта; открывайте справку кнопкой или клавишей F1 в игре, на экране &#171;О программе&#187;, в окнах выбора и при просмотре диагностического архива.</li>
+      <li>Wear OS: проведите по полю для хода, нажмите &#171;Пропустить ход&#187; справа, удерживайте поле для открытия меню. Открывайте &#171;Правила&#187; в меню игры, в списках выбора или на экране &#171;О программе&#187;; выход - кнопка &#171;Назад&#187; слева или свайп от левого края.</li>
+      <li>Windows: двигайтесь стрелками, WASD или щелчком мыши. Нажмите пробел, чтобы пропустить ход. В игре, настройках или при просмотре диагностического архива нажмите F1 или кнопку справки.</li>
+      <li>Браузер (/play/): двигайтесь стрелками, WASD, касанием или экранной крестовиной. В игре, в окне &#171;О программе&#187; или при просмотре диагностического архива нажмите F1 или кнопку справки.</li>
+      <li>На Android, в Windows и в браузере выберите пронумерованную метку, чтобы узнать назначение элемента.</li>
+    </ul>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="/ru/">Главная</a>
+      <a href="/ru/guide/">Как играть</a>
+      <a href="/ru/history/">История (1999-2026)</a>
+      <a href="/ru/whats-new/">Что нового</a>
+      <a href="/ru/install-trust/">Проверка SmartScreen</a>
+      <a href="/ru/privacy/">Приватность</a>
+      <a href="/ru/support/">Поддержка</a>
+    </nav>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 Автор: <a href="https://sza.od.ua">Сергей Жигуненко</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+    </div>
+  </div>
+</footer>
+<button type="button" class="to-top" id="toTop" aria-label="Наверх" title="Наверх"><span class="gi gi-top" aria-hidden="true"></span></button>
+<span class="sr" role="status" aria-live="polite" id="status"></span>
+<script src="/assets/site.js"></script>
+</body>
+</html>

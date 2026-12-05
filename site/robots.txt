@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://knc.sza.od.ua/sitemap.xml

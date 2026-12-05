@@ -1,0 +1,130 @@
+name: CI
+run-name: KnC fast gates, KMP parity suites and client builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  fast-gates:
+    runs-on: windows-latest
+    steps:
+      # Rendered files in site/ are LF and check-site compares bytes; keep autocrlf off before checkout.
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run standalone fast checks (-NoHarness)
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File a.ps1 check -NoHarness
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run engineering gate fixture self-tests
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File a.ps1 test-gates
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify KnC_26 provenance inventory
+        shell: pwsh
+        run: |
+          python scripts/quality/check-knc26-transfer.py
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run port-ledger self-tests
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/port-ledger/test-port-ledger.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  parity-and-tests:
+    needs: fast-gates
+    runs-on: windows-latest
+    steps:
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Ensure Android SDK platform 35
+        shell: pwsh
+        run: |
+          $sdkRoot = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+          if (-not $sdkRoot) {
+            Write-Error 'ANDROID_HOME / ANDROID_SDK_ROOT is not set on runner.' -ErrorAction Continue
+            exit 2
+          }
+          $platformDir = Join-Path $sdkRoot 'platforms\android-35'
+          if (-not (Test-Path -LiteralPath $platformDir)) {
+            $sdkManager = Join-Path $sdkRoot 'cmdline-tools\latest\bin\sdkmanager.bat'
+            if (-not (Test-Path -LiteralPath $sdkManager)) {
+              Write-Error "Android platform 35 missing and sdkmanager not found under ${sdkRoot}: $sdkManager" -ErrorAction Continue
+              exit 2
+            }
+            'y' | & $sdkManager 'platforms;android-35'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Run KMP parity and all client unit suites (-NoHarness)
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File a.ps1 test -NoHarness
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  client-builds:
+    needs: fast-gates
+    runs-on: windows-latest
+    steps:
+      - name: Keep line endings as committed
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Ensure Android SDK platform 35
+        shell: pwsh
+        run: |
+          $sdkRoot = @($env:ANDROID_HOME, $env:ANDROID_SDK_ROOT) | Where-Object { $_ -and (Test-Path -LiteralPath $_) } | Select-Object -First 1
+          if (-not $sdkRoot) {
+            Write-Error 'ANDROID_HOME / ANDROID_SDK_ROOT is not set on runner.' -ErrorAction Continue
+            exit 2
+          }
+          $platformDir = Join-Path $sdkRoot 'platforms\android-35'
+          if (-not (Test-Path -LiteralPath $platformDir)) {
+            $sdkManager = Join-Path $sdkRoot 'cmdline-tools\latest\bin\sdkmanager.bat'
+            if (-not (Test-Path -LiteralPath $sdkManager)) {
+              Write-Error "Android platform 35 missing and sdkmanager not found under ${sdkRoot}: $sdkManager" -ErrorAction Continue
+              exit 2
+            }
+            'y' | & $sdkManager 'platforms;android-35'
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Package all four platform clients from one pinned instant
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File a.ps1 dist-all -NoHarness
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Verify generated content manifest parity across built clients
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File scripts/quality/check-content-pipeline.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run coverage-regression gate
+        shell: pwsh
+        run: |
+          pwsh -NoProfile -File a.ps1 coverage
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

@@ -1,0 +1,29 @@
+{
+  "include": [
+    "app_v2/src/main/java/com/sza/fastmediasorter/domain/game/**",
+    "app_v2/src/main/java/com/sza/fastmediasorter/data/game/**",
+    "app_v2/src/main/java/com/sza/fastmediasorter/ui/game/**",
+    "app_v2/src/main/java/com/sza/fastmediasorter/widget/GameLaunchWidgetProvider.kt",
+    "app_v2/src/main/res/drawable/bg_game_*.xml",
+    "app_v2/src/main/res/drawable/ic_game_*.xml",
+    "app_v2/src/main/res/drawable/ic_widget_game_*.xml",
+    "app_v2/src/main/res/layout*/activity_game*.xml",
+    "app_v2/src/main/res/layout/view_game_help_legend.xml",
+    "app_v2/src/main/res/layout/widget_game_launch.xml",
+    "app_v2/src/main/res/xml/widget_game_launch_info.xml",
+    "app_v2/src/main/res/values*/strings_game.xml",
+    "wear/src/main/java/com/sza/fastmediasorter/wear/domain/game/**",
+    "wear/src/main/java/com/sza/fastmediasorter/wear/ui/apps/game/**",
+    "wear/src/main/res/drawable/ic_app_game.xml"
+  ],
+  "exclude": [
+    {
+      "glob": "app_v2/src/main/java/com/sza/fastmediasorter/domain/game/GameStateRepository.kt",
+      "reason": "KnC defines a standalone GameStateRepository interface with non-destructive GameSnapshotLoadResult and GameType persistence; DataStoreGameStateRepository tracks the ported persistence implementation."
+    },
+    {
+      "glob": "app_v2/src/main/res/layout-land/activity_game_help.xml",
+      "reason": "KnC uses one scrollable activity_game_help.xml across portrait and landscape orientations instead of a separate landscape help layout."
+    }
+  ]
+}

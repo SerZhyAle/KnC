@@ -1,0 +1,487 @@
+:root {
+    --knc-bg: #fafafa;
+    --knc-surface: #ffffff;
+    --knc-text: #1f1f1f;
+    --knc-muted: #5f6368;
+    --knc-border: #d0d7de;
+    --knc-accent: #1976d2;
+    --knc-on-accent: #ffffff;
+    --knc-won-bg: #e8f5e9;
+    --knc-won-border: #2e7d32;
+    --knc-lost-bg: #ffebee;
+    --knc-lost-border: #c62828;
+    --knc-warn-bg: #fff8e1;
+    --knc-warn-border: #f9a825;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --knc-bg: #12161c;
+        --knc-surface: #1b222c;
+        --knc-text: #eef2f6;
+        --knc-muted: #a6b0bc;
+        --knc-border: #344050;
+        --knc-accent: #64b5f6;
+        --knc-on-accent: #0b1929;
+        --knc-won-bg: #16301d;
+        --knc-won-border: #66bb6a;
+        --knc-lost-bg: #36171a;
+        --knc-lost-border: #ef5350;
+        --knc-warn-bg: #33290e;
+        --knc-warn-border: #ffca28;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--knc-bg);
+    color: var(--knc-text);
+    line-height: 1.4;
+}
+
+.knc-shell {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 100dvh;
+}
+
+.knc-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.knc-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.knc-app-icon {
+    flex: 0 0 auto;
+    border-radius: 6px;
+}
+
+.knc-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.knc-header-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+button,
+select,
+.knc-link-button {
+    font: inherit;
+    font-size: 0.9rem;
+    color: var(--knc-text);
+    background: var(--knc-surface);
+    border: 1px solid var(--knc-border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover:not(:disabled),
+select:hover {
+    border-color: var(--knc-accent);
+}
+
+button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible,
+canvas:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--knc-accent);
+    outline-offset: 2px;
+}
+
+.knc-btn-primary {
+    background: var(--knc-accent);
+    color: var(--knc-on-accent);
+    border-color: var(--knc-accent);
+}
+
+.knc-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    background: var(--knc-surface);
+    border: 1px solid var(--knc-border);
+    border-radius: 8px;
+    padding: 8px 10px;
+}
+
+.knc-field {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.88rem;
+}
+
+.knc-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 0.92rem;
+}
+
+.knc-badge {
+    background: var(--knc-surface);
+    border: 1px solid var(--knc-border);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-size: 0.82rem;
+    color: var(--knc-muted);
+}
+
+.knc-stat {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.knc-banner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--knc-border);
+    font-size: 0.92rem;
+}
+
+.knc-banner-warn {
+    background: var(--knc-warn-bg);
+    border-color: var(--knc-warn-border);
+}
+
+.knc-banner-outcome[data-outcome="won"] {
+    background: var(--knc-won-bg);
+    border-color: var(--knc-won-border);
+}
+
+.knc-banner-outcome[data-outcome="lost"] {
+    background: var(--knc-lost-bg);
+    border-color: var(--knc-lost-border);
+}
+
+.knc-banner-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.knc-stage {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+}
+
+#knc-board-canvas {
+    width: min(100%, 540px);
+    aspect-ratio: 1 / 1;
+    max-height: 62dvh;
+    display: block;
+    background: var(--knc-surface);
+    border: 1px solid var(--knc-border);
+    border-radius: 8px;
+    touch-action: none;
+    user-select: none;
+}
+
+.knc-pad {
+    display: flex;
+    justify-content: center;
+}
+
+.knc-pad-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(56px, auto));
+    grid-template-areas:
+        ". up ."
+        "left skip right"
+        ". down .";
+    gap: 6px;
+    align-items: center;
+}
+
+.knc-pad-up { grid-area: up; }
+.knc-pad-left { grid-area: left; }
+.knc-pad-skip { grid-area: skip; }
+.knc-pad-right { grid-area: right; }
+.knc-pad-down { grid-area: down; }
+
+.knc-pad-btn {
+    min-height: 38px;
+    min-width: 56px;
+    font-weight: 600;
+}
+
+.knc-footer {
+    border-top: 1px solid var(--knc-border);
+    padding-top: 6px;
+}
+
+.knc-status-line {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--knc-muted);
+}
+
+.knc-dialog {
+    width: min(94vw, 600px);
+    max-height: 88dvh;
+    border: 1px solid var(--knc-border);
+    border-radius: 10px;
+    background: var(--knc-surface);
+    color: var(--knc-text);
+    padding: 16px;
+}
+
+.knc-dialog-compact {
+    width: min(92vw, 440px);
+}
+
+.knc-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.48);
+}
+
+.knc-help-layer {
+    position: fixed;
+    inset: 0;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: transparent;
+}
+
+.knc-help-layer::backdrop {
+    background: rgba(0, 0, 0, 0.35);
+}
+
+.knc-help-panel {
+    position: absolute;
+    box-sizing: border-box;
+    inset-inline-start: 8px;
+    inset-block-end: 8px;
+    width: min(calc(100% - 16px), 480px);
+    max-height: calc(50% - 16px);
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.knc-help-panel-start {
+    inset-block-start: 8px;
+    inset-block-end: auto;
+}
+
+.knc-help-panel .knc-dialog-body {
+    max-height: 28dvh;
+}
+
+.knc-help-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.knc-help-heading img {
+    width: 1.1rem;
+    height: 1.1rem;
+}
+
+.knc-help-answer p {
+    margin-block-end: 0;
+}
+
+.knc-help-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0 4px;
+    border-color: currentColor;
+    border-radius: 50%;
+    font-weight: 700;
+}
+
+.knc-help-marker-offscreen {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.knc-help-toggle {
+    position: absolute;
+}
+
+@media (any-pointer: coarse) {
+    .knc-help-marker {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}
+
+.knc-dialog h2 {
+    margin: 0 0 10px 0;
+    font-size: 1.1rem;
+}
+
+.knc-dialog-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-block-end: 10px;
+}
+
+.knc-dialog-heading h2 {
+    margin: 0;
+}
+
+.knc-help-button {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    min-width: 32px;
+    min-height: 32px;
+    padding: 3px;
+}
+
+.knc-help-button::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background: currentColor;
+    mask: url("knc-content/svg/ic_app_help.svg") center / contain no-repeat;
+    forced-color-adjust: none;
+}
+
+@media (any-pointer: coarse) {
+    .knc-help-button {
+        min-width: 48px;
+        min-height: 48px;
+    }
+}
+
+.knc-dialog h3 {
+    margin: 14px 0 6px 0;
+    font-size: 0.96rem;
+}
+
+.knc-dialog-body {
+    max-height: 62dvh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.knc-dialog-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+.knc-about-hero {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.knc-about-name {
+    margin: 0;
+    font-weight: 700;
+}
+
+.knc-muted {
+    margin: 2px 0 0 0;
+    font-size: 0.85rem;
+    color: var(--knc-muted);
+}
+
+.knc-legend-list,
+.knc-keys-list {
+    margin: 6px 0;
+    padding-left: 18px;
+}
+
+.knc-legend-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.knc-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.knc-diag-preview {
+    max-height: 220px;
+    overflow: auto;
+    padding: 8px;
+    border: 1px solid var(--knc-border);
+    border-radius: 6px;
+    background: var(--knc-bg);
+    font-size: 0.78rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.knc-diag-status {
+    font-weight: 600;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (forced-colors: active) {
+    .knc-help-button::before {
+        background: ButtonText;
+    }
+
+    button,
+    select,
+    .knc-banner,
+    .knc-controls,
+    .knc-dialog,
+    #knc-board-canvas {
+        border: 1px solid CanvasText;
+    }
+}

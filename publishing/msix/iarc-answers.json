@@ -1,0 +1,21 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "channel": "microsoft-store",
+  "copiedRatingId": null,
+  "freshQuestionnaireRequired": true,
+  "category": "Games",
+  "answers": {
+    "violence": false,
+    "fearOrHorror": false,
+    "sexualityOrNudity": false,
+    "simulatedGambling": false,
+    "profanityOrCrudeHumor": false,
+    "alcoholTobaccoOrDrugs": false,
+    "userGeneratedContentOrOnlineChat": false,
+    "locationSharing": false,
+    "inAppPurchases": false,
+    "unmoderatedThirdPartyContent": false
+  },
+  "notes": "Abstract turn-based survival puzzle game; complete fresh Microsoft Store IARC questionnaire in Partner Center before submission."
+}

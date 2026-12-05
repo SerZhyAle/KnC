@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_help_shortcut" translatable="false">%1$s (F1)</string>
+    <string name="action_confirm_new_run">Start new run</string>
+    <string name="help_overview">Overview</string>
+    <string name="help_full_rules">Full rules</string>
+    <string name="help_back_desc">Save progress and leave the current screen.</string>
+    <string name="help_level_desc">Shows the current level. Reach the Exit to advance.</string>
+    <string name="help_score_desc">Shows your running score across completed levels.</string>
+    <string name="help_turns_desc">Counts every move and skipped turn in the current level.</string>
+    <string name="help_board_view_desc">Tap toward an adjacent cell or swipe on the board to move, or use keyboard and D-pad controls.</string>
+    <string name="help_reset_desc">Starts a new game during play, advances after a win, or retries the level after capture.</string>
+    <string name="help_restart_desc">Restarts the current level from its initial layout while keeping your run.</string>
+    <string name="help_about_desc">Opens version, privacy, support, and diagnostic export options.</string>
+    <string name="help_move_desc">Moves the player one cell in the chosen direction.</string>
+    <string name="help_skip_desc">Stays on the current cell for one turn while enemies move.</string>
+    <string name="help_move_disabled">Movement controls are disabled while loading or after the level has ended.</string>
+    <string name="help_loading_disabled">This control is disabled until the board finishes loading.</string>
+    <string name="help_about_version_desc">Shows the installed app version for support messages.</string>
+    <string name="help_about_author_desc">Opens the author website in a browser when available.</string>
+    <string name="help_about_privacy_desc">Opens the KnC privacy policy in a browser.</string>
+    <string name="help_about_issues_desc">Opens the public issue tracker in a browser to report a bug.</string>
+    <string name="help_diag_preview_label">Redacted preview</string>
+    <string name="help_diag_preview_desc">Shows the redacted diagnostic text before you save or share the archive.</string>
+    <string name="game_type_picker_title">Board type</string>
+    <string name="game_type_square_growing">Square (growing)</string>
+    <string name="game_type_round_fixed">Round (fixed)</string>
+    <string name="game_type_button_content_description">Board type: %1$s</string>
+    <string name="game_type_switch_confirm_title">Change board type?</string>
+    <string name="game_type_switch_confirm_message">Changing the board type starts a new run at level 1 and clears the active board.</string>
+    <string name="game_board_focus_active">Board movement active - D-pad moves player, Back exits board</string>
+    <string name="game_board_focus_hint">Select the board to move with D-pad</string>
+    <string name="game_invalid_board_reason">Board error: %1$s</string>
+    <string name="game_invalid_board_invalid_size">invalid board size</string>
+    <string name="game_invalid_board_missing_player">missing player</string>
+    <string name="game_invalid_board_missing_kryvavitsa">missing Kryvavitsa</string>
+    <string name="game_invalid_board_missing_exit">missing exit</string>
+    <string name="game_invalid_board_exit_unreachable">exit unreachable</string>
+    <string name="game_invalid_board_kryvavitsa_unreachable">Kryvavitsa unreachable</string>
+    <string name="game_invalid_board_adjacent_enemy">enemy starts adjacent to player</string>
+    <string name="about_title">About</string>
+    <string name="about_description">Turn-based survival puzzle game based on the 1999 DOS original.</string>
+    <string name="about_version_format">Version: %1$s</string>
+    <string name="about_author_label">Author</string>
+    <string name="about_author_name" translatable="false">Serhii Zhyhunenko</string>
+    <string name="about_author_site" translatable="false">https://sza.od.ua</string>
+    <string name="about_companion_label">Watch version</string>
+    <string name="about_companion_watch_text">A standalone Wear OS version of Kryvavitsa and the Monster is also available for smartwatches.</string>
+    <string name="about_companion_watch_url" translatable="false"></string>
+    <string name="about_support_label">Privacy and support</string>
+    <string name="about_privacy_summary">Offline only. Zero telemetry, zero analytics, zero ads. Your game state stays locally on this device.</string>
+    <string name="about_support_contact">Support: %1$s</string>
+    <string name="about_support_response">Response: Best-effort, usually within a few days.</string>
+    <string name="about_support_retention">Diagnostic bundles sent to support are kept up to 90 days and deleted on request.</string>
+    <string name="about_privacy_link">Privacy Policy</string>
+    <string name="about_issues_link">Report a bug (GitHub Issues)</string>
+    <string name="action_export_diagnostics">Export diagnostics</string>
+    <string name="diag_title">Diagnostic bundle</string>
+    <string name="diag_privacy_notice">Nothing is sent automatically. Personal paths and secrets are redacted below before you share or save.</string>
+    <string name="diag_file_info">Archive: %1$s (%2$d bytes)</string>
+    <string name="diag_ceiling_notice">Archive exceeds the mail attachment limit; save it locally instead.</string>
+    <string name="diag_action_share">Send / Share</string>
+    <string name="diag_action_save">Save locally</string>
+    <string name="diag_help_save">Choose where to keep a copy of the ZIP on this device.</string>
+    <string name="diag_help_share">Choose where to share the ZIP. For archives too large to attach, save a local copy.</string>
+    <string name="diag_saved_status">Saved diagnostic bundle locally.</string>
+    <string name="diag_no_share_app">No share or mail handler found; use Save locally instead.</string>
+    <string name="diag_error_status">Could not prepare diagnostic bundle.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="wear_navigate_back">Назад</string>
+    <string name="wear_action_cancel">Скасувати</string>
+    <string name="wear_action_confirm_new_run">Почати спочатку</string>
+    <string name="wear_game_menu_skin">Оформлення</string>
+    <string name="wear_game_menu_board_type">Тип поля</string>
+    <string name="wear_game_type_round_fixed">Кругле (фікс.)</string>
+    <string name="wear_game_type_square_growing">Квадрат (зростає)</string>
+    <string name="wear_game_type_switch_confirm_title">Змінити тип поля?</string>
+    <string name="wear_game_type_switch_confirm_message">Зміна типу поля почне нову гру з рівня 1 і скине поточне поле.</string>
+    <string name="wear_game_generation_error">Не вдалося підготувати поле.</string>
+    <string name="wear_game_retry">Повторити</string>
+    <string name="wear_game_rules_controls">Відкривайте гру зі списку застосунків на годиннику або додайте плитку «Кривавиця» у виборі плиток, щоб одразу повертатися до партії. Проведіть по полю, щоб зробити хід. Натисніть «Пропустити хід» праворуч або утримуйте поле, щоб відкрити меню. Щоб вийти з гри, натисніть «Назад» ліворуч або проведіть праворуч від лівого краю екрана.</string>
+    <string name="wear_rules_controls_title">Керування на годиннику</string>
+    <string name="wear_rules_control_board">1. Поле: проведіть у потрібному напрямку для ходу на клітинку або утримуйте поле, щоб відкрити меню.</string>
+    <string name="wear_rules_control_skip">2. Пропустити хід (праворуч): пропускає один хід, доки вороги рухаються. Ховається після перемоги чи упіймання.</string>
+    <string name="wear_rules_control_back">3. Назад (ліворуч): зберігає поступ і виходить з екрана або закриває відкрите меню.</string>
+    <string name="wear_rules_control_stats">4. Шкала та підсумок: показує рівень, рахунок і ходи довкола поля, а наприкінці рівня - кнопку продовження чи повтору.</string>
+    <string name="wear_rules_control_menu">5. Меню: перезапуск рівня, нова гра, вибір оформлення та типу поля, екран «Про програму» і ці правила.</string>
+    <string name="wear_rules_about_version">1. Версія: показує встановлену версію застосунку для годинника під час звернення до підтримки.</string>
+    <string name="wear_rules_about_diagnostics">2. Експорт діагностики: готує знеособлений архів стану й журналу перед збереженням.</string>
+    <string name="wear_rules_about_save">3. Зберегти копію: записує знеособлений діагностичний архів до внутрішньої теки годинника.</string>
+    <string name="wear_rules_about_discard">4. Скасувати: видаляє тимчасовий попередній перегляд архіву без збереження копії.</string>
+    <string name="wear_tile_play_action">Грати</string>
+    <string name="wear_tile_description">Відкрити гру Кривавиця та Монстр одразу на годиннику.</string>
+    <string name="wear_about_title">Про програму</string>
+    <string name="wear_about_description">Покрокова логічна гра на виживання за мотивами оригіналу для DOS 1999 року.</string>
+    <string name="wear_about_version_format">Версія: %1$s</string>
+    <string name="wear_about_author_label">Автор</string>
+    <string name="wear_about_companion_label">Застосунок для телефону</string>
+    <string name="wear_about_companion_phone_text">Також доступно для телефонів і планшетів Android: Кривавиця і Чудовисько.</string>
+    <string name="wear_about_support_label">Приватність і підтримка</string>
+    <string name="wear_about_privacy_summary">Працює офлайн. Без телеметрії, аналітики та реклами.</string>
+    <string name="wear_about_support_contact">Підтримка: %1$s</string>
+    <string name="wear_about_support_response">Відповідь: за можливості, зазвичай протягом кількох днів.</string>
+    <string name="wear_about_diagnostics">Експорт діагностики</string>
+    <string name="wear_diag_privacy_notice">Нічого не надсилається автоматично. Шляхи та секрети приховано нижче.</string>
+    <string name="wear_diag_file_info">%1$s (%2$d Б)</string>
+    <string name="wear_diag_save">Зберегти копію</string>
+    <string name="wear_diag_discard">Скасувати</string>
+    <string name="wear_diag_saved">Діагностичний архів збережено локально.</string>
+    <string name="wear_diag_error">Не вдалося підготувати діагностику.</string>
+</resources>

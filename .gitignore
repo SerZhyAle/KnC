@@ -1,0 +1,86 @@
+# Local working material: the task flow's ledger, specs and run journals
+/PLAN/
+/temp/
+/dev/
+/logs/
+/DOWNLOADS/
+/.secrets/
+
+# Local agent rules, config, memory, and portfolio/harness glue (REPO-LAYOUT 0.12 rule 8, RELEASE-LEDGER 0.3)
+/CLAUDE.md
+/AGENTS.md
+/GEMINI.md
+/.claude/
+/.agents/
+/.codex/
+/.gemini/
+/memory/
+/.scratchpad/
+/.sza-canon.json
+/.sza-profile.json
+/docs/contracts/
+/docs/DOCUMENT_REGISTRY.jsonl
+/docs/releases/
+/r0.ps1
+/r1.ps1
+/r2.ps1
+/r3.ps1
+/rm.ps1
+/rs.ps1
+/rw.ps1
+/r0.cmd
+/r1.cmd
+/r2.cmd
+/r3.cmd
+/rm.cmd
+/rs.cmd
+/rw.cmd
+/tools/harness.ps1
+
+# Secrets and signing material
+*.jks
+*.keystore
+keystore.properties
+*signing*.properties
+*.p12
+*.pfx
+*.pem
+*.snk
+.env
+local.properties
+*token*
+*.token
+*secret*
+secrets.*
+
+# Historical KnC 1999 / KnC_26 archive binaries transferred with SHA-256 provenance (KNCGAM-0015; never executed by builds)
+!content/knc26/OLD/*.exe
+!content/knc26/OLD/**/*.exe
+!content/knc26/OLD/**/*.EXE
+!content/knc26/OLD/**/*.dll
+!content/knc26/OLD/**/*.ZIP
+
+# Gradle, Kotlin and Android
+.gradle/
+.kotlin/
+build/
+.cxx/
+captures/
+kotlin-js-store/
+*.iml
+.idea/
+
+# Web
+node_modules/
+dist/
+
+# Bulky test data
+/test_media/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Desktop Windows packaging
+/publishing/msix/stage/
+/publishing/msix/dist/

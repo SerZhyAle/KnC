@@ -1,0 +1,84 @@
+{
+  "schema": "1",
+  "contract": "DIAGNOSTIC-REPORT 0.16 / redaction-structured-value.txt",
+  "cases": [
+    {
+      "name": "catalog-json-access-pin",
+      "input": "folderParams={\"folders\":[{\"label\":\"Family\",\"accessPin\":\"4821\",\"slideshowInterval\":15}]}",
+      "expectedSubstring": "\"accessPin\":\"[REDACTED]\"",
+      "forbiddenSubstring": "4821"
+    },
+    {
+      "name": "catalog-query-token",
+      "input": "lastOpened=https://media.example.test/play?id=17&token=Zk93mQ&lang=en",
+      "expectedSubstring": "token=[REDACTED]",
+      "forbiddenSubstring": "Zk93mQ"
+    },
+    {
+      "name": "catalog-connection-password",
+      "input": "source=Host=nas.example.test;Port=22;User=guest;Password=Hq7-pL2x;Timeout=15",
+      "expectedSubstring": "Password=[REDACTED]",
+      "forbiddenSubstring": "Hq7-pL2x"
+    },
+    {
+      "name": "windows-appdata-native",
+      "input": "Save path: C:\\Users\\Alice\\AppData\\Roaming\\KnC\\knc-desktop.properties",
+      "expectedSubstring": "<APP_DATA>",
+      "forbiddenSubstring": "Alice"
+    },
+    {
+      "name": "windows-appdata-json-escaped",
+      "input": "{\"saveFile\":\"C:\\\\Users\\\\Alice\\\\AppData\\\\Roaming\\\\KnC\\\\knc-desktop.properties\"}",
+      "expectedSubstring": "<APP_DATA>",
+      "forbiddenSubstring": "Alice"
+    },
+    {
+      "name": "windows-appdata-forward-slash",
+      "input": "path=C:/Users/Alice/AppData/Roaming/KnC/knc-desktop.properties",
+      "expectedSubstring": "<APP_DATA>",
+      "forbiddenSubstring": "Alice"
+    },
+    {
+      "name": "windows-appdata-file-uri-encoded",
+      "input": "uri=file:///C:/Users/Alice%20Smith/AppData/Roaming/KnC/save.txt",
+      "expectedSubstring": "<APP_DATA>",
+      "forbiddenSubstring": "Alice"
+    },
+    {
+      "name": "android-appdata-path",
+      "input": "datastore=/data/user/0/com.sza.knc/files/datastore/knc_game.preferences_pb",
+      "expectedSubstring": "<APP_DATA>",
+      "forbiddenSubstring": "/data/user/0/"
+    },
+    {
+      "name": "url-userinfo-special-chars",
+      "input": "remote=https://bob:p@ss/1?a#b@stream.example.test/feed",
+      "expectedSubstring": "https://[REDACTED]@stream.example.test/feed",
+      "forbiddenSubstring": "p@ss"
+    },
+    {
+      "name": "html-escaped-query-secret",
+      "input": "href=https://cdn.example.test/v?item=1&amp;X-Amz-Signature=deadbeef&amp;api_key=k999",
+      "expectedSubstring": "X-Amz-Signature=[REDACTED]",
+      "forbiddenSubstring": "deadbeef"
+    },
+    {
+      "name": "xtream-credential-in-path",
+      "input": "url=https://panel.example.test/live/alice/s3cr3t/42.ts",
+      "expectedSubstring": "/live/[REDACTED]/[REDACTED]/42.ts",
+      "forbiddenSubstring": "s3cr3t"
+    },
+    {
+      "name": "exchange-private-fields",
+      "input": "deviceToken=dt-9911 pairingCode=842190 certFingerprint=AA:BB:CC:DD exchangeLogin=user1 exchangeServer=https://ex.local",
+      "expectedSubstring": "deviceToken=[REDACTED]",
+      "forbiddenSubstring": "dt-9911"
+    },
+    {
+      "name": "pem-private-key-multiline",
+      "input": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCtest\n-----END PRIVATE KEY-----",
+      "expectedSubstring": "[REDACTED]",
+      "forbiddenSubstring": "MIIEvQIBADAN"
+    }
+  ]
+}

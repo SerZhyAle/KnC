@@ -1,0 +1,82 @@
+{
+  "schema": "1",
+  "origin": "https://knc.sza.od.ua",
+  "tier": "page",
+  "locales": [
+    "en",
+    "ru",
+    "uk"
+  ],
+  "webAppPath": "/play/",
+  "groups": {
+    "landing": {
+      "en": "/",
+      "ru": "/ru/",
+      "uk": "/uk/"
+    },
+    "guide": {
+      "en": "/guide/",
+      "ru": "/ru/guide/",
+      "uk": "/uk/guide/"
+    },
+    "history": {
+      "en": "/history/",
+      "ru": "/ru/history/",
+      "uk": "/uk/history/"
+    },
+    "whats-new": {
+      "en": "/whats-new/",
+      "ru": "/ru/whats-new/",
+      "uk": "/uk/whats-new/"
+    },
+    "privacy": {
+      "en": "/privacy/",
+      "ru": "/ru/privacy/",
+      "uk": "/uk/privacy/"
+    },
+    "support": {
+      "en": "/support/",
+      "ru": "/ru/support/",
+      "uk": "/uk/support/"
+    },
+    "install-trust": {
+      "en": "/install-trust/",
+      "ru": "/ru/install-trust/",
+      "uk": "/uk/install-trust/"
+    }
+  },
+  "installTrust": {
+    "en": "/install-trust/",
+    "ru": "/ru/install-trust/",
+    "uk": "/uk/install-trust/"
+  },
+  "privacy": {
+    "en": "/privacy/",
+    "ru": "/ru/privacy/",
+    "uk": "/uk/privacy/"
+  },
+  "support": {
+    "en": "/support/",
+    "ru": "/ru/support/",
+    "uk": "/uk/support/"
+  },
+  "notFound": "/404.html",
+  "uaForwarder": "/ua/",
+  "sitemap": "/sitemap.xml",
+  "robots": "/robots.txt",
+  "heldAddresses": [
+    "https://knc.sza.od.ua/",
+    "https://knc.sza.od.ua/ru/",
+    "https://knc.sza.od.ua/uk/",
+    "https://knc.sza.od.ua/play/",
+    "https://knc.sza.od.ua/privacy/",
+    "https://knc.sza.od.ua/ru/privacy/",
+    "https://knc.sza.od.ua/uk/privacy/",
+    "https://knc.sza.od.ua/support/",
+    "https://knc.sza.od.ua/ru/support/",
+    "https://knc.sza.od.ua/uk/support/",
+    "https://knc.sza.od.ua/install-trust/",
+    "https://knc.sza.od.ua/ru/install-trust/",
+    "https://knc.sza.od.ua/uk/install-trust/"
+  ]
+}

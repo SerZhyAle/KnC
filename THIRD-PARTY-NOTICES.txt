@@ -1,0 +1,132 @@
+THIRD-PARTY SOFTWARE NOTICES AND INFORMATION
+KnC: Kryvavitsa and the Monster (Windows Desktop)
+
+This package includes first-party KnC code and canonical content assets (see content/knc26/provenance.json)
+together with the third-party runtime and library components listed below.
+
+================================================================================
+1. JetBrains Runtime 21 (OpenJDK 21, jlinked runtime image)
+================================================================================
+Component:  JetBrains Runtime 21 (OpenJDK 21)
+Licence:    GNU General Public License, version 2, with the Classpath Exception
+            and the Assembly Exception
+Upstream:   https://github.com/JetBrains/JetBrainsRuntime
+Licence:    https://openjdk.org/legal/gplv2+ce.html
+Local text: runtime/legal/java.base/LICENSE
+            runtime/legal/java.base/ASSEMBLY_EXCEPTION
+            runtime/legal/java.base/ADDITIONAL_LICENSE_INFO
+
+================================================================================
+2. OpenJDK Bundled Third-Party Libraries (runtime/legal/<module>/)
+================================================================================
+Component:  OpenJDK runtime module dependencies (including ICU, CLDR, Unicode,
+            zlib, FreeType, HarfBuzz, Little CMS (lcms), libpng, libjpeg,
+            giflib, Mesa 3D, ASM, public_suffix, SipHash, wepoll, and XML
+            module notices such as Apache BCEL, DOM, JCup, Xalan, Xerces)
+Licence:    Per-component open-source licences (MIT, BSD, Zlib, FTL, Unicode,
+            Apache-2.0, GPL-2.0+CE) shipped with the linked runtime modules
+Upstream:   https://github.com/openjdk/jdk21u
+Local text: Full notices and licence texts are included under runtime/legal/
+
+================================================================================
+3. Kotlin Standard Library
+================================================================================
+Component:  org.jetbrains.kotlin:kotlin-stdlib (and kotlin-stdlib-jdk7/jdk8)
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/JetBrains/kotlin
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+4. Compose Multiplatform
+================================================================================
+Component:  org.jetbrains.compose.desktop:desktop-jvm-windows-x64,
+            desktop, desktop-jvm, animation, animation-core, foundation,
+            foundation-layout, material, material-ripple, runtime,
+            runtime-saveable, ui, ui-geometry, ui-graphics, ui-skiko, ui-text,
+            ui-tooling-preview, ui-unit, ui-util
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/JetBrains/compose-multiplatform
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+5. AndroidX and JetBrains AndroidX Support Libraries
+================================================================================
+Component:  androidx.collection (collection, collection-jvm),
+            androidx.compose.runtime (runtime, runtime-annotation,
+            runtime-retain, runtime-saveable),
+            androidx.savedstate (savedstate, savedstate-compose),
+            androidx.annotation,
+            org.jetbrains.androidx.lifecycle (lifecycle-common,
+            lifecycle-runtime, lifecycle-runtime-compose),
+            org.jetbrains.androidx.savedstate (savedstate, savedstate-compose)
+Licence:    Apache License, Version 2.0
+Upstream:   https://android.googlesource.com/platform/frameworks/support
+            https://github.com/JetBrains/compose-multiplatform-core
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+6. Skiko (Skia for Kotlin)
+================================================================================
+Component:  org.jetbrains.skiko:skiko, skiko-awt, skiko-awt-runtime-windows-x64
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/JetBrains/skiko
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+7. Skia Graphics Library (embedded in Skiko Windows x64 native library)
+================================================================================
+Component:  Skia and bundled third-party codecs/shapers (Expat, FreeType,
+            HarfBuzz, ICU, libjpeg-turbo, libpng, libwebp, zlib)
+Licence:    BSD 3-Clause License (Skia) and permissive upstream licences
+Upstream:   https://skia.org
+            https://skia.googlesource.com/skia
+Licence:    https://skia.googlesource.com/skia/+/main/LICENSE
+
+================================================================================
+8. JetBrains Runtime API
+================================================================================
+Component:  org.jetbrains.runtime:jbr-api
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/JetBrains/JetBrainsRuntime
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+9. Kotlinx Coroutines
+================================================================================
+Component:  org.jetbrains.kotlinx:kotlinx-coroutines-core,
+            kotlinx-coroutines-core-jvm, kotlinx-coroutines-swing
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/Kotlin/kotlinx.coroutines
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+10. Kotlinx AtomicFU
+================================================================================
+Component:  org.jetbrains.kotlinx:atomicfu, atomicfu-jvm
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/Kotlin/kotlinx-atomicfu
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+11. JSpecify
+================================================================================
+Component:  org.jspecify:jspecify
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/jspecify/jspecify
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+12. JetBrains Java Annotations
+================================================================================
+Component:  org.jetbrains:annotations
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/JetBrains/java-annotations
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+13. Java Native Access (JNA)
+================================================================================
+Component:  net.java.dev.jna:jna, net.java.dev.jna:jna-platform (5.6.0)
+Licence:    Apache License 2.0 (dual-licensed with LGPL-2.1; used under Apache-2.0)
+Upstream:   https://github.com/java-native-access/jna
+Licence:    https://www.apache.org/licenses/LICENSE-2.0

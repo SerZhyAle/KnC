@@ -1,0 +1,1144 @@
+{
+  "origin": "https://knc.sza.od.ua",
+  "publicName": "KnC: Kryvavitsa and the Monster",
+  "shortName": "KnC",
+  "repository": "SerZhyAle/knc",
+  "repositoryUrl": "https://github.com/SerZhyAle/knc",
+  "issueTrackerUrl": "https://github.com/SerZhyAle/knc/issues",
+  "releasesLatestUrl": "https://github.com/SerZhyAle/knc/releases/latest",
+  "contactEmail": "sza@ukr.net",
+  "wingetCommand": "winget install SZA.KnC",
+  "hubUrl": "https://sza.od.ua",
+  "githubProfileUrl": "https://github.com/SerZhyAle",
+  "socialCardPath": "/assets/social-card.png",
+  "ogLocales": {
+    "en": "en_US",
+    "ru": "ru_RU",
+    "uk": "uk_UA"
+  },
+  "groups": [
+    { "id": "landing", "en": "/", "ru": "/ru/", "uk": "/uk/" },
+    { "id": "guide", "en": "/guide/", "ru": "/ru/guide/", "uk": "/uk/guide/" },
+    { "id": "history", "en": "/history/", "ru": "/ru/history/", "uk": "/uk/history/" },
+    { "id": "whats-new", "en": "/whats-new/", "ru": "/ru/whats-new/", "uk": "/uk/whats-new/" },
+    { "id": "privacy", "en": "/privacy/", "ru": "/ru/privacy/", "uk": "/uk/privacy/" },
+    { "id": "support", "en": "/support/", "ru": "/ru/support/", "uk": "/uk/support/" },
+    { "id": "install-trust", "en": "/install-trust/", "ru": "/ru/install-trust/", "uk": "/uk/install-trust/" }
+  ],
+  "familyMap": [
+    {
+      "tool": "Fast Media Sorter & Organizer",
+      "url": "https://serzhyale.github.io/FastMediaSorter_mob_v2/",
+      "type": {
+        "en": "Android media sorter",
+        "ru": "Сортировщик медиа для Android",
+        "uk": "Сортувальник медіа для Android"
+      }
+    },
+    {
+      "tool": "Fast Media Sorter & Sharing for Windows",
+      "url": "https://serzhyale.github.io/FastMediaSorter_Lite/",
+      "type": {
+        "en": "Windows media and file manager",
+        "ru": "Медиа- и файловый менеджер для Windows",
+        "uk": "Медіа- та файловий менеджер для Windows"
+      }
+    },
+    {
+      "tool": "FastMediaSorter for Web",
+      "url": "https://serzhyale.github.io/FastMediaSorter_WEB/",
+      "type": {
+        "en": "Browser media sorter",
+        "ru": "Браузерный сортировщик медиа",
+        "uk": "Браузерний сортувальник медіа"
+      }
+    },
+    {
+      "tool": "CyrFlip",
+      "url": "https://serzhyale.github.io/CyrFlip/",
+      "type": {
+        "en": "Windows layout fixer",
+        "ru": "Исправление раскладки Windows",
+        "uk": "Виправлення розкладки Windows"
+      }
+    },
+    {
+      "tool": "doc-html-translate",
+      "url": "https://serzhyale.github.io/doc-html-translate/",
+      "type": {
+        "en": "Windows ebook converter",
+        "ru": "Конвертер и переводчик книг для Windows",
+        "uk": "Конвертер і перекладач книг для Windows"
+      }
+    },
+    {
+      "tool": "FileDO",
+      "url": "https://serzhyale.github.io/FileDO/",
+      "type": {
+        "en": "Windows storage CLI",
+        "ru": "Консольная утилита проверки накопителей",
+        "uk": "Консольна утиліта перевірки носіїв"
+      }
+    },
+    {
+      "tool": "STREAMS Player",
+      "url": "https://serzhyale.github.io/StreamsPlayer/",
+      "type": {
+        "en": "Windows stream player",
+        "ru": "Плеер потокового видео для Windows",
+        "uk": "Програвач потокового відео для Windows"
+      }
+    },
+    {
+      "tool": "OneClickRunner",
+      "url": "https://serzhyale.github.io/OneClickRunner/",
+      "type": {
+        "en": "Windows tray launcher",
+        "ru": "Запуск команд из трея Windows",
+        "uk": "Запуск команд із трею Windows"
+      }
+    },
+    {
+      "tool": "Universal Agent Kit",
+      "url": "https://serzhyale.github.io/universal-agent-kit/",
+      "type": {
+        "en": "AI-dev methodology",
+        "ru": "Методика разработки с ИИ",
+        "uk": "Методика розробки з ШІ"
+      }
+    },
+    {
+      "tool": "DeviceInfo",
+      "url": "https://serzhyale.github.io/DeviceInfo_Android/",
+      "type": {
+        "en": "Android and Wear OS device information",
+        "ru": "Сведения об устройстве Android и Wear OS",
+        "uk": "Відомості про пристрій Android та Wear OS"
+      }
+    },
+    {
+      "tool": "Tourist",
+      "url": "https://serzhyale.github.io/Tourist_Android/",
+      "type": {
+        "en": "Android and Wear OS hiking kit",
+        "ru": "Набор для походов на Android и Wear OS",
+        "uk": "Набір для походів на Android та Wear OS"
+      }
+    },
+    {
+      "tool": "Filler",
+      "url": "https://serzhyale.github.io/Filler_Android/",
+      "type": {
+        "en": "Android and Wear OS storage filler",
+        "ru": "Тестовое заполнение памяти Android и Wear OS",
+        "uk": "Тестове заповнення пам'яті Android та Wear OS"
+      }
+    },
+    {
+      "tool": "SZA (hub)",
+      "url": "https://sza.od.ua",
+      "type": {
+        "en": "Portfolio",
+        "ru": "Портфолио проектов",
+        "uk": "Портфоліо проєктів"
+      }
+    }
+  ],
+  "chrome": {
+    "en": {
+      "navGuide": "Guide",
+      "navGet": "Play / Get",
+      "themeToLight": "Switch to light theme",
+      "themeToDark": "Switch to dark theme",
+      "toTop": "Scroll to top",
+      "copyIdle": "Copy",
+      "copyDone": "Copied",
+      "expandAll": "Expand all",
+      "collapseAll": "Collapse all",
+      "breadcrumbHome": "Home",
+      "socialAlt": "KnC: Kryvavitsa and the Monster game preview card",
+      "footerMoreTools": "More tools by SZA",
+      "footerAuthorPrefix": "Author:",
+      "footerAuthorName": "Serhii Zhyhunenko",
+      "footerContactLabel": "Contact:",
+      "footerLinks": [
+        { "group": "landing", "label": "Home" },
+        { "group": "guide", "label": "How to play" },
+        { "group": "history", "label": "History (1999-2026)" },
+        { "group": "whats-new", "label": "What's new" },
+        { "group": "install-trust", "label": "Windows install trust" },
+        { "group": "privacy", "label": "Privacy policy" },
+        { "group": "support", "label": "Support" }
+      ]
+    },
+    "ru": {
+      "navGuide": "Правила",
+      "navGet": "Играть",
+      "themeToLight": "Включить светлую тему",
+      "themeToDark": "Включить тёмную тему",
+      "toTop": "Наверх",
+      "copyIdle": "Копировать",
+      "copyDone": "Скопировано",
+      "expandAll": "Развернуть все",
+      "collapseAll": "Свернуть все",
+      "breadcrumbHome": "Главная",
+      "socialAlt": "Карточка игры KnC: Kryvavitsa and the Monster",
+      "footerMoreTools": "Другие проекты SZA",
+      "footerAuthorPrefix": "Автор:",
+      "footerAuthorName": "Сергей Жигуненко",
+      "footerContactLabel": "Связь:",
+      "footerLinks": [
+        { "group": "landing", "label": "Главная" },
+        { "group": "guide", "label": "Как играть" },
+        { "group": "history", "label": "История (1999-2026)" },
+        { "group": "whats-new", "label": "Что нового" },
+        { "group": "install-trust", "label": "Проверка SmartScreen" },
+        { "group": "privacy", "label": "Приватность" },
+        { "group": "support", "label": "Поддержка" }
+      ]
+    },
+    "uk": {
+      "navGuide": "Правила",
+      "navGet": "Грати",
+      "themeToLight": "Увімкнути світлу тему",
+      "themeToDark": "Увімкнути темну тему",
+      "toTop": "Догори",
+      "copyIdle": "Копіювати",
+      "copyDone": "Скопійовано",
+      "expandAll": "Розгорнути всі",
+      "collapseAll": "Згорнути всі",
+      "breadcrumbHome": "Головна",
+      "socialAlt": "Картка гри KnC: Kryvavitsa and the Monster",
+      "footerMoreTools": "Інші проєкти SZA",
+      "footerAuthorPrefix": "Автор:",
+      "footerAuthorName": "Сергій Жигуненко",
+      "footerContactLabel": "Зв'язок:",
+      "footerLinks": [
+        { "group": "landing", "label": "Головна" },
+        { "group": "guide", "label": "Як грати" },
+        { "group": "history", "label": "Історія (1999-2026)" },
+        { "group": "whats-new", "label": "Що нового" },
+        { "group": "install-trust", "label": "Перевірка SmartScreen" },
+        { "group": "privacy", "label": "Приватність" },
+        { "group": "support", "label": "Підтримка" }
+      ]
+    }
+  },
+  "pages": {
+    "landing": {
+      "en": {
+        "title": "KnC: Kryvavitsa and the Monster - Survival Puzzle",
+        "description": "Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.",
+        "kicker": "Turn-based survival puzzle - Android, Wear OS, Windows, Web",
+        "h1": "Outmaneuver Kryvavitsa and reach the Exit.",
+        "lead": "Fast turn-based survival puzzle game kept from the DOS original of 13 February 1999.",
+        "whatfor": "You control the Monster on a growing square grid or a fixed round watch board, predict shuffled Shadows, and survive Kryvavitsa across four native and browser editions.",
+        "proofTitle": "Core scenarios",
+        "proofCards": [
+          {
+            "kicker": "Square growing board",
+            "title": "Outgrow each stage without getting cornered",
+            "text": "Every cleared round expands the board and increases hazard density while keeping the rules deterministic."
+          },
+          {
+            "kicker": "Round fixed board",
+            "title": "Play tactical runs tuned for circular screens",
+            "text": "Designed for standalone Wear OS watches and equally playable on phone, tablet, TV, desktop, and web."
+          },
+          {
+            "kicker": "Three visual modes",
+            "title": "Switch between Classic 1999, Windows 2003, and Color",
+            "text": "Jump between original 1999 DOS sprites, 2003 desktop GIFs, and modern high-contrast vector tiles."
+          }
+        ],
+        "getTitle": "Play or install",
+        "playWebLabel": "Play in browser (/play/)",
+        "githubReleasesLabel": "GitHub Releases",
+        "sourceCodeLabel": "Source code",
+        "trustLinkLabel": "Windows SmartScreen guide",
+        "copyBoxPrefix": "winget",
+        "copyBoxRest": "install SZA.KnC",
+        "getMeta": "Supported editions: Web app (/play/), Windows portable ZIP & winget, Android (phone, tablet, TV) & Wear OS APKs.",
+        "quickstartTitle": "Quick start",
+        "quickstart": [
+          "Open the browser edition at /play/ for instant play, or download the Windows ZIP or Android APK from GitHub Releases.",
+          "Pick the growing square or fixed round board and select your visual mode and one of 13 UI languages.",
+          "Move the Monster step by step with arrow keys, swipes, or tap, skip a turn to bait Shadows, and reach the green Exit."
+        ],
+        "featuresTitle": "Built on one shared core",
+        "features": [
+          {
+            "title": "Shared rules across four editions",
+            "bullets": [
+              "One Kotlin Multiplatform game engine drives Android, Wear OS, Windows desktop, and browser clients.",
+              "Saved games record rules and content versions so runs resume cleanly."
+            ]
+          },
+          {
+            "title": "Controls for every device",
+            "bullets": [
+              "Desktop and web support keyboard arrows, WASD, tap, mouse click, and F1 help.",
+              "Android TV uses D-pad navigation, while Wear OS supports board swipes, Skip turn, and native Back."
+            ]
+          },
+          {
+            "title": "13 UI languages and zero telemetry",
+            "bullets": [
+              "Interface strings ship in 13 languages with localized built-in rules and piece legends.",
+              "Offline local persistence only: zero analytics, zero ads, and optional redacted diagnostic export."
+            ]
+          }
+        ],
+        "historyTitle": "A 27-year history from 1999 DOS to 2026",
+        "historyText": "KnC began on 13 February 1999 as a DOS survival puzzle, evolved through 2003-2005 Visual Basic rewrites and the KnC_26 web remake, and now ships with its archived DOS/Windows lineage preserved in full.",
+        "historyLinkLabel": "Read the full history (1999-2026)",
+        "guidesTitle": "Guides, releases, and trust",
+        "guidesIntro": "Everything players and reviewers need is one click away.",
+        "guidesCards": [
+          { "group": "guide", "title": "How to play & controls", "text": "Board types, Shadow behavior, scoring, and shortcuts for every platform." },
+          { "group": "whats-new", "title": "What's new", "text": "Recent gameplay, localization, and packaging changes rendered from CHANGELOG." },
+          { "group": "install-trust", "title": "Windows install trust", "text": "Why SmartScreen appears on unsigned ZIP builds, what to click, and what KnC never does." },
+          { "group": "privacy", "title": "Privacy & permissions", "text": "Local storage inventory, zero telemetry proof, and 90-day diagnostic retention." },
+          { "group": "support", "title": "Support & bug reports", "text": "GitHub Issues, private support mail (sza@ukr.net), and diagnostic archive steps." }
+        ],
+        "detailsTitle": "Technical details & compatibility",
+        "detailsControls": true,
+        "details": [
+          {
+            "id": "editions",
+            "num": "01",
+            "summary": "Editions, requirements, and controls",
+            "paragraphs": [
+              "Android edition (KNC_A) targets phones, tablets, and Android TV with optional launcher widget. Wear OS edition (KNC_A_WEAR) runs standalone on circular watches with an optional Kryvavitsa tile.",
+              "Windows desktop ships as a self-contained x64 portable ZIP and winget package (SZA.KnC). The web edition runs locally in modern desktop and mobile browsers at /play/."
+            ]
+          },
+          {
+            "id": "visuals",
+            "num": "02",
+            "summary": "Visual modes and original assets",
+            "paragraphs": [
+              "Original 1999 mode renders DOSBox reference sprites over a bright cyan field (#00aaaa). Windows 2003 mode uses classic animated GIF sprites from OLD/KnC_NEW/ and OLD/KNC3/.",
+              "Color mode renders crisp vector tiles generated from canonical SVG pieces with high-contrast boundaries."
+            ]
+          },
+          {
+            "id": "privacy-summary",
+            "num": "03",
+            "summary": "Local persistence and redacted diagnostics",
+            "paragraphs": [
+              "Game state stays in private app storage (Android/Wear DataStore), %APPDATA%\\KnC\\knc-desktop.properties (Windows), or browser localStorage (Web).",
+              "Export diagnostics builds a redacted ZIP archive with a visible summary and file list before you choose to save or share it."
+            ]
+          },
+          {
+            "id": "credits",
+            "num": "04",
+            "summary": "Author and provenance",
+            "paragraphs": [
+              "Created by Serhii Zhyhunenko (SZA) in February 1999 and unified in 2026 across Kotlin Multiplatform clients while preserving the KnC_26 archive and sprites."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "KnC: Крывавица и Чудовище - логическая игра",
+        "description": "Пошаговая игра на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.",
+        "kicker": "Пошаговая головоломка на выживание - Android, Wear OS, Windows, Web",
+        "h1": "Перехитрите Крывавицу и выведите Чудовище к Выходу.",
+        "lead": "Быстрая пошаговая игра на выживание, сохранённая из оригинала для DOS от 13 февраля 1999 года.",
+        "whatfor": "Вы управляете Чудовищем на растущем квадратном поле или фиксированном круглом поле для часов, просчитываете ходы перемешанных Теней и обходите Крывавицу на четырёх платформах.",
+        "proofTitle": "Основные режимы игры",
+        "proofCards": [
+          {
+            "kicker": "Растущее квадратное поле",
+            "title": "Проходите уровни на увеличивающемся поле",
+            "text": "Каждый новый уровень расширяет поле и усложняет маршруты, сохраняя честные и детерминированные правила."
+          },
+          {
+            "kicker": "Круглое фиксированное поле",
+            "title": "Тактические партии для круглого экрана часов",
+            "text": "Создано для автономных часов Wear OS и полностью доступно на телефоне, планшете, ТВ, Windows и в браузере."
+          },
+          {
+            "kicker": "Три режима оформления",
+            "title": "Классика 1999, Windows 2003 и векторный стиль",
+            "text": "Переключайтесь между спрайтами DOS 1999 года, графикой Windows 2003 и современными контрастными фигурами."
+          }
+        ],
+        "getTitle": "Играть или установить",
+        "playWebLabel": "Играть в браузере (/play/)",
+        "githubReleasesLabel": "Релизы на GitHub",
+        "sourceCodeLabel": "Исходный код",
+        "trustLinkLabel": "Памятка по Windows SmartScreen",
+        "copyBoxPrefix": "winget",
+        "copyBoxRest": "install SZA.KnC",
+        "getMeta": "Доступные издания: веб-версия (/play/), переносимый ZIP и winget для Windows, APK для Android (телефон, планшет, ТВ) и Wear OS.",
+        "quickstartTitle": "Быстрый старт",
+        "quickstart": [
+          "Откройте веб-версию по ссылке /play/ сразу в браузере или скачайте архив для Windows либо APK в разделе релизов GitHub.",
+          "Выберите тип поля (квадратное растущее или круглое фиксированное), визуальный режим и один из 13 языков интерфейса.",
+          "Перемещайте Чудовище стрелками, клавишами WASD, нажатиями или свайпами, пропускайте ход, чтобы отвести Тени, и добирайтесь до зелёного Выхода."
+        ],
+        "featuresTitle": "Единое ядро на всех платформах",
+        "features": [
+          {
+            "title": "Одинаковые правила на четырёх платформах",
+            "bullets": [
+              "Общее ядро на Kotlin Multiplatform работает в клиентах для Android, Wear OS, Windows и веб-браузера.",
+              "Сохранения фиксируют версию правил и контента для точного продолжения партии."
+            ]
+          },
+          {
+            "title": "Удобное управление на любом экране",
+            "bullets": [
+              "На Windows и в браузере работают стрелки, WASD, мышь, касания и справка по клавише F1.",
+              "На Android TV поддерживается крестовина пульта, а на Wear OS - свайпы, пропуск хода и системный возврат."
+            ]
+          },
+          {
+            "title": "13 языков интерфейса и приватность",
+            "bullets": [
+              "Игровой интерфейс, правила и легенда фигур переведены на 13 языков.",
+              "Полностью офлайн-работа: никакой телеметрии, рекламы или слежки, только локальное сохранение и обезличенный экспорт диагностики по запросу."
+            ]
+          }
+        ],
+        "historyTitle": "История игры с 1999 по 2026 год",
+        "historyText": "KnC появилась 13 февраля 1999 года на DOS, прошла через версии для Windows 2003-2005 годов и веб-ремейк KnC_26, а сегодня объединена с сохранением оригинальных архивов и спрайтов.",
+        "historyLinkLabel": "Читать полную историю (1999-2026)",
+        "guidesTitle": "Руководства, изменения и доверие",
+        "guidesIntro": "Все справки, заметки о версиях и сведения о безопасности собраны в одном месте.",
+        "guidesCards": [
+          { "group": "guide", "title": "Правила и управление", "text": "Типы полей, поведение Теней, подсчёт очков и горячие клавиши на всех устройствах." },
+          { "group": "whats-new", "title": "Что нового", "text": "Список пользовательских изменений, сформированный напрямую из CHANGELOG." },
+          { "group": "install-trust", "title": "Предупреждение Windows SmartScreen", "text": "Почему появляется окно защиты, что нажать для запуска и чего программа никогда не делает." },
+          { "group": "privacy", "title": "Политика приватности", "text": "Перечень локального хранения, отсутствие телеметрии и 90-дневное хранение обращений." },
+          { "group": "support", "title": "Поддержка и ошибки", "text": "Публичный трекер GitHub Issues, почта sza@ukr.net и сбор обезличенной диагностики." }
+        ],
+        "detailsTitle": "Технические сведения и совместимость",
+        "detailsControls": true,
+        "details": [
+          {
+            "id": "editions",
+            "num": "01",
+            "summary": "Издания и поддерживаемые устройства",
+            "paragraphs": [
+              "Версия для Android (KNC_A) поддерживает телефоны, планшеты и Android TV, включая виджет быстрого запуска. Версия для Wear OS (KNC_A_WEAR) работает автономно на часах и содержит опциональную плитку.",
+              "Клиент для Windows распространяется в виде автономного переносимого архива x64 и пакета winget (SZA.KnC). Браузерная версия открывается по адресу /play/."
+            ]
+          },
+          {
+            "id": "visuals",
+            "num": "02",
+            "summary": "Режимы оформления и архивные материалы",
+            "paragraphs": [
+              "Режим «Классика 1999» использует оригинальные спрайты DOS на бирюзовом поле (#00aaaa). Режим «Windows 2003» воспроизводит анимированные GIF-фигуры из архивов OLD/KnC_NEW/ и OLD/KNC3/.",
+              "Контрастный режим строит чёткую векторную графику на основе эталонных SVG-фигур."
+            ]
+          },
+          {
+            "id": "privacy-summary",
+            "num": "03",
+            "summary": "Локальные сохранения и диагностика",
+            "paragraphs": [
+              "Состояние партии хранится только локально: в приватном хранилище Android/Wear OS, в файле %APPDATA%\\KnC\\knc-desktop.properties на Windows или в localStorage браузера.",
+              "Экспорт диагностики формирует очищенный от путей и секретов ZIP-архив с предварительным просмотром состава перед сохранением или отправкой."
+            ]
+          },
+          {
+            "id": "credits",
+            "num": "04",
+            "summary": "Авторство и происхождение",
+            "paragraphs": [
+              "Автор игры - Сергей Жигуненко (SZA). Оригинал создан в феврале 1999 года и объединён в 2026 году на базе общего ядра Kotlin Multiplatform с сохранением архива KnC_26."
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "title": "KnC: Кривавиця і Чудовисько - логічна гра",
+        "description": "Покрокова гра на виживання з оригіналу DOS 1999 року для Android, Wear OS, Windows і браузера без телеметрії.",
+        "kicker": "Покрокова головоломка на виживання - Android, Wear OS, Windows, Web",
+        "h1": "Оминіть Кривавицю і виведіть Чудовисько до Виходу.",
+        "lead": "Швидка покрокова гра на виживання, збережена з оригіналу для DOS від 13 лютого 1999 року.",
+        "whatfor": "Ви керуєте Чудовиськом на квадратному полі, що зростає, або на фіксованому круглому полі для годинника, передбачаєте рух перемішаних Тіней і уникаєте Кривавиці на чотирьох платформах.",
+        "proofTitle": "Основні сценарії гри",
+        "proofCards": [
+          {
+            "kicker": "Зростаюче квадратне поле",
+            "title": "Проходьте рівні на дедалі більшій дошці",
+            "text": "Кожен наступний рівень розширює поле та збільшує складність маршруту за незмінних детермінованих правил."
+          },
+          {
+            "kicker": "Фіксоване кругле поле",
+            "title": "Тактичні партії для круглого екрана годинника",
+            "text": "Створено для автономних годинників Wear OS і доступно на телефоні, планшеті, ТБ, Windows і у браузері."
+          },
+          {
+            "kicker": "Три режими оформлення",
+            "title": "Класика 1999, Windows 2003 та векторний стиль",
+            "text": "Перемикайтеся між спрайтами DOS 1999 року, графікою Windows 2003 та сучасними контрастними фігурами."
+          }
+        ],
+        "getTitle": "Грати або встановити",
+        "playWebLabel": "Грати у браузері (/play/)",
+        "githubReleasesLabel": "Релізи на GitHub",
+        "sourceCodeLabel": "Вихідний код",
+        "trustLinkLabel": "Пояснення Windows SmartScreen",
+        "copyBoxPrefix": "winget",
+        "copyBoxRest": "install SZA.KnC",
+        "getMeta": "Доступні видання: вебзастосунок (/play/), портативний ZIP і winget для Windows, APK для Android (телефон, планшет, ТБ) та Wear OS.",
+        "quickstartTitle": "Швидкий старт",
+        "quickstart": [
+          "Відкрийте вебверсію за адресою /play/ у браузері або завантажте архів для Windows чи APK зі сторінки релізів GitHub.",
+          "Оберіть тип поля (зростаюче квадратне або фіксоване кругле), режим оформлення й одну з 13 мов інтерфейсу.",
+          "Пересувайте Чудовисько стрілками, клавішами WASD, дотиками чи свайпами, пропускайте хід, щоб відвести Тіні, і діставайтеся зеленого Виходу."
+        ],
+        "featuresTitle": "Спільне ядро для всіх платформ",
+        "features": [
+          {
+            "title": "Єдині правила на чотирьох платформах",
+            "bullets": [
+              "Спільне ядро Kotlin Multiplatform працює в застосунках для Android, Wear OS, Windows та браузера.",
+              "Збереження фіксують версію правил і контенту для точного відновлення партії."
+            ]
+          },
+          {
+            "title": "Зручне керування на кожному пристрої",
+            "bullets": [
+              "На Windows і в браузері працюють стрілки, WASD, миша, дотики та довідка за клавішею F1.",
+              "На Android TV підтримується навігація пультом, а на Wear OS - свайпи, пропуск ходу й системне повернення."
+            ]
+          },
+          {
+            "title": "13 мов інтерфейсу та приватність",
+            "bullets": [
+              "Інтерфейс, правила й легенда фігур перекладені 13 мовами.",
+              "Лише локальна робота офлайн: жодної телеметрії чи реклами, лише локальне збереження й знелікований експорт діагностики за запитом."
+            ]
+          }
+        ],
+        "historyTitle": "Історія гри з 1999 по 2026 рік",
+        "historyText": "KnC почалася 13 лютого 1999 року на DOS, розвивалася через версії для Windows 2003-2005 років і вебремейк KnC_26, а тепер об'єднана зі збереженням оригінальних архівів і спрайтів.",
+        "historyLinkLabel": "Читати повну історію (1999-2026)",
+        "guidesTitle": "Довідники, зміни та довіра",
+        "guidesIntro": "Уся довідкова інформація, історія змін і матеріали щодо безпеки зібрані в одному місці.",
+        "guidesCards": [
+          { "group": "guide", "title": "Правила та керування", "text": "Типи полів, поведінка Тіней, підрахунок очок і гарячі клавіші на кожній платформі." },
+          { "group": "whats-new", "title": "Що нового", "text": "Користувацькі зміни, сформовані безпосередньо з файлу CHANGELOG." },
+          { "group": "install-trust", "title": "Попередження Windows SmartScreen", "text": "Чому з'являється вікно захисту, що натиснути для запуску й чого програма ніколи не робить." },
+          { "group": "privacy", "title": "Політика приватності", "text": "Опис локального зберігання, відсутність телеметрії та 90-денний строк зберігання звернень." },
+          { "group": "support", "title": "Підтримка та повідомлення про помилки", "text": "Трекер GitHub Issues, пошта sza@ukr.net та підготовка очищеної діагностики." }
+        ],
+        "detailsTitle": "Технічні деталі та сумісність",
+        "detailsControls": true,
+        "details": [
+          {
+            "id": "editions",
+            "num": "01",
+            "summary": "Видання та підтримувані пристрої",
+            "paragraphs": [
+              "Застосунок Android (KNC_A) працює на телефонах, планшетах і Android TV та має додатковий віджет головного екрана. Видання Wear OS (KNC_A_WEAR) працює автономно на годиннику з плиткою швидкого доступу.",
+              "Десктопна версія для Windows поширюється як портативний архів x64 і пакет winget (SZA.KnC). Вебверсія запускається в браузері за адресою /play/."
+            ]
+          },
+          {
+            "id": "visuals",
+            "num": "02",
+            "summary": "Режими оформлення та архівні матеріали",
+            "paragraphs": [
+              "Режим «Класика 1999» відтворює оригінальні спрайти DOS на бірюзовому полі (#00aaaa). Режим «Windows 2003» використовує анімовані GIF-фігури з архівів OLD/KnC_NEW/ та OLD/KNC3/.",
+              "Контрастний режим малює чітку векторну графіку з еталонних SVG-фігур."
+            ]
+          },
+          {
+            "id": "privacy-summary",
+            "num": "03",
+            "summary": "Локальні збереження та діагностика",
+            "paragraphs": [
+              "Стан партії зберігається лише локально: у приватному сховищі Android/Wear OS, у файлі %APPDATA%\\KnC\\knc-desktop.properties на Windows або в localStorage браузера.",
+              "Експорт діагностики формує очищений від шляхів і секретів ZIP-архів з попереднім переглядом списку файлів перед збереженням або надсиланням."
+            ]
+          },
+          {
+            "id": "credits",
+            "num": "04",
+            "summary": "Авторство та походження",
+            "paragraphs": [
+              "Автор гри - Сергій Жигуненко (SZA). Оригінал створено в лютому 1999 року й об'єднано в 2026 році на базі спільного ядра Kotlin Multiplatform зі збереженням архіву KnC_26."
+            ]
+          }
+        ]
+      }
+    },
+    "guide": {
+      "en": {
+        "title": "How to play - KnC: Kryvavitsa and the Monster",
+        "description": "Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.",
+        "kicker": "Player guide",
+        "h1": "How to play KnC",
+        "lead": "Objective, board modes, turn resolution, and controls across every platform.",
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Objective and pieces",
+            "paragraphs": [
+              "Move the Monster onto the green Exit tile to clear the level. Each step advances one turn. Kryvavitsa is lethal on contact, walls block movement, and shuffled Shadows patrol the board after every turn.",
+              "You can pass a turn in place (Skip turn / Space) to let Shadows shift without stepping into danger."
+            ]
+          },
+          {
+            "id": "boards",
+            "heading": "Two board types",
+            "paragraphs": [
+              "SQUARE_GROWING expands the grid as you progress through levels, testing long-range routing and escape timing.",
+              "ROUND_FIXED keeps a circular coordinate grid designed for round Wear OS watches and available on every client for quick tactical sessions."
+            ]
+          },
+          {
+            "id": "controls",
+            "heading": "Controls and built-in help by platform",
+            "bullets": [
+              "Android (phone, tablet, TV): tap directional pads or swipe on the board, use D-pad on TV, open Help with F1 or the Help button in the game, About, either picker or the diagnostic bundle dialog.",
+              "Wear OS: swipe on the board to move, tap Skip turn on the right to pass, press and hold the board for the menu, tap Back or swipe right from the left edge to exit, and open Rules from the game menu, either picker or About.",
+              "Windows desktop: move with arrow keys, WASD, or a mouse click. Press Space to skip a turn. In the game, Settings or the diagnostic bundle dialog, press F1 or click the Help button.",
+              "Web browser (/play/): move with arrow keys, WASD, a tap, or the on-screen pad. Press F1 or click the Help button in the game, About, or the diagnostic bundle dialog.",
+              "On Android, Windows and the web, choose a numbered marker to see what the control does."
+            ]
+          }
+        ]
+      },
+      "ru": {
+        "title": "Как играть - KnC: Крывавица и Чудовище",
+        "description": "Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.",
+        "kicker": "Руководство игрока",
+        "h1": "Как играть в KnC",
+        "lead": "Цель игры, типы полей, логика хода и управление на всех поддерживаемых устройствах.",
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Цель и фигуры",
+            "paragraphs": [
+              "Доведите Чудовище до зелёного Выхода, чтобы завершить уровень. Каждый шаг занимает один ход. Столкновение с Крывавицей или Тенью приводит к поражению, стены перекрывают проход, а перемешанные Тени двигаются после вашего хода.",
+              "Ход можно пропустить на месте, чтобы переждать приближение Тени и открыть безопасный путь."
+            ]
+          },
+          {
+            "id": "boards",
+            "heading": "Два типа игрового поля",
+            "paragraphs": [
+              "Растущее квадратное поле (SQUARE_GROWING) расширяется с каждым уровнем и требует расчёта длинных маршрутов.",
+              "Круглое фиксированное поле (ROUND_FIXED) создано под круглые экраны часов Wear OS и доступно на всех остальных платформах для коротких тактических партий."
+            ]
+          },
+          {
+            "id": "controls",
+            "heading": "Управление и встроенная справка",
+            "bullets": [
+              "Android (телефон, планшет, ТВ): нажимайте стрелки или проводите по полю, на ТВ используйте крестовину пульта; открывайте справку кнопкой или клавишей F1 в игре, на экране «О программе», в окнах выбора и при просмотре диагностического архива.",
+              "Wear OS: проведите по полю для хода, нажмите «Пропустить ход» справа, удерживайте поле для открытия меню. Открывайте «Правила» в меню игры, в списках выбора или на экране «О программе»; выход - кнопка «Назад» слева или свайп от левого края.",
+              "Windows: двигайтесь стрелками, WASD или щелчком мыши. Нажмите пробел, чтобы пропустить ход. В игре, настройках или при просмотре диагностического архива нажмите F1 или кнопку справки.",
+              "Браузер (/play/): двигайтесь стрелками, WASD, касанием или экранной крестовиной. В игре, в окне «О программе» или при просмотре диагностического архива нажмите F1 или кнопку справки.",
+              "На Android, в Windows и в браузере выберите пронумерованную метку, чтобы узнать назначение элемента."
+            ]
+          }
+        ]
+      },
+      "uk": {
+        "title": "Як грати - KnC: Кривавиця і Чудовисько",
+        "description": "Правила поля, рух Кривавиці та Тіней, режими оформлення і керування на Android, Wear OS, Windows та у браузері.",
+        "kicker": "Довідник гравця",
+        "h1": "Як грати у KnC",
+        "lead": "Мета гри, типи полів, розрахунок ходу та керування на кожній платформі.",
+        "sections": [
+          {
+            "id": "objective",
+            "heading": "Мета і фігури",
+            "paragraphs": [
+              "Доведіть Чудовисько до зеленого Виходу, щоб завершити рівень. Кожен крок займає один хід. Зіткнення з Кривавицею або Тінню завершує партію поразкою, стіни перекривають прохід, а перемішані Тіні роблять крок після вашого ходу.",
+              "Хід можна пропустити на місці, щоб перечекати небезпеку й знайти безпечний прохід."
+            ]
+          },
+          {
+            "id": "boards",
+            "heading": "Два типи ігрового поля",
+            "paragraphs": [
+              "Зростаюче квадратне поле (SQUARE_GROWING) збільшується з кожним рівнем і перевіряє планування довгих маршрутів.",
+              "Фіксоване кругле поле (ROUND_FIXED) розроблено для круглих екранів годинників Wear OS і доступне на всіх клієнтах для швидких тактичних партій."
+            ]
+          },
+          {
+            "id": "controls",
+            "heading": "Керування та вбудована довідка",
+            "bullets": [
+              "Android (телефон, планшет, ТБ): натискайте напрямки або проводьте по полю, на ТБ використовуйте хрестовину пульта; відкривайте довідку кнопкою або клавішею F1 у грі, на екрані «Про програму», у вікнах вибору та під час перегляду діагностичного архіву.",
+              "Wear OS: проведіть по полю для ходу, натисніть «Пропустити хід» праворуч, утримуйте поле для меню. Відкривайте «Правила» в меню гри, у списках вибору або на екрані «Про програму»; вихід - кнопка «Назад» ліворуч або свайп від лівого краю.",
+              "Windows: рухайтеся стрілками, WASD або клацанням миші. Натисніть пробіл, щоб пропустити хід. У грі, налаштуваннях або під час перегляду діагностичного архіву натисніть F1 чи кнопку довідки.",
+              "Браузер (/play/): рухайтеся стрілками, WASD, дотиком або екранною хрестовиною. У грі, у вікні «Про програму» або під час перегляду діагностичного архіву натисніть F1 чи кнопку довідки.",
+              "На Android, у Windows і в браузері виберіть пронумеровану позначку, щоб дізнатися призначення елемента."
+            ]
+          }
+        ]
+      }
+    },
+    "history": {
+      "en": {
+        "title": "History (1999-2026) - KnC: Kryvavitsa and the Monster",
+        "description": "From the 13 February 1999 DOS original through Visual Basic Windows editions and KnC_26 to the unified multiplatform KnC release.",
+        "kicker": "Project archive and provenance",
+        "h1": "History of KnC (1999-2026)",
+        "lead": "How a 1999 DOS survival puzzle became a shared multiplatform game while preserving its original assets.",
+        "milestones": [
+          {
+            "date": "13 February 1999",
+            "title": "DOS original (OLD/K&C/)",
+            "text": "The first edition used the historical title Krovavitsa and the Monster, the SZA author marker, a bright cyan board (#00aaaa), red cross-shaped walls, a green oval Exit, and pixel sprites later preserved from DOSBox reference captures."
+          },
+          {
+            "date": "2003-2005",
+            "title": "Windows Visual Basic rewrites (OLD/KNC3/ and OLD/KnC_NEW/)",
+            "text": "Visual Basic desktop editions introduced GUI forms, multilingual resource files (RUS.LNG, ENG.LNG), Windows-era GIF character sprites, and compact lite builds."
+          },
+          {
+            "date": "2026 (KnC_26)",
+            "title": "Web/PWA preservation remake",
+            "text": "The SerZhyAle/knc_26 repository modernized the puzzle as a browser PWA while preserving both the Original 1999 visual mode and the Windows 2003 GIF skin alongside extracted sprites and sound synthesis parameters."
+          },
+          {
+            "date": "2026 (Unified KnC)",
+            "title": "Shared Kotlin Multiplatform core and four native/web clients",
+            "text": "Game rules migrated into a single deterministic KMP core (core/) with shared canonical assets (content/) powering KNC_A (Android phone, tablet, TV), KNC_A_WEAR (Wear OS), Windows desktop, and web (/play/) under identical rules and content."
+          }
+        ],
+        "archiveNoteTag": "Archive provenance",
+        "archiveNoteText": "All transferred assets from SerZhyAle/knc_26 carry SHA-256 checksums in content/knc26/provenance.json and are preserved without modifying the archived origin repository."
+      },
+      "ru": {
+        "title": "История (1999-2026) - KnC: Крывавица и Чудовище",
+        "description": "Путь игры от оригинала на DOS 13 февраля 1999 года через версии на Visual Basic и KnC_26 к единой мультиплатформенной версии.",
+        "kicker": "Архив и происхождение проекта",
+        "h1": "История KnC (1999-2026)",
+        "lead": "От первой версии для DOS 1999 года до единого ядра для Android, Wear OS, Windows и браузера с сохранением оригинальных материалов.",
+        "milestones": [
+          {
+            "date": "13 февраля 1999 года",
+            "title": "Оригинал на DOS (OLD/K&C/)",
+            "text": "Первая версия носила название Krovavitsa and the Monster и метку автора SZA. Она отличалась бирюзовым полем (#00aaaa), красными крестообразными стенами, зелёным овальным Выходом и пиксельными спрайтами, позже сохранёнными с эталонных снимков DOSBox."
+          },
+          {
+            "date": "2003-2005 годы",
+            "title": "Переписывание под Windows на Visual Basic (OLD/KNC3/ и OLD/KnC_NEW/)",
+            "text": "Версии для Windows добавили оконные формы, языковые файлы RUS.LNG и ENG.LNG, анимированные GIF-спрайты эпохи Windows 2003 и облегчённые сборки."
+          },
+          {
+            "date": "2026 год (KnC_26)",
+            "title": "Веб-ремейк и архивация исходников",
+            "text": "Репозиторий SerZhyAle/knc_26 перенёс игру в браузер с режимами Original 1999 и Windows 2003 и зафиксировал архив старых версий, спрайтов и звуковых параметров."
+          },
+          {
+            "date": "2026 год (единый KnC)",
+            "title": "Общее ядро Kotlin Multiplatform и четыре клиента",
+            "text": "Логика игры объединена в одном модуле core/, а контент и архив KnC_26 - в content/. Одни и те же правила работают в KNC_A (Android), KNC_A_WEAR (Wear OS), клиенте для Windows и веб-версии (/play/)."
+          }
+        ],
+        "archiveNoteTag": "Происхождение архива",
+        "archiveNoteText": "Все перенесённые файлы из SerZhyAle/knc_26 подтверждены контрольными суммами SHA-256 в content/knc26/provenance.json, а исходный архивный репозиторий сохранён без изменений."
+      },
+      "uk": {
+        "title": "Історія (1999-2026) - KnC: Кривавиця і Чудовисько",
+        "description": "Шлях гри від оригіналу для DOS 13 лютого 1999 року через версії на Visual Basic і KnC_26 до єдиної мультиплатформної версії.",
+        "kicker": "Архів та походження проєкту",
+        "h1": "Історія KnC (1999-2026)",
+        "lead": "Від першої версії для DOS 1999 року до спільного ядра для Android, Wear OS, Windows і браузера зі збереженням оригінальних матеріалів.",
+        "milestones": [
+          {
+            "date": "13 лютого 1999 року",
+            "title": "Оригінал на DOS (OLD/K&C/)",
+            "text": "Перша версія мала назву Krovavitsa and the Monster і позначку автора SZA. Вона вирізнялася бірюзовим полем (#00aaaa), червоними хрестоподібними стінами, зеленим овальним Виходом та піксельними спрайтами, згодом збереженими з еталонних знімків DOSBox."
+          },
+          {
+            "date": "2003-2005 роки",
+            "title": "Версії для Windows на Visual Basic (OLD/KNC3/ та OLD/KnC_NEW/)",
+            "text": "Десктопні редакції отримали віконні форми, мовні файли RUS.LNG і ENG.LNG, анімовані GIF-спрайти доби Windows 2003 та полегшені збірки."
+          },
+          {
+            "date": "2026 рік (KnC_26)",
+            "title": "Вебремейк та архівація спадщини",
+            "text": "Репозиторій SerZhyAle/knc_26 переніс гру у браузер з режимами Original 1999 та Windows 2003 і зафіксував архів попередніх версій, спрайтів та звукових параметрів."
+          },
+          {
+            "date": "2026 рік (єдиний KnC)",
+            "title": "Спільне ядро Kotlin Multiplatform і чотири клієнти",
+            "text": "Правила гри об'єднано в модулі core/, а ігрові матеріали й архів KnC_26 - у content/. Однакові правила працюють у KNC_A (Android), KNC_A_WEAR (Wear OS), клієнті Windows та вебверсії (/play/)."
+          }
+        ],
+        "archiveNoteTag": "Походження архіву",
+        "archiveNoteText": "Усі перенесені файли з SerZhyAle/knc_26 перевірені контрольними сумами SHA-256 у content/knc26/provenance.json, а архівний репозиторій збережено без змін."
+      }
+    },
+    "whats-new": {
+      "en": {
+        "title": "What's new - KnC: Kryvavitsa and the Monster",
+        "description": "Release notes and user-facing changes rendered from the repository CHANGELOG across Android, Wear OS, Windows, and web editions.",
+        "kicker": "Release notes",
+        "h1": "What's new in KnC",
+        "lead": "User-facing changes rendered directly from CHANGELOG.md (English authoritative ledger).",
+        "currentHeading": "Current release notes",
+        "noteTag": "Single source",
+        "noteText": "Version numbers are stamped mechanically from the release clock at build and release time; durable downloads live on GitHub Releases."
+      },
+      "ru": {
+        "title": "Что нового - KnC: Крывавица и Чудовище",
+        "description": "Список пользовательских изменений из файла CHANGELOG.md для изданий Android, Wear OS, Windows и веб-версии.",
+        "kicker": "Журнал изменений",
+        "h1": "Что нового в KnC",
+        "lead": "Записи ниже соответствуют каноническому файлу CHANGELOG.md и переведены для русскоязычной страницы выпуска.",
+        "currentHeading": "Текущие заметки о выпуске",
+        "categoryLabels": { "Added": "Добавлено", "Changed": "Изменено", "Fixed": "Исправлено", "Removed": "Удалено" },
+        "noteTag": "Единый источник",
+        "noteText": "Номера версий формируются автоматически по единому формату во время сборки и выпуска; загрузки размещаются на странице релизов GitHub."
+      },
+      "uk": {
+        "title": "Що нового - KnC: Кривавиця і Чудовисько",
+        "description": "Перелік користувацьких змін із файлу CHANGELOG.md для видань Android, Wear OS, Windows та вебверсії.",
+        "kicker": "Журнал змін",
+        "h1": "Що нового у KnC",
+        "lead": "Записи нижче відповідають канонічному файлу CHANGELOG.md і перекладені для україномовної сторінки випуску.",
+        "currentHeading": "Поточні нотатки про випуск",
+        "categoryLabels": { "Added": "Додано", "Changed": "Змінено", "Fixed": "Виправлено", "Removed": "Вилучено" },
+        "noteTag": "Єдине джерело",
+        "noteText": "Номери версій генеруються механічно під час збирання й випуску; файли завантаження розміщуються на сторінці релізів GitHub."
+      },
+      "translations": {
+        "[wear] Open the standalone Wear OS game directly from the watch app list or the optional Kryvavitsa tile, returning to the active board on warm launches with native Back and left-edge swipe navigation.": {
+          "ru": "[wear] Открывайте автономную игру для Wear OS прямо из списка приложений на часах или через опциональную плитку «Крывавица», возвращаясь к текущей партии с поддержкой системной кнопки «Назад» и свайпа от левого края.",
+          "uk": "[wear] Відкривайте автономну гру для Wear OS безпосередньо зі списку застосунків на годиннику або через опціональну плитку «Кривавиця», повертаючись до активної партії з нативною навігацією «Назад» і свайпом від лівого краю."
+        },
+        "[android] Open the Android game directly from phone, tablet and TV launchers or the optional home-screen widget, resuming the same saved run with single-task Back navigation.": {
+          "ru": "[android] Открывайте игру для Android прямо из меню приложений на телефоне, планшете и ТВ либо через опциональный виджет главного экрана, продолжая сохранённую партию с обычной навигацией «Назад».",
+          "uk": "[android] Відкривайте гру для Android безпосередньо зі списку застосунків на телефоні, планшеті та ТБ або через опціональний віджет головного екрана, продовжуючи збережену партію зі звичайною навігацією «Назад»."
+        },
+        "[desktop] Play on Windows in a desktop window with both board types, all three visual modes, keyboard and mouse controls, a menu bar, help, About, and a saved game that resumes where you left off.": {
+          "ru": "[desktop] Играйте на Windows в оконном режиме с обоими типами поля, всеми тремя режимами оформления, управлением клавиатурой и мышью, строкой меню, справкой, окном «О программе» и автосохранением партии.",
+          "uk": "[desktop] Грайте на Windows у віконному режимі з обома типами поля, всіма трьома режимами оформлення, керуванням клавіатурою та мишею, рядком меню, довідкою, вікном «Про програму» і збереженням партії."
+        },
+        "[web] Play in a browser on an HTML5 canvas with both board types, all three visual modes, all 13 UI languages, keyboard/tap/swipe/D-pad controls, Help, About, diagnostic export, and saved local progress.": {
+          "ru": "[web] Играйте в браузере на холсте HTML5 с обоими типами поля, тремя режимами оформления, 13 языками интерфейса, управлением с клавиатуры, касаниями, свайпами и экранной крестовиной, со справкой, разделом «О программе» и экспортом диагностики.",
+          "uk": "[web] Грайте у браузері на полотні HTML5 з обома типами поля, трьома режимами оформлення, 13 мовами інтерфейсу, керуванням клавіатурою, дотиками, свайпами та екранною хрестовиною, з довідкою, розділом «Про програму» й експортом діагностики."
+        },
+        "Explore the game history and original archive from KnC_26.": {
+          "ru": "Изучайте историю игры и сохранённые оригинальные материалы из архива KnC_26.",
+          "uk": "Переглядайте історію гри та збережені оригінальні матеріали з архіву KnC_26."
+        },
+        "Read the KnC overview in English, Russian, or Ukrainian.": {
+          "ru": "Читайте обзор игры KnC на английском, русском и украинском языках.",
+          "uk": "Читайте огляд гри KnC англійською, російською та українською мовами."
+        },
+        "[web, desktop, android, wear] Browse the localized product site at https://knc.sza.od.ua (English, Russian, Ukrainian) with player guide, history, changelog, privacy policy, support, Windows SmartScreen guide, and direct launch to /play/.": {
+          "ru": "[web, desktop, android, wear] Открывайте локализованный сайт игры на https://knc.sza.od.ua (английский, русский, украинский) с руководством, историей, списком изменений, политикой приватности, поддержкой, памяткой Windows SmartScreen и запуском веб-версии /play/.",
+          "uk": "[web, desktop, android, wear] Переглядайте локалізований сайт гри на https://knc.sza.od.ua (англійська, російська, українська) з довідником, історією, списком змін, політикою приватності, підтримкою, поясненням Windows SmartScreen та запуском вебверсії /play/."
+        },
+        "Export a redacted diagnostic bundle from About with a pre-send review and local fallback, and read privacy and support disclosures on every edition.": {
+          "ru": "Выгружайте обезличенный архив диагностики из окна «О программе» с предварительным просмотром и локальным сохранением и читайте сведения о приватности и поддержке в каждом издании.",
+          "uk": "Вивантажуйте знелікований архів діагностики з розділу «Про програму» з попереднім переглядом і локальним збереженням та читайте відомості про приватність і підтримку в кожному виданні."
+        },
+        "[android, wear, desktop, web] Open Help or Rules from the Android and Wear OS pickers, Android About, Windows Settings, browser About, or the Android, Windows and browser diagnostic bundle dialogs without leaving the current game.": {
+          "ru": "[android, wear, desktop, web] Открывайте справку или правила в списках выбора на Android и Wear OS, на экране «О программе» на Android и в браузере, в настройках Windows и в окнах диагностического архива на Android, в Windows и в браузере. Текущая партия остаётся открытой.",
+          "uk": "[android, wear, desktop, web] Відкривайте довідку або правила у списках вибору на Android і Wear OS, на екрані «Про програму» на Android та в браузері, у налаштуваннях Windows і у вікнах діагностичного архіву на Android, у Windows та в браузері. Поточна партія залишається відкритою."
+        },
+        "[wear] On Wear OS, swipe on the board to move, use the side controls to skip a turn or go back, and see the capture marker after a loss without the restart button covering it.": {
+          "ru": "[wear] На Wear OS свайпайте по полю для хода, используйте боковые кнопки пропуска хода и возврата, а метка поражения отображается без перекрытия кнопкой перезапуска.",
+          "uk": "[wear] На Wear OS свайпайте по полю для ходу, користуйтеся бічними кнопками пропуску ходу та повернення, а позначка поразки відображається без перекриття кнопкою перезапуску."
+        },
+        "[android, desktop, web] Choose a numbered help marker on Android, Windows or the web to learn what the control does.": {
+          "ru": "[android, desktop, web] Выберите пронумерованную метку справки на Android, в Windows или в браузере, чтобы узнать назначение элемента.",
+          "uk": "[android, desktop, web] Виберіть пронумеровану позначку довідки на Android, у Windows або в браузері, щоб дізнатися призначення елемента."
+        },
+        "Restore missing letters in localized game help, rules, and settings text.": {
+          "ru": "Исправлены пропущенные буквы в локализованных текстах справки, правил и настроек.",
+          "uk": "Виправлено пропущені літери в локалізованих текстах довідки, правил і налаштувань."
+        }
+      }
+    },
+    "privacy": {
+      "en": {
+        "title": "Privacy Policy - KnC: Kryvavitsa and the Monster",
+        "description": "Zero telemetry, zero ads, local-only game saves, platform capability disclosures, and 90-day diagnostic retention for KnC.",
+        "kicker": "Privacy and data practices",
+        "h1": "Privacy Policy - KnC: Kryvavitsa and the Monster",
+        "lead": "Effective and reconciled: 2026-12-04. Offline-first survival puzzle game for Android, Wear OS, Windows, and web browsers.",
+        "sec1Title": "1. No telemetry, no tracking, no accounts",
+        "sec1Bullets": [
+          "KnC collects no personal data, runs no analytics or crash telemetry, displays no ads, and requires no user account.",
+          "KnC does not generate or transmit any device, install, advertising, or session identifier.",
+          "Game state (current board, level, score, turns, visual mode, and Windows window position) is stored only locally on your device."
+        ],
+        "sec2Title": "2. Local storage and platform capabilities",
+        "tableHeaders": ["Edition", "Local storage and capabilities", "Cloud backup and network"],
+        "tableRows": [
+          ["Android (com.sza.knc)", "App-private DataStore for saved game state; temporary app-cache ZIP only when you export diagnostics.", "No runtime permissions; android:allowBackup=\"false\"; no background network access."],
+          ["Wear OS (com.sza.knc)", "App-private DataStore for saved game state; optional watch tile guarded by system BIND_TILE_PROVIDER.", "Standalone watch app; android:allowBackup=\"false\"; no background network access."],
+          ["Windows Desktop (SZA.KnC)", "Local profile file under %APPDATA%\\KnC\\. Microsoft Store MSIX declares runFullTrust only to run the self-contained JVM desktop runtime and read/write that save file.", "No network sockets, no keylogging, no telemetry."],
+          ["Web (/play/) and Site", "Browser localStorage for game state, theme/language choice (sza-theme, sza-lang), and in-memory diagnostic ZIP generation on request.", "Static pages served over HTTPS via GitHub Pages and fonts loaded from fonts.googleapis.com / fonts.gstatic.com. Zero analytics or ad scripts."]
+        ],
+        "sec3Title": "3. Third-party hosts, external links, and manual diagnostics",
+        "sec3Bullets": [
+          "External links (author hub sza.od.ua, GitHub Issues, or support mailto) open only when you click or tap them.",
+          "Public site pages load Manrope and Golos Text webfonts from Google Fonts (fonts.googleapis.com and fonts.gstatic.com) and are hosted statically on GitHub Pages.",
+          "When you choose Export diagnostics, KnC builds a redacted diagnostic archive (removing local profile paths and secret patterns) and shows its file name, size, entry list, and redacted summary before you choose to save, copy, or share it. Cancelling deletes any temporary archive."
+        ],
+        "sec4Title": "4. Support contact and retention",
+        "sec4Bullets": [
+          "Public bug reports: https://github.com/SerZhyAle/knc/issues",
+          "Private support and diagnostic bundles: sza@ukr.net",
+          "Response expectation: Best-effort, usually within a few days.",
+          "Retention and deletion: Diagnostic bundles sent to support are kept for at most 90 days for troubleshooting and deleted sooner upon request to sza@ukr.net."
+        ],
+        "sec5Title": "5. Offline operation",
+        "sec5Text": "This release operates strictly offline with no network sockets, remote user accounts, or server-side tracking."
+      },
+      "ru": {
+        "title": "Политика приватности - KnC: Крывавица и Чудовище",
+        "description": "Отсутствие телеметрии и рекламы, только локальные сохранения, перечень разрешений и 90-дневное хранение диагностики KnC.",
+        "kicker": "Приватность и данные",
+        "h1": "Политика приватности - KnC: Крывавица и Чудовище",
+        "lead": "Дата актуализации: 2026-12-04. Локальная пошаговая игра для Android, Wear OS, Windows и браузера.",
+        "sec1Title": "1. Без телеметрии, слежки и учётных записей",
+        "sec1Bullets": [
+          "KnC не собирает персональные данные, не использует аналитику и отчёты о сбоях, не показывает рекламу и не требует учётной записи.",
+          "KnC не создаёт и не передаёт идентификаторы устройства, установки, рекламы или сеанса.",
+          "Состояние игры (поле, уровень, счёт, ходы, режим оформления и положение окна на Windows) хранится только локально на вашем устройстве."
+        ],
+        "sec2Title": "2. Локальное хранилище и разрешения платформ",
+        "tableHeaders": ["Издание", "Локальное хранение и возможности", "Облачные копии и сеть"],
+        "tableRows": [
+          ["Android (com.sza.knc)", "Приватное хранилище DataStore для прогресса; временный ZIP-архив в кэше только при ручном экспорте диагностики.", "Без запрашиваемых разрешений; android:allowBackup=\"false\"; нет фонового сетевого доступа."],
+          ["Wear OS (com.sza.knc)", "Приватное хранилище DataStore для прогресса; опциональная плитка часов под системным разрешением BIND_TILE_PROVIDER.", "Автономное приложение для часов; android:allowBackup=\"false\"; нет фонового сетевого доступа."],
+          ["Windows (SZA.KnC)", "Файл сохранения в %APPDATA%\\KnC\\. Пакет MSIX объявляет runFullTrust только для запуска встроенной среды JVM и чтения/записи этого файла.", "Нет сетевых сокетов, перехвата клавиш или телеметрии."],
+          ["Веб (/play/) и сайт", "Локальное хранилище браузера для игры, выбранной темы/языка (sza-theme, sza-lang) и создания ZIP диагностики в памяти по запросу.", "Статические страницы размещаются на GitHub Pages по HTTPS; шрифты сайта загружаются с fonts.googleapis.com / fonts.gstatic.com. Скриптов аналитики и рекламы нет."]
+        ],
+        "sec3Title": "3. Сторонние хосты, внешние ссылки и экспорт диагностики",
+        "sec3Bullets": [
+          "Внешние ссылки (сайт автора sza.od.ua, GitHub Issues или почта поддержки) открываются только по вашему нажатию.",
+          "Публичные страницы сайта загружают шрифты Manrope и Golos Text с серверов Google Fonts (fonts.googleapis.com и fonts.gstatic.com) и обслуживаются статически через GitHub Pages.",
+          "При выборе экспорта диагностики KnC создаёт обезличенный архив (удаляя пути профиля и шаблоны секретов) и показывает имя файла, размер, список файлов и очищенный текст до сохранения или отправки. Отмена удаляет временный файл."
+        ],
+        "sec4Title": "4. Контакты поддержки и срок хранения",
+        "sec4Bullets": [
+          "Публичные сообщения об ошибках: https://github.com/SerZhyAle/knc/issues",
+          "Приватная поддержка и диагностические архивы: sza@ukr.net",
+          "Срок ответа: по мере возможности, обычно в течение нескольких дней.",
+          "Хранение и удаление: полученные архивы хранятся не более 90 дней для разбора проблемы и удаляются раньше по письму на sza@ukr.net."
+        ],
+        "sec5Title": "5. Автономный режим работы",
+        "sec5Text": "Текущая версия работает строго автономно, без сетевых сокетов, удалённых профилей и серверного сбора данных."
+      },
+      "uk": {
+        "title": "Політика приватності - KnC: Кривавиця і Чудовисько",
+        "description": "Нуль телеметрії й реклами, лише локальні збереження, опис дозволів платформ і 90-денне зберігання діагностики KnC.",
+        "kicker": "Приватність і дані",
+        "h1": "Політика приватності - KnC: Кривавиця і Чудовисько",
+        "lead": "Дата узгодження: 2026-12-04. Локальна покрокова гра для Android, Wear OS, Windows і браузера.",
+        "sec1Title": "1. Без телеметрії, відстеження та облікових записів",
+        "sec1Bullets": [
+          "KnC не збирає персональні дані, не містить аналітики чи звітів про збої, не показує рекламу й не потребує реєстрації.",
+          "KnC не створює і не передає ідентифікатори пристрою, встановлення, реклами або сеансу.",
+          "Стан гри (поле, рівень, рахунок, ходи, режим оформлення та позиція вікна на Windows) зберігається лише локально на вашому пристрої."
+        ],
+        "sec2Title": "2. Локальне сховище та можливості платформ",
+        "tableHeaders": ["Видання", "Локальне зберігання й можливості", "Хмарні копії та мережа"],
+        "tableRows": [
+          ["Android (com.sza.knc)", "Приватне сховище DataStore для прогресу; тимчасовий ZIP-архів у кеші лише при ручному експорті діагностики.", "Без дозволів під час роботи; android:allowBackup=\"false\"; без фонового доступу до мережі."],
+          ["Wear OS (com.sza.knc)", "Приватне сховище DataStore для прогресу; опціональна плитка годинника під системним BIND_TILE_PROVIDER.", "Автономний застосунок для годинника; android:allowBackup=\"false\"; без фонового доступу до мережі."],
+          ["Windows (SZA.KnC)", "Файл збереження в %APPDATA%\\KnC\\. Пакет MSIX оголошує runFullTrust лише для запуску вбудованої JVM і роботи з цим файлом.", "Без мережевих сокетів, перехоплення клавіатури чи телеметрії."],
+          ["Веб (/play/) та сайт", "Локальне сховище браузера для гри, теми й мови (sza-theme, sza-lang) та створення ZIP діагностики в пам'яті за запитом.", "Статичні сторінки на GitHub Pages через HTTPS; шрифти сайту завантажуються з fonts.googleapis.com / fonts.gstatic.com. Скриптів аналітики та реклами немає."]
+        ],
+        "sec3Title": "3. Сторонні хости, зовнішні посилання та діагностика",
+        "sec3Bullets": [
+          "Зовнішні посилання (сайт автора sza.od.ua, GitHub Issues або пошта підтримки) відкриваються лише після вашого натискання.",
+          "Публічні сторінки сайту завантажують шрифти Manrope і Golos Text з Google Fonts (fonts.googleapis.com і fonts.gstatic.com) та розміщуються статично на GitHub Pages.",
+          "Коли ви обираєте експорт діагностики, KnC формує знелікований архів (вилучаючи локальні шляхи й шаблони секретів) і показує назву файлу, розмір, список записів і очищений текст до збереження чи надсилання. Скасування видаляє тимчасовий файл."
+        ],
+        "sec4Title": "4. Контакти підтримки та строк зберігання",
+        "sec4Bullets": [
+          "Публічні звіти про помилки: https://github.com/SerZhyAle/knc/issues",
+          "Приватна підтримка та діагностичні архіви: sza@ukr.net",
+          "Очікування відповіді: у порядку можливостей, зазвичай протягом кількох днів.",
+          "Зберігання та видалення: надіслані архіви зберігаються не довше 90 днів для розслідування й видаляються раніше за запитом на sza@ukr.net."
+        ],
+        "sec5Title": "5. Автономний режим роботи",
+        "sec5Text": "Цей випуск працює суворо автономно, без мережевих сокетів, облікових записів чи серверного відстеження."
+      }
+    },
+    "support": {
+      "en": {
+        "title": "Support - KnC: Kryvavitsa and the Monster",
+        "description": "Report bugs on GitHub Issues, contact sza@ukr.net privately, and learn what to include in a redacted KnC diagnostic archive.",
+        "kicker": "Support and feedback",
+        "h1": "Support for KnC",
+        "lead": "How to report an issue, attach a redacted diagnostic archive, and reach the author.",
+        "sec1Title": "1. Public issue tracker and private contact",
+        "sec1Bullets": [
+          "Public bug reports and feature feedback: https://github.com/SerZhyAle/knc/issues",
+          "Private support and diagnostic archives: sza@ukr.net",
+          "Response expectation: Best-effort, usually within a few days (no automated ticket SLA).",
+          "Retention and deletion: Sent diagnostic archives are retained for at most 90 days for troubleshooting and deleted sooner upon request to sza@ukr.net."
+        ],
+        "sec2Title": "2. What makes a useful bug report",
+        "sec2Bullets": [
+          "Edition and version shown in About (for example Android, Wear OS, Windows desktop, or Web /play/).",
+          "Board type (SQUARE_GROWING or ROUND_FIXED), visual mode, and UI language.",
+          "Steps to reproduce and what happened instead of the expected move or screen."
+        ],
+        "sec3Title": "3. Redacted diagnostic export",
+        "sec3Text": "Every edition includes Export diagnostics inside About. Before saving, copying, or emailing anything, KnC displays the archive file name, byte size, included entries, and redacted text summary with user profile paths and secret tokens scrubbed. Cancelling discards the temporary archive immediately."
+      },
+      "ru": {
+        "title": "Поддержка - KnC: Крывавица и Чудовище",
+        "description": "Сообщения об ошибках в GitHub Issues, почта sza@ukr.net, сроки ответа и безопасный экспорт диагностики KnC.",
+        "kicker": "Поддержка и обратная связь",
+        "h1": "Поддержка KnC",
+        "lead": "Как сообщить об ошибке, подготовить обезличенную диагностику и связаться с автором.",
+        "sec1Title": "1. Публичный трекер и приватная связь",
+        "sec1Bullets": [
+          "Публичные отчёты об ошибках и пожелания: https://github.com/SerZhyAle/knc/issues",
+          "Приватные обращения и диагностические архивы: sza@ukr.net",
+          "Ожидание ответа: по мере возможности, обычно в течение нескольких дней.",
+          "Хранение и удаление: присланные архивы диагностики хранятся не дольше 90 дней и удаляются раньше по запросу на sza@ukr.net."
+        ],
+        "sec2Title": "2. Что указать в сообщении об ошибке",
+        "sec2Bullets": [
+          "Издание и номер версии из окна «О программе» (Android, Wear OS, Windows или веб-версия /play/).",
+          "Тип поля (квадратное растущее или круглое фиксированное), режим оформления и язык интерфейса.",
+          "Последовательность действий и описание отличия от ожидаемого поведения."
+        ],
+        "sec3Title": "3. Обезличенный экспорт диагностики",
+        "sec3Text": "Во всех изданиях в разделе «О программе» есть кнопка экспорта диагностики. Перед сохранением, копированием или отправкой KnC показывает имя архива, размер, список файлов и очищенное содержимое без путей профиля и секретов. При отмене временный архив сразу удаляется."
+      },
+      "uk": {
+        "title": "Підтримка - KnC: Кривавиця і Чудовисько",
+        "description": "Повідомлення про помилки на GitHub Issues, приватна пошта sza@ukr.net, очікування відповіді та експорт діагностики KnC.",
+        "kicker": "Підтримка та зворотний зв'язок",
+        "h1": "Підтримка KnC",
+        "lead": "Як повідомити про проблему, підготувати очищену діагностику та звернутися до автора.",
+        "sec1Title": "1. Публічний трекер і приватний зв'язок",
+        "sec1Bullets": [
+          "Публічні звіти про помилки та пропозиції: https://github.com/SerZhyAle/knc/issues",
+          "Приватні звернення та діагностичні архіви: sza@ukr.net",
+          "Очікування відповіді: у порядку можливостей, зазвичай протягом кількох днів.",
+          "Зберігання та видалення: надіслані діагностичні архіви зберігаються до 90 днів і видаляються раніше за запитом на sza@ukr.net."
+        ],
+        "sec2Title": "2. Що варто додати до звернення",
+        "sec2Bullets": [
+          "Видання та версію з екрана «Про програму» (Android, Wear OS, Windows або вебверсія /play/).",
+          "Тип поля (зростаюче квадратне або фіксоване кругле), режим оформлення й мову інтерфейсу.",
+          "Кроки для відтворення та опис несподіваної поведінки."
+        ],
+        "sec3Title": "3. Знелікований експорт діагностики",
+        "sec3Text": "Кожне видання містить кнопку експорту діагностики в розділі «Про програму». До збереження чи надсилання KnC показує ім'я архіву, розмір, перелік файлів і очищений вміст без локальних шляхів та секретів. Скасування одразу видаляє тимчасовий архів."
+      }
+    },
+    "install-trust": {
+      "en": {
+        "title": "Windows Install Trust - KnC: Kryvavitsa and the Monster",
+        "description": "Why Windows SmartScreen warns on unsigned portable ZIP and winget builds of KnC, exact steps to run safely, and what KnC never does.",
+        "kicker": "INSTALL-TRUST 1.2 guidance",
+        "h1": "Windows protected your PC - what to do for KnC",
+        "lead": "Clear facts about the Windows SmartScreen prompt on standalone portable ZIP and winget downloads.",
+        "s1Title": "1. What the warning is",
+        "s1Quote": "Windows protected your PC",
+        "s1QuoteSub": "Microsoft Defender SmartScreen prevented an unrecognized app from starting. Running this app might put your PC at risk.",
+        "s1Text": "This blue dialog appears before KnC.exe starts when you launch an unsigned standalone download for the first time on Windows.",
+        "s2Title": "2. Why it appears",
+        "s2Bullets": [
+          "Standalone portable ZIP releases from GitHub Releases and winget (SZA.KnC) are not signed with a paid Authenticode certificate: a code-signing certificate costs money every year, and this free game ships without one.",
+          "SmartScreen bases its warning on digital reputation. Reputation accrues slowly per release build as Windows users run the binary.",
+          "Channel difference: Microsoft Store MSIX packages are signed by Microsoft Store upon publication and do not trigger this SmartScreen prompt, whereas the portable ZIP and winget channels carry the identical unsigned executable."
+        ],
+        "s3Title": "3. Exactly what to click",
+        "s3Steps": [
+          "Unpack the downloaded KnC-*-windows-x64.zip archive into a permanent folder (for example C:\\Apps\\KnC\\) before your first run. Running directly out of a temporary archive folder lowers file reputation.",
+          "On the blue SmartScreen prompt, click More info.",
+          "Verify the application name is KnC.exe from your downloaded GitHub Release (or winget SZA.KnC) and click Run anyway.",
+          "Optional alternative if Microsoft Defender flags the local binary: add a folder exclusion only for that single permanent KnC install folder in Windows Security, leaving real-time protection and SmartScreen enabled everywhere else."
+        ],
+        "s3NoteTag": "Protection stays on",
+        "s3NoteText": "Never turn off Windows SmartScreen globally, never disable antivirus protection, and never launch KnC as administrator to bypass prompts.",
+        "s4Title": "4. What KnC never does",
+        "s4Bullets": [
+          "Zero telemetry, zero analytics, zero ads, and zero network sockets (consistent with the Privacy Policy and store declarations).",
+          "KnC never elevates itself and never requests an administrator UAC prompt during installation or gameplay. (If you choose 'Run as administrator' yourself or extract into a system-protected folder, Windows raises its own UAC prompt.)",
+          "When packaged for Microsoft Store, MSIX declares runFullTrust solely to launch the bundled JVM desktop window and save game progress locally.",
+          "The portable desktop app saves only one unelevated user file: %APPDATA%\\KnC\\knc-desktop.properties (current board, settings, window position). Delete that folder and the extracted KnC folder to remove every trace cleanly."
+        ]
+      },
+      "ru": {
+        "title": "Проверка Windows SmartScreen - KnC: Крывавица и Чудовище",
+        "description": "Почему появляется окно «Система Windows защитила ваш компьютер» для архива KnC и winget, что нажать для запуска и чего игра не делает.",
+        "kicker": "Памятка INSTALL-TRUST 1.2",
+        "h1": "Система Windows защитила ваш компьютер - как запустить KnC",
+        "lead": "Подробное объяснение предупреждения SmartScreen для переносимого архива ZIP и пакета winget.",
+        "s1Title": "1. Что это за предупреждение",
+        "s1Quote": "Система Windows защитила ваш компьютер",
+        "s1QuoteSub": "Фильтр SmartScreen в Microsoft Defender предотвратил запуск неопознанного приложения. Запуск этого приложения может подвергнуть компьютер риску. (English: \"Windows protected your PC\")",
+        "s1Text": "Это синее окно появляется при первом запуске неподписанного файла KnC.exe из переносимого архива или пакета winget.",
+        "s2Title": "2. Почему оно появляется",
+        "s2Bullets": [
+          "Переносимый архив ZIP из GitHub Releases и пакет winget (SZA.KnC) не подписаны платным сертификатом подписи кода: сертификат требует ежегодной оплаты, а игра распространяется бесплатно.",
+          "SmartScreen предупреждает обо всех новых сборках, пока файл не накопит репутацию среди пользователей Windows.",
+          "Разница между каналами: сборки MSIX из Microsoft Store подписываются самим магазином и не вызывают это окно, а переносимый архив и winget используют неподписанный файл."
+        ],
+        "s3Title": "3. Что именно нажать",
+        "s3Steps": [
+          "Перед первым запуском полностью распакуйте KnC-*-windows-x64.zip в постоянную папку (например, C:\\Apps\\KnC\\). Запуск напрямую из временного каталога архиватора ухудшает проверку репутации.",
+          "В синем окне SmartScreen нажмите «Подробнее» (More info).",
+          "Убедитесь, что запускаете KnC.exe из официального релиза GitHub или winget SZA.KnC, и нажмите «Выполнить в любом случае» (Run anyway).",
+          "При необходимости в «Безопасности Windows» можно добавить точечное исключение только для одной папки установки KnC, оставив защиту SmartScreen и антивирус включёнными."
+        ],
+        "s3NoteTag": "Защита остаётся включённой",
+        "s3NoteText": "Никогда не отключайте SmartScreen или антивирус целиком и не запускайте игру от имени администратора.",
+        "s4Title": "4. Чего KnC никогда не делает",
+        "s4Bullets": [
+          "В игре нет телеметрии, аналитики, рекламы и сетевых подключений (полное совпадение с политикой приватности и описанием в магазине).",
+          "KnC никогда не запрашивает права администратора и не повышает привилегии. (Запрос UAC может появиться только если вы сами выберете «Запуск от имени администратора» или распакуете игру в системный каталог.)",
+          "В версии MSIX для Microsoft Store разрешение runFullTrust используется исключительно для запуска встроенной среды JVM и сохранения прогресса в профиле пользователя.",
+          "Без повышения прав приложение создаёт только один локальный файл: %APPDATA%\\KnC\\knc-desktop.properties (текущая партия, настройки и размер окна). Для полного удаления достаточно удалить эту папку и каталог KnC."
+        ]
+      },
+      "uk": {
+        "title": "Перевірка Windows SmartScreen - KnC: Кривавиця і Чудовисько",
+        "description": "Чому з'являється вікно «Windows захистила ваш ПК» для портативного ZIP та winget, що натиснути для безпечного запуску й чого гра не робить.",
+        "kicker": "Пояснення INSTALL-TRUST 1.2",
+        "h1": "Windows захистила ваш ПК - як запустити KnC",
+        "lead": "Пояснення попередження SmartScreen для портативного архіву ZIP та пакета winget.",
+        "s1Title": "1. Що це за попередження",
+        "s1Quote": "Windows захистила ваш ПК",
+        "s1QuoteSub": "Фільтр SmartScreen у Microsoft Defender заблокував запуск невідомої програми. Запуск цієї програми може піддати ваш ПК ризику. (English: \"Windows protected your PC\")",
+        "s1Text": "Це синє вікно з'являється перед першим запуском непідписаного виконуваного файлу KnC.exe з портативного архіву або пакета winget.",
+        "s2Title": "2. Чому воно з'являється",
+        "s2Bullets": [
+          "Портативний архів ZIP із GitHub Releases та пакет winget (SZA.KnC) не підписані платним сертифікатом коду: такий сертифікат потребує щорічної оплати, а гра є безкоштовною.",
+          "SmartScreen попереджає про нові збірки, доки виконуваний файл не набуде репутації серед користувачів Windows.",
+          "Відмінність каналів: пакети MSIX із Microsoft Store підписує сам магазин, тому вони не викликають це попередження, тоді як портативний ZIP і winget доставляють непідписаний файл."
+        ],
+        "s3Title": "3. Що саме натиснути",
+        "s3Steps": [
+          "Перед першим запуском розпакуйте KnC-*-windows-x64.zip у постійну теку (наприклад, C:\\Apps\\KnC\\). Запуск безпосередньо з тимчасової теки архіватора знижує довіру системи.",
+          "У синьому вікні SmartScreen натисніть «Докладніше» (More info).",
+          "Перевірте, що запускаєте KnC.exe з офіційного релізу GitHub або winget SZA.KnC, та натисніть «Виконати в будь-якому разі» (Run anyway).",
+          "За потреби в параметрах «Безпека Windows» можна додати виняток лише для однієї теки встановлення KnC, залишаючи SmartScreen і антивірус увімкненими."
+        ],
+        "s3NoteTag": "Захист залишається активним",
+        "s3NoteText": "Ніколи не вимикайте SmartScreen чи антивірус повністю та не запускайте гру від імені адміністратора.",
+        "s4Title": "4. Чого KnC ніколи не робить",
+        "s4Bullets": [
+          "Жодної телеметрії, аналітики, реклами чи мережевих з'єднань (повна відповідність політиці приватності та описам у магазинах).",
+          "KnC ніколи не запитує права адміністратора і не підвищує привілеї. (Запит UAC можливий лише якщо ви самі оберете запуск від імені адміністратора або розпакуєте програму в захищену системну теку.)",
+          "У пакеті MSIX для Microsoft Store дозвіл runFullTrust потрібен лише для запуску вбудованої JVM та локального збереження гри.",
+          "Без підвищення прав програма зберігає лише один локальний файл: %APPDATA%\\KnC\\knc-desktop.properties (поточна партія, налаштування та розташування вікна). Видаліть цю теку разом із розпакованою текою KnC для повного очищення."
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,114 @@
+package com.sza.knc.android.ui.game.helpers
+
+import kotlin.math.max
+import kotlin.math.min
+
+class GameScalingManager {
+
+    private var zoom = 1f
+    private var panX = 0f
+    private var panY = 0f
+    private var panningEnabled = false
+    private var lastScale = GameBoardScale.EMPTY
+    private var lastViewWidth = 0
+    private var lastViewHeight = 0
+    private var lastBoardWidth = 0
+    private var lastBoardHeight = 0
+
+    fun reset() {
+        zoom = 1f
+        panX = 0f
+        panY = 0f
+    }
+
+    fun compute(
+        viewWidth: Int,
+        viewHeight: Int,
+        boardWidth: Int,
+        boardHeight: Int,
+        largeBoard: Boolean,
+    ): GameBoardScale {
+        if (viewWidth <= 0 || viewHeight <= 0 || boardWidth <= 0 || boardHeight <= 0) {
+            return GameBoardScale.EMPTY
+        }
+
+        lastViewWidth = viewWidth
+        lastViewHeight = viewHeight
+        lastBoardWidth = boardWidth
+        lastBoardHeight = boardHeight
+        panningEnabled = largeBoard
+        if (!largeBoard) reset()
+
+        val fitCellSize = min(viewWidth / boardWidth.toFloat(), viewHeight / boardHeight.toFloat())
+        val cellSize = fitCellSize * if (largeBoard) zoom else 1f
+        val boardPixelWidth = cellSize * boardWidth
+        val boardPixelHeight = cellSize * boardHeight
+        clampPan(viewWidth.toFloat(), viewHeight.toFloat(), boardPixelWidth, boardPixelHeight)
+
+        val offsetX = (viewWidth - boardPixelWidth) / 2f + panX
+        val offsetY = (viewHeight - boardPixelHeight) / 2f + panY
+        val previous = lastScale
+        val unchanged = previous.cellSize == cellSize && previous.offsetX == offsetX && previous.offsetY == offsetY
+        if (!unchanged) lastScale = GameBoardScale(cellSize, offsetX, offsetY)
+        return lastScale
+    }
+
+    fun zoomBy(scaleFactor: Float): Boolean {
+        if (!panningEnabled) return false
+        val nextZoom = (zoom * scaleFactor).coerceIn(MIN_ZOOM, MAX_ZOOM)
+        if (nextZoom == zoom) return false
+        zoom = nextZoom
+        clampCurrentPan()
+        return true
+    }
+
+    fun panBy(deltaX: Float, deltaY: Float): Boolean {
+        if (!panningEnabled) return false
+        val previousPanX = panX
+        val previousPanY = panY
+        panX += deltaX
+        panY += deltaY
+        clampCurrentPan()
+        return panX != previousPanX || panY != previousPanY
+    }
+
+    fun isViewportTransformed(): Boolean = panningEnabled && (zoom > MIN_ZOOM || panX != 0f || panY != 0f)
+
+    fun currentZoom(): Float = if (panningEnabled) zoom else MIN_ZOOM
+
+    private fun clampCurrentPan() {
+        if (lastViewWidth <= 0 || lastViewHeight <= 0 || lastBoardWidth <= 0 || lastBoardHeight <= 0) {
+            return
+        }
+        val fitCellSize = min(lastViewWidth / lastBoardWidth.toFloat(), lastViewHeight / lastBoardHeight.toFloat())
+        val cellSize = fitCellSize * if (panningEnabled) zoom else MIN_ZOOM
+        clampPan(
+            lastViewWidth.toFloat(),
+            lastViewHeight.toFloat(),
+            cellSize * lastBoardWidth,
+            cellSize * lastBoardHeight,
+        )
+    }
+
+    private fun clampPan(viewWidth: Float, viewHeight: Float, boardPixelWidth: Float, boardPixelHeight: Float) {
+        val maxPanX = max(0f, (boardPixelWidth - viewWidth) / 2f)
+        val maxPanY = max(0f, (boardPixelHeight - viewHeight) / 2f)
+        panX = panX.coerceIn(-maxPanX, maxPanX)
+        panY = panY.coerceIn(-maxPanY, maxPanY)
+    }
+
+    companion object {
+        const val MIN_ZOOM = 1f
+        const val MAX_ZOOM = 4f
+    }
+}
+
+data class GameBoardScale(
+    val cellSize: Float,
+    val offsetX: Float,
+    val offsetY: Float,
+) {
+    companion object {
+        val EMPTY = GameBoardScale(0f, 0f, 0f)
+    }
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1",
+  "sizeCeilingExceptions": [],
+  "syntheticSecretFixtures": [
+    {
+      "path": "core/src/commonTest/kotlin/com/sza/knc/core/diagnostics/DiagnosticRedactorAndBundleTest.kt",
+      "reason": "Synthetic PEM private-key redaction test vector required by DIAGNOSTIC-REPORT 0.16, not a live credential."
+    },
+    {
+      "path": "publishing/privacy/redaction-vectors.json",
+      "reason": "Synthetic PEM private-key redaction test vector required by DIAGNOSTIC-REPORT 0.16, not a live credential."
+    }
+  ],
+  "localPathTestFixtures": [
+    {
+      "path": "scripts/quality/test-diagnostic-intake.ps1",
+      "reason": "Synthetic Windows AppData redaction fixture string for diagnostic bundle leak testing."
+    }
+  ],
+  "loggingAbstractions": [
+    {
+      "path": "android/src/main/kotlin/com/sza/knc/android/util/KncLogger.kt",
+      "reason": "Single Android logging abstraction."
+    },
+    {
+      "path": "wear/src/main/kotlin/com/sza/knc/wear/util/WearKncLogger.kt",
+      "reason": "Single Wear OS logging abstraction."
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/sza/knc/desktop/DesktopLog.kt",
+      "reason": "Single desktop logging abstraction."
+    },
+    {
+      "path": "desktop/src/main/kotlin/com/sza/knc/desktop/Main.kt",
+      "reason": "CLI stdout/stderr entry point for headless/help output."
+    }
+  ]
+}

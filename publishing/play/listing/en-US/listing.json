@@ -1,0 +1,19 @@
+{
+  "languageCode": "en-US",
+  "title": "KnC: Kryvavitsa and the Monster",
+  "playTitle30CharFallback": "KnC: Kryvavitsa & the Monster",
+  "shortDescription": "Turn-based survival puzzle game from 1999 for phone, tablet, TV and watch.",
+  "fullDescription": "KnC: Kryvavitsa and the Monster is a fast turn-based survival puzzle game preserved from the 1999 DOS original.\n\nControl the Monster, outmaneuver Kryvavitsa and the Shadows, and reach the Exit on growing square or fixed round boards across three visual modes.\n\nPrivacy and local-first design:\n- Zero telemetry, zero analytics, zero ads, and no account required.\n- Your current run and visual mode stay locally on your device (cloud backup disabled).\n- Includes phone, tablet, Android TV, and standalone Wear OS editions under the same rules and content.\n- Optional diagnostic bundle export previews redacted device info locally before you choose whether to share it.\n\nOpen Help in the Android game, About, either picker or the diagnostic bundle dialog. Numbered help markers explain controls in the game, About and the diagnostic bundle dialog. On Wear OS, open Rules from the game menu, either picker or About.",
+  "privacyPolicyUrl": "https://knc.sza.od.ua/privacy/",
+  "websiteUrl": "https://knc.sza.od.ua",
+  "issueTrackerUrl": "https://github.com/SerZhyAle/knc/issues",
+  "supportEmail": "SZA@ukr.net",
+  "requiredScreenshots": [
+    "phone",
+    "tablet-7-inch",
+    "tablet-10-inch",
+    "tv-banner-and-screenshots",
+    "wear-round-192dp",
+    "wear-round-227dp"
+  ]
+}

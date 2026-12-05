@@ -1,0 +1,30 @@
+{
+  "schema": "1",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T17:49:03Z",
+  "repository": "SerZhyAle/knc",
+  "counters": {
+    "stars": 0,
+    "forks": 0,
+    "watchers": 0,
+    "openIssues": 0,
+    "usesCustomOpenGraphImage": false,
+    "releaseAssets": [],
+    "releaseDownloadsTotal": 0,
+    "trafficViews14d": 0,
+    "trafficUniques14d": 0,
+    "trafficClones14d": 0
+  },
+  "consoleCounters": {
+    "playInstalls": "unknown",
+    "msStoreAcquisitions": "unknown",
+    "searchConsoleIndexed": "unknown",
+    "bingIndexed": "unknown"
+  },
+  "metadata": {
+    "description": "KnC: Kryvavitsa and the Monster Web/PWA remake",
+    "homepage": "",
+    "topics": []
+  },
+  "notes": "Telemetry-free checkpoint (PROMOTION.md section 7). Store and search console counters are owner-held and read in their consoles; unknown never means zero."
+}

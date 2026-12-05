@@ -1,0 +1,21 @@
+# Changelog
+
+## [Unreleased]
+
+### Added
+
+- Open the standalone Wear OS game directly from the watch app list or the optional Kryvavitsa tile, returning to the active board on warm launches with native Back and left-edge swipe navigation. <!-- editions: wear -->
+- Open the Android game directly from phone, tablet and TV launchers or the optional home-screen widget, resuming the same saved run with single-task Back navigation. <!-- editions: android -->
+- Play on Windows in a desktop window with both board types, all three visual modes, keyboard and mouse controls, a menu bar, help, About, and a saved game that resumes where you left off. <!-- editions: desktop -->
+- Play in a browser on an HTML5 canvas with both board types, all three visual modes, all 13 UI languages, keyboard/tap/swipe/D-pad controls, Help, About, diagnostic export, and saved local progress. <!-- editions: web -->
+- Explore the game history and original archive from KnC_26.
+- Read the KnC overview in English, Russian, or Ukrainian.
+- Browse the localized product site at https://knc.sza.od.ua (English, Russian, Ukrainian) with player guide, history, changelog, privacy policy, support, Windows SmartScreen guide, and direct launch to /play/. <!-- editions: web, desktop, android, wear -->
+- Export a redacted diagnostic bundle from About with a pre-send review and local fallback, and read privacy and support disclosures on every edition.
+
+### Fixed
+
+- Open Help or Rules from the Android and Wear OS pickers, Android About, Windows Settings, browser About, or the Android, Windows and browser diagnostic bundle dialogs without leaving the current game. <!-- editions: android, wear, desktop, web -->
+- On Wear OS, swipe on the board to move, use the side controls to skip a turn or go back, and see the capture marker after a loss without the restart button covering it. <!-- editions: wear -->
+- Choose a numbered help marker on Android, Windows or the web to learn what the control does. <!-- editions: android, desktop, web -->
+- Restore missing letters in localized game help, rules, and settings text.

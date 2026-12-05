@@ -1,0 +1,142 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "noTelemetry": true,
+  "dataCollected": false,
+  "dataShared": false,
+  "accounts": false,
+  "ads": false,
+  "inAppPurchases": false,
+  "leaderboardEnabled": false,
+  "leaderboardSyncNote": "When KNCGAM-0016 ships the online leaderboard, update this inventory, docs/privacy.html, and every store Data safety form in the same release (AD-10).",
+  "forbiddenDependencyTokens": [
+    "firebase-analytics",
+    "firebase-crashlytics",
+    "play-services-ads",
+    "play-services-analytics",
+    "sentry",
+    "appcenter",
+    "amplitude",
+    "mixpanel",
+    "adjust",
+    "appsflyer",
+    "okhttp",
+    "ktor-client",
+    "retrofit",
+    "googletagmanager",
+    "google-analytics",
+    "googlesyndication"
+  ],
+  "editions": {
+    "android": {
+      "manifestPath": "android/src/main/AndroidManifest.xml",
+      "allowBackup": false,
+      "usesPermissions": [],
+      "capabilities": [],
+      "localCapabilities": [
+        {
+          "name": "app-private-datastore",
+          "consumer": "DataStoreGameStateRepository",
+          "justification": "Stores your current board, level, score and visual mode locally inside private app storage."
+        },
+        {
+          "name": "app-cache-diagnostic-zip",
+          "consumer": "AndroidDiagnosticsExporter (FileProvider)",
+          "justification": "Creates a temporary redacted diagnostic archive only when you choose Export diagnostics, and deletes it if you cancel."
+        }
+      ]
+    },
+    "wear": {
+      "manifestPath": "wear/src/main/AndroidManifest.xml",
+      "allowBackup": false,
+      "usesPermissions": [],
+      "serviceProtectionPermissions": [
+        "com.google.android.wearable.permission.BIND_TILE_PROVIDER"
+      ],
+      "capabilities": [],
+      "localCapabilities": [
+        {
+          "name": "app-private-datastore",
+          "consumer": "WearGameStateRepository",
+          "justification": "Stores your watch run and settings locally inside private watch app storage."
+        },
+        {
+          "name": "app-private-diagnostic-zip",
+          "consumer": "WearDiagnosticsExporter",
+          "justification": "Saves a redacted diagnostic archive locally only when you review and confirm export."
+        }
+      ]
+    },
+    "desktop": {
+      "manifestPath": "publishing/msix/AppxManifest.xml",
+      "usesPermissions": [],
+      "capabilities": [
+        {
+          "name": "runFullTrust",
+          "consumer": "KnC Windows Desktop packaged Win32 JVM runtime (KnC.exe)",
+          "justification": "Runs the self-contained Windows desktop application and saves your game progress in your local app-data folder.",
+          "shownAtRequest": "msix-store-manifest-and-listing"
+        }
+      ],
+      "localCapabilities": [
+        {
+          "name": "roaming-appdata-save",
+          "consumer": "DesktopStateStore (%APPDATA%\\KnC\\knc-desktop.properties)",
+          "justification": "Saves your current run, visual mode and window placement locally in your Windows user profile."
+        }
+      ]
+    },
+    "web": {
+      "manifestPath": "web/src/jsMain/resources/manifest.webmanifest",
+      "usesPermissions": [],
+      "capabilities": [],
+      "localCapabilities": [
+        {
+          "name": "browser-local-storage",
+          "consumer": "Web client storage",
+          "justification": "Keeps your browser game state on this device only."
+        },
+        {
+          "name": "in-memory-diagnostic-blob",
+          "consumer": "Web diagnostic export",
+          "justification": "Creates a redacted diagnostic archive in browser memory only when you click Export diagnostics."
+        }
+      ]
+    }
+  },
+  "networkSurfaces": [
+    {
+      "id": "external-links",
+      "surface": "User-initiated external links (About, Help, privacy policy, issue tracker, support mailto)",
+      "defaultState": "off",
+      "trigger": "Explicit user tap or click on a link or button",
+      "lifetime": "Single handoff to the operating system browser or mail client",
+      "egress": "Opens only the destination URL shown to the user; KnC sends no background payload",
+      "editions": ["android", "wear", "desktop", "web"]
+    },
+    {
+      "id": "diagnostic-handoff",
+      "surface": "Manual redacted diagnostic bundle export and handoff",
+      "defaultState": "off",
+      "trigger": "User opens Export diagnostics, inspects the redacted preview, and confirms share, email handoff, or local save",
+      "lifetime": "Created in memory or temporary cache for review only and deleted on cancellation",
+      "egress": "Handed only to the user's chosen local file, clipboard, share sheet, or mail composer; KnC opens zero network sockets",
+      "editions": ["android", "wear", "desktop", "web"]
+    },
+    {
+      "id": "static-web-hosting",
+      "surface": "GitHub Pages static hosting for https://knc.sza.od.ua",
+      "defaultState": "active-on-web-visit",
+      "trigger": "User opens the web client (/play/) or privacy page (/privacy/) in a browser",
+      "lifetime": "Standard HTTPS request/response while loading static HTML, JS, CSS and assets",
+      "egress": "GitHub Pages may record standard HTTP server access logs under GitHub's privacy terms; KnC loads zero third-party analytics, ads or tracking scripts",
+      "editions": ["web"]
+    }
+  ],
+  "localCounting": {
+    "telemetry": false,
+    "analytics": false,
+    "persistentDeviceOrInstallId": false,
+    "storedLocally": "Only active game state (board, level, score, turns, visual mode) and desktop window placement are saved locally on the device."
+  }
+}

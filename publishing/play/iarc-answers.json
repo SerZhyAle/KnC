@@ -1,0 +1,24 @@
+{
+  "schema": "1",
+  "reconciledDate": "2026-12-04",
+  "channel": "google-play",
+  "applicationId": "com.sza.knc",
+  "copiedRatingId": null,
+  "freshQuestionnaireRequired": true,
+  "category": "Game",
+  "answers": {
+    "violence": false,
+    "fearOrHorror": false,
+    "sexuality": false,
+    "gambling": false,
+    "crudeHumorOrProfanity": false,
+    "controlledSubstances": false,
+    "userGeneratedContentOrUserInteraction": false,
+    "sharesUserPhysicalLocation": false,
+    "allowsDigitalPurchases": false,
+    "containsAds": false,
+    "arbitraryThirdPartyContent": false,
+    "isWebBrowserOrSearchEngine": false
+  },
+  "notes": "Abstract turn-based survival puzzle game with fixed curated content; complete fresh IARC in Play Console before first release."
+}

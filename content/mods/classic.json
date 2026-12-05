@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "classic",
+  "kind": "visual-skin",
+  "official": true,
+  "affectsRules": false,
+  "gameMode": "CLASSIC",
+  "nameKey": "game_mode_classic",
+  "descriptionKey": "game_help_intro",
+  "theme": {
+    "floorColor": "#F5F5F5",
+    "wallColor": "#5F6368",
+    "exitColor": "#2E7D32",
+    "playerColor": "#1976D2",
+    "kryvavitsaColor": "#D32F2F",
+    "shadowColor": "#7B1FA2",
+    "stompAnimation": false,
+    "filledActors": false,
+    "steppedMove": false
+  },
+  "assets": {
+    "player": null,
+    "kryvavitsa": null,
+    "shadow": null,
+    "exit": null,
+    "wall": null,
+    "legendPlayer": "bg_game_ball_player",
+    "legendKryvavitsa": "bg_game_ball_kryvavitsa",
+    "legendShadow": "bg_game_ball_shadow",
+    "legendExit": "bg_game_ball_exit",
+    "legendWall": "bg_game_ball_wall"
+  },
+  "helpStringKeys": {
+    "intro": "game_help_intro",
+    "rules": "game_help_rules",
+    "legendPlayer": "game_help_legend_player",
+    "legendKryvavitsa": "game_help_legend_kryvavitsa",
+    "legendShadow": "game_help_legend_shadow",
+    "legendExit": "game_help_legend_exit",
+    "legendWall": "game_help_legend_wall"
+  },
+  "provenance": {
+    "source": "fms-a:GameBoardTheme.CLASSIC",
+    "license": "owner-original",
+    "notes": "Ported from FMS_A 2026-11-24 snapshot"
+  }
+}

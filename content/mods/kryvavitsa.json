@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "id": "kryvavitsa",
+  "kind": "visual-skin",
+  "official": true,
+  "affectsRules": false,
+  "gameMode": "KRYVAVITSA",
+  "nameKey": "game_mode_kryvavitsa",
+  "descriptionKey": "game_help_intro_kryvavitsa",
+  "theme": {
+    "floorColor": "#ECECEC",
+    "wallColor": "#111111",
+    "exitColor": "#2E7D32",
+    "playerColor": "#1565C0",
+    "kryvavitsaColor": "#D32F2F",
+    "shadowColor": "#7B1FA2",
+    "stompAnimation": true,
+    "filledActors": false,
+    "steppedMove": false
+  },
+  "assets": {
+    "player": "ic_game_fig_monster",
+    "kryvavitsa": "ic_game_fig_kryvavitsa",
+    "shadow": "ic_game_fig_shadow",
+    "exit": "ic_game_door",
+    "wall": null,
+    "legendPlayer": "ic_game_fig_monster",
+    "legendKryvavitsa": "ic_game_fig_kryvavitsa",
+    "legendShadow": "ic_game_fig_shadow",
+    "legendExit": "ic_game_door",
+    "legendWall": "bg_game_ball_wall_kryvavitsa"
+  },
+  "helpStringKeys": {
+    "intro": "game_help_intro_kryvavitsa",
+    "rules": "game_help_rules_kryvavitsa",
+    "legendPlayer": "game_help_legend_player_kryvavitsa",
+    "legendKryvavitsa": "game_help_legend_kryvavitsa_kryvavitsa",
+    "legendShadow": "game_help_legend_shadow_kryvavitsa",
+    "legendExit": "game_help_legend_exit_kryvavitsa",
+    "legendWall": "game_help_legend_wall_kryvavitsa"
+  },
+  "provenance": {
+    "source": "fms-a:GameBoardTheme.KRYVAVITSA",
+    "license": "owner-original",
+    "notes": "Ported from FMS_A 2026-11-24 snapshot (S0804)"
+  }
+}
