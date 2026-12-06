@@ -22,7 +22,10 @@ jobs:
       # Rendered files in site/ are LF and check-site compares bytes; keep autocrlf off before checkout.
       - name: Keep line endings as committed
         run: git config --global core.autocrlf false
+      # Sitemap lastmod values come from git history; a shallow clone dates every page with the HEAD commit.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
