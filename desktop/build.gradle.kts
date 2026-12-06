@@ -206,6 +206,26 @@ abstract class PackageDesktopAppImageTask : DefaultTask() {
             ?: throw GradleException("Missing IMPLEMENTOR in ${releaseFile.absolutePath}")
     }
 
+    // jlink writes only JAVA_VERSION and MODULES into runtime/release (seen with the Oracle and JetBrains JDK 21 jlink, and
+    // in the CI app-image of the Temurin 21 runner). The vendor gates of the zip and the MSIX read IMPLEMENTOR back from
+    // that file, so the vendor of the already validated source JDK, which the runtime was linked from, is recorded there.
+    private fun ensureBundledImplementor(bundledRelease: File, sourceRelease: File) {
+        if (!bundledRelease.isFile) {
+            throw GradleException("Bundled runtime/release not found: ${bundledRelease.absolutePath}")
+        }
+        val props = Properties().apply {
+            bundledRelease.bufferedReader(Charsets.UTF_8).use(::load)
+        }
+        if (!props.getProperty("IMPLEMENTOR").isNullOrBlank()) {
+            return
+        }
+        val implementor = readReleaseImplementor(sourceRelease)
+        val body = bundledRelease.readText(Charsets.UTF_8)
+        val lineEnd = if (body.contains("\r\n")) "\r\n" else "\n"
+        val separator = if (body.isEmpty() || body.endsWith("\n")) "" else lineEnd
+        bundledRelease.appendText("${separator}IMPLEMENTOR=\"$implementor\"$lineEnd", Charsets.UTF_8)
+    }
+
     private fun validateOpenJdkHome(candidate: File, source: String): File {
         if (!candidate.isDirectory) {
             throw GradleException("Desktop packaging JDK ($source) does not exist: ${candidate.absolutePath}")
@@ -315,7 +335,9 @@ abstract class PackageDesktopAppImageTask : DefaultTask() {
         if (!launcherExe.isFile) {
             throw GradleException("Expected jpackage launcher missing: ${launcherExe.absolutePath}")
         }
-        val bundledImplementor = readReleaseImplementor(appImageDir.resolve("runtime/release"))
+        val bundledRelease = appImageDir.resolve("runtime/release")
+        ensureBundledImplementor(bundledRelease, jdkHome.resolve("release"))
+        val bundledImplementor = readReleaseImplementor(bundledRelease)
         if (bundledImplementor.isBlank() || bundledImplementor.contains("Oracle", ignoreCase = true)) {
             throw GradleException("Bundled runtime/release has invalid IMPLEMENTOR='$bundledImplementor'.")
         }
