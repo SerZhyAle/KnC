@@ -38,7 +38,7 @@ object DiagnosticRedactor {
     )
 
     private val KV_SECRET_REGEX = Regex(
-        "(?<=^|[\\s;,&\"'])(Password|Pwd|Secret|Token|ApiKey|api_key|client_secret|refresh_token|accessPin|deviceToken|pairingCode|certFingerprint|exchangeLogin|exchangeServer|salt)=([^;\\r\\n&\\s\"']+)",
+        "(?<=^|[\\s;,&\"'=])(Password|Pwd|Secret|Token|ApiKey|api_key|client_secret|refresh_token|accessPin|deviceToken|pairingCode|certFingerprint|exchangeLogin|exchangeServer|salt)=([^;\\r\\n&\\s\"']+)",
         RegexOption.IGNORE_CASE,
     )
 

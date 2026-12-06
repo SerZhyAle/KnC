@@ -21,7 +21,7 @@ data class ServerConfig(
     val backupExpiryDays: Int = LeaderboardWire.BACKUP_EXPIRY_DAYS
 ) {
     init {
-        require(publicListenerPort in 1..65535) { "publicListenerPort must be a valid port" }
+        require(publicListenerPort in 0..65535) { "publicListenerPort must be a valid port" }
         require(maxSubmissionBytes > 0) { "maxSubmissionBytes must be positive" }
         require(maxLevels > 0) { "maxLevels must be positive" }
         require(maxActions > 0) { "maxActions must be positive" }

@@ -863,7 +863,7 @@ class WebAppController(
         rankingsDialog?.asDynamic()?.showModal()
     }
 
-    private fun refreshRankings() {
+    private fun refreshRankings(preserveDeletionNotice: Boolean = false) {
         val levelConfig = session.state.levelState.config
         val boardConfiguration = levelConfig.boardConfigurationId()
         if (!leaderboardClient.config.isActive) {
@@ -871,13 +871,14 @@ class WebAppController(
             renderRankingsDialog()
             return
         }
+        val preservedDeletionCount = if (preserveDeletionNotice) rankingsState.deletionRemovedCount else null
         if (!LeaderboardWire.isRankedBoardConfiguration(boardConfiguration)) {
             rankingsState = rankingsState.copy(
                 gameType = levelConfig.gameType,
                 boardConfiguration = boardConfiguration,
                 status = LeaderboardPanelLoadStatus.UNRANKED_BOARD,
                 entries = emptyList(),
-                deletionRemovedCount = null,
+                deletionRemovedCount = preservedDeletionCount,
             )
             renderRankingsDialog()
             return
@@ -887,7 +888,7 @@ class WebAppController(
             boardConfiguration = boardConfiguration,
             status = LeaderboardPanelLoadStatus.LOADING,
             guestPseudonym = leaderboardClient.cachedGuest()?.pseudonym,
-            deletionRemovedCount = null,
+            deletionRemovedCount = preservedDeletionCount,
             updateHint = null,
         )
         renderRankingsDialog()
@@ -933,7 +934,7 @@ class WebAppController(
                                 deletionRemovedCount = outcome.value.entriesRemoved,
                                 lastSubmission = LeaderboardSubmissionFeedback.None,
                             )
-                            refreshRankings()
+                            refreshRankings(preserveDeletionNotice = true)
                         }
                         is LeaderboardClientOutcome.Unavailable -> {
                             rankingsState = rankingsState.copy(status = LeaderboardPanelLoadStatus.UNAVAILABLE)

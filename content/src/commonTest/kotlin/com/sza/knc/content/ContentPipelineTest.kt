@@ -17,7 +17,7 @@ class ContentPipelineTest {
 
     @Test
     fun catalogHasAllCanonicalAssetsAndThirteenLocales() {
-        assertEquals(17, ContentCatalog.ASSETS.size)
+        assertEquals(18, ContentCatalog.ASSETS.size)
         assertEquals("en", ContentCatalog.DEFAULT_LOCALE)
         assertEquals(13, ContentCatalog.LOCALES.size)
         val byCode = ContentCatalog.LOCALES.associateBy { it.code }
@@ -27,14 +27,15 @@ class ContentPipelineTest {
         assertEquals("zh_CN", byCode["zh"]?.ogLocale)
         assertNotNull(ContentCatalog.assetById("ic_game_door"))
         assertNotNull(ContentCatalog.assetById("ic_app_game"))
+        assertNotNull(ContentCatalog.assetById("ic_app_help"))
     }
 
     @Test
-    fun stringsCoverAllSeventyEightKeysWithFullLocaleParityAndFormatting() {
-        assertEquals(78, ContentStrings.KEYS.size)
+    fun stringsCoverAllNinetySevenKeysWithFullLocaleParityAndFormatting() {
+        assertEquals(97, ContentStrings.KEYS.size)
         for (loc in ContentCatalog.LOCALES) {
             val table = ContentStrings.allForLocale(loc.code)
-            assertEquals(78, table.size, "Locale ${loc.code} should carry all 78 keys")
+            assertEquals(97, table.size, "Locale ${loc.code} should carry all 97 keys")
             for (key in ContentStrings.KEYS) {
                 assertFalse(table[key].isNullOrBlank(), "Blank key $key in ${loc.code}")
             }

@@ -195,6 +195,12 @@ class LeaderboardService(
     }
 
     fun submit(request: LeaderboardSubmissionRequest, clientIp: String? = null): Outcome<LeaderboardSubmissionResponse> {
+        if (request.levels.size > config.maxLevels || request.totalActions() > config.maxActions) {
+            return refused(LeaderboardRefusalCode.PAYLOAD_TOO_LARGE)
+        }
+        if (!LeaderboardWire.isRankedBoardConfiguration(request.boardConfiguration)) {
+            return refused(LeaderboardRefusalCode.INVALID_BOARD_CONFIGURATION)
+        }
         val guestHash = guestStore.authenticate(request.playerToken)
             ?: return refused(LeaderboardRefusalCode.INVALID_SESSION)
         // Idempotency first: a retried accepted submissionId returns the existing entry even
@@ -215,9 +221,6 @@ class LeaderboardService(
         if (clientIp != null && !perIpLimiter.allow(clientIp)) {
             return refused(LeaderboardRefusalCode.RATE_LIMITED)
         }
-        if (request.levels.size > config.maxLevels || request.totalActions() > config.maxActions) {
-            return refused(LeaderboardRefusalCode.PAYLOAD_TOO_LARGE)
-        }
         val session = repository.findSession(request.sessionToken)
             ?: return refused(LeaderboardRefusalCode.INVALID_SESSION)
         if (session.used || session.expiresAtEpochMs <= timeSource.nowEpochMs()) {
@@ -228,9 +231,6 @@ class LeaderboardService(
             session.rulesVersion != request.rulesVersion
         ) {
             return refused(LeaderboardRefusalCode.INVALID_SESSION)
-        }
-        if (!LeaderboardWire.isRankedBoardConfiguration(request.boardConfiguration)) {
-            return refused(LeaderboardRefusalCode.INVALID_BOARD_CONFIGURATION)
         }
         if (!adminStore.isActive(request.gameType, request.rulesVersion)) {
             return refused(

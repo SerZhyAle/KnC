@@ -371,6 +371,10 @@ class WearGameViewModel(
     }
 
     fun refreshRankings() {
+        refreshRankingsInternal(preserveDeletionNotice = false)
+    }
+
+    private fun refreshRankingsInternal(preserveDeletionNotice: Boolean) {
         val (gameType, boardConfiguration) = currentBoardScope()
         if (!isLeaderboardEnabled) {
             _leaderboardState.value = _leaderboardState.value.copy(
@@ -381,6 +385,7 @@ class WearGameViewModel(
             )
             return
         }
+        val preservedDeletionCount = if (preserveDeletionNotice) _leaderboardState.value.deletionRemovedCount else null
         if (!LeaderboardWire.isRankedBoardConfiguration(boardConfiguration)) {
             _leaderboardState.value = _leaderboardState.value.copy(
                 enabled = true,
@@ -388,7 +393,7 @@ class WearGameViewModel(
                 boardConfiguration = boardConfiguration,
                 status = LeaderboardPanelLoadStatus.UNRANKED_BOARD,
                 entries = emptyList(),
-                deletionRemovedCount = null,
+                deletionRemovedCount = preservedDeletionCount,
             )
             return
         }
@@ -398,7 +403,7 @@ class WearGameViewModel(
             boardConfiguration = boardConfiguration,
             status = LeaderboardPanelLoadStatus.LOADING,
             guestPseudonym = leaderboardClient.cachedGuest()?.pseudonym,
-            deletionRemovedCount = null,
+            deletionRemovedCount = preservedDeletionCount,
             updateHint = null,
         )
         leaderboardClient.fetchBoard(
@@ -441,7 +446,7 @@ class WearGameViewModel(
                         deletionRemovedCount = outcome.value.entriesRemoved,
                         lastSubmission = LeaderboardSubmissionFeedback.None,
                     )
-                    refreshRankings()
+                    refreshRankingsInternal(preserveDeletionNotice = true)
                 }
                 is LeaderboardClientOutcome.Unavailable -> _leaderboardState.value = _leaderboardState.value.copy(
                     status = LeaderboardPanelLoadStatus.UNAVAILABLE,

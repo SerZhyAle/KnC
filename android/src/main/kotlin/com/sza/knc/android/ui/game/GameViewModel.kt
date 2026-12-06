@@ -304,6 +304,10 @@ class GameViewModel(
     }
 
     fun refreshRankings() {
+        refreshRankingsInternal(preserveDeletionNotice = false)
+    }
+
+    private fun refreshRankingsInternal(preserveDeletionNotice: Boolean) {
         val (gameType, boardConfiguration) = currentBoardScope()
         if (!isLeaderboardEnabled) {
             _leaderboardState.value = _leaderboardState.value.copy(
@@ -314,6 +318,7 @@ class GameViewModel(
             )
             return
         }
+        val preservedDeletionCount = if (preserveDeletionNotice) _leaderboardState.value.deletionRemovedCount else null
         if (!LeaderboardWire.isRankedBoardConfiguration(boardConfiguration)) {
             _leaderboardState.value = _leaderboardState.value.copy(
                 enabled = true,
@@ -321,7 +326,7 @@ class GameViewModel(
                 boardConfiguration = boardConfiguration,
                 status = LeaderboardPanelLoadStatus.UNRANKED_BOARD,
                 entries = emptyList(),
-                deletionRemovedCount = null,
+                deletionRemovedCount = preservedDeletionCount,
             )
             return
         }
@@ -331,7 +336,7 @@ class GameViewModel(
             boardConfiguration = boardConfiguration,
             status = LeaderboardPanelLoadStatus.LOADING,
             guestPseudonym = leaderboardClient.cachedGuest()?.pseudonym,
-            deletionRemovedCount = null,
+            deletionRemovedCount = preservedDeletionCount,
             updateHint = null,
         )
         leaderboardClient.fetchBoard(
@@ -374,7 +379,7 @@ class GameViewModel(
                         deletionRemovedCount = outcome.value.entriesRemoved,
                         lastSubmission = LeaderboardSubmissionFeedback.None,
                     )
-                    refreshRankings()
+                    refreshRankingsInternal(preserveDeletionNotice = true)
                 }
                 is LeaderboardClientOutcome.Unavailable -> _leaderboardState.value = _leaderboardState.value.copy(
                     status = LeaderboardPanelLoadStatus.UNAVAILABLE,
@@ -397,18 +402,20 @@ class GameViewModel(
         launchGuarded("loadFixtureSnapshot") {
             stateMutex.withLock {
                 leaderboardTracker.onRunInvalidated()
-                val validation = boardGenerator.validateCustomBoard(
-                    board = snapshot.board,
-                    player = snapshot.player,
-                    enemies = snapshot.enemies,
-                )
-                if (!validation.isValid) {
-                    _state.value = GameUiState.InvalidBoard(
-                        errors = validation.errors,
-                        mode = currentMode,
-                        gameType = snapshot.config.gameType,
+                if (snapshot.customBoard && snapshot.stats.turns == 0) {
+                    val validation = boardGenerator.validateCustomBoard(
+                        board = snapshot.board,
+                        player = snapshot.player,
+                        enemies = snapshot.enemies,
                     )
-                    return@withLock
+                    if (!validation.isValid) {
+                        _state.value = GameUiState.InvalidBoard(
+                            errors = validation.errors,
+                            mode = currentMode,
+                            gameType = snapshot.config.gameType,
+                        )
+                        return@withLock
+                    }
                 }
                 currentGameType = snapshot.config.gameType
                 val levelState = snapshot.toLevelState()

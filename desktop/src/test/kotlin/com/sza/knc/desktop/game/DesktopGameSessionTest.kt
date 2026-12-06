@@ -10,7 +10,6 @@ import com.sza.knc.core.game.GameEnemyType
 import com.sza.knc.core.game.GameLevelProgression
 import com.sza.knc.core.game.GameLevelState
 import com.sza.knc.core.game.GameMode
-import com.sza.knc.core.game.GameMoveRejectReason
 import com.sza.knc.core.game.GamePosition
 import com.sza.knc.core.game.GameSeedSource
 import com.sza.knc.core.game.GameStateSnapshot
@@ -152,9 +151,9 @@ class DesktopGameSessionTest {
     }
 
     @Test
-    fun rejectedMoveChangesNothingAndWritesNothing() {
+    fun blockedMoveSpendsTurnAndAdvancesEnemies() {
         val level = craftedLevel(
-            "P.......",
+            "P......E",
             "........",
             "........",
             "........",
@@ -167,10 +166,36 @@ class DesktopGameSessionTest {
 
         val after = session.move(GameDirection.LEFT)
 
-        assertEquals(level, after.levelState)
-        assertEquals(GameMoveRejectReason.OUT_OF_BOUNDS, after.lastRejectReason)
-        assertEquals(0, after.turnSerial)
-        assertTrue(saves.isEmpty())
+        assertEquals(GamePosition(0, 0), after.levelState.player.position)
+        assertEquals(1, after.levelState.stats.turns)
+        assertNull(after.lastRejectReason)
+        assertEquals(1, after.turnSerial)
+        assertTrue(after.turnMoves.any { it.enemyType == GameEnemyType.KRYVAVITSA })
+        assertEquals(1, saves.size)
+    }
+
+    @Test
+    fun moveAfterTerminalStateChangesNothingAndWritesNothing() {
+        val level = craftedLevel(
+            "PK......",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            ".......E",
+        )
+        val session = session(snapshot = snapshotOf(level))
+        val lost = session.move(GameDirection.RIGHT)
+        assertEquals(GameStatus.GAME_OVER, lost.status)
+        val savesAtLoss = saves.size
+
+        val after = session.move(GameDirection.LEFT)
+
+        assertEquals(lost.levelState, after.levelState)
+        assertEquals(lost.turnSerial, after.turnSerial)
+        assertEquals(savesAtLoss, saves.size)
     }
 
     @Test

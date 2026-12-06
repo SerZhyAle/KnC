@@ -4,7 +4,10 @@ import java.util.Properties
 import javax.inject.Inject
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
 import org.gradle.api.file.DirectoryProperty
+import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
@@ -332,10 +335,42 @@ val desktopAppName = providers.gradleProperty("knc.desktop.appName").orElse("KnC
 val runtimeJarsManifest = layout.buildDirectory.file("packaging/runtime-jars.txt")
 
 val stageDesktopRuntimeJars = tasks.register<Sync>("stageDesktopRuntimeJars") {
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+    val runtimeClasspathConfig = configurations.named("runtimeClasspath")
+    val collisionRenameByPath = mutableMapOf<String, String>()
     from(tasks.named<Jar>("jar"))
-    from(configurations.named("runtimeClasspath"))
+    from(runtimeClasspathConfig) {
+        eachFile {
+            val key = file.toPath().toAbsolutePath().normalize().toString()
+            collisionRenameByPath[key]?.let { renamed -> name = renamed }
+        }
+    }
     into(layout.buildDirectory.dir("packaging/input"))
     outputs.file(runtimeJarsManifest)
+    doFirst {
+        collisionRenameByPath.clear()
+        val artifacts = runtimeClasspathConfig.get().incoming.artifacts.artifacts
+        val byFileName = artifacts.groupBy { it.file.name }
+        val usedNames = byFileName.filterValues { it.size == 1 }.keys.toMutableSet()
+        for ((baseName, group) in byFileName) {
+            if (group.size <= 1) continue
+            group.forEachIndexed { idx, artifact ->
+                val rawPrefix = when (val comp = artifact.id.componentIdentifier) {
+                    is ModuleComponentIdentifier -> comp.group
+                    is ProjectComponentIdentifier -> comp.projectPath.trim(':').replace(':', '-')
+                    else -> "dep"
+                }
+                val safePrefix = rawPrefix.replace(Regex("[^A-Za-z0-9._-]"), "-").ifBlank { "dep" }
+                var candidate = "$safePrefix-$baseName"
+                if (!usedNames.add(candidate)) {
+                    candidate = "$safePrefix-$idx-$baseName"
+                    usedNames.add(candidate)
+                }
+                val key = artifact.file.toPath().toAbsolutePath().normalize().toString()
+                collisionRenameByPath[key] = candidate
+            }
+        }
+    }
     doLast {
         val jarList = destinationDir.listFiles { file -> file.isFile && file.extension.equals("jar", ignoreCase = true) }
             ?.map { it.name }
