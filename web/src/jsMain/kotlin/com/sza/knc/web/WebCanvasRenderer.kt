@@ -161,6 +161,7 @@ class WebCanvasRenderer(
             (elapsed / ACTOR_ANIMATION_MS).coerceIn(0.0, 1.0)
         }
 
+        drawBoardBorder(ctx, level.board, metrics, colors)
         drawCells(ctx, level.board, metrics, colors, modSprites)
         drawActors(ctx, level, state.turnMoves, progress, metrics, colors, modSprites)
 
@@ -186,7 +187,6 @@ class WebCanvasRenderer(
             )
         }
 
-        drawBoardBorder(ctx, level.board, metrics, colors)
         if (defeat != null) {
             drawDefeatLine(ctx, defeat, metrics, colors)
         }
@@ -468,17 +468,20 @@ class WebCanvasRenderer(
         ctx.restore()
     }
 
+    /**
+     * Drawn before the cells, which cover the inner half of its lines: the whole frame stays outside them,
+     * in the board inset, so the outer row and column are not narrower.
+     */
     private fun drawBoardBorder(
         ctx: CanvasRenderingContext2D,
         board: GameBoard,
         metrics: WebBoardMetrics,
         colors: WebBoardColors,
     ) {
-        val width = max(BORDER_MIN_PX, metrics.cell * BORDER_WIDTH_FACTOR)
-        val half = width / 2.0
+        val width = (metrics.cell * BORDER_WIDTH_FACTOR).coerceIn(BORDER_MIN_PX, BOARD_INSET_PX)
         ctx.save()
         ctx.strokeStyle = colors.border
-        ctx.lineWidth = width
+        ctx.lineWidth = width * 2.0
         ctx.asDynamic().lineCap = "square"
         ctx.beginPath()
         for (row in 0 until board.height) {
@@ -489,20 +492,20 @@ class WebCanvasRenderer(
                 val right = left + metrics.cell
                 val bottom = top + metrics.cell
                 if (!board.contains(GamePosition(row - 1, col))) {
-                    ctx.moveTo(left, top + half)
-                    ctx.lineTo(right, top + half)
+                    ctx.moveTo(left, top)
+                    ctx.lineTo(right, top)
                 }
                 if (!board.contains(GamePosition(row + 1, col))) {
-                    ctx.moveTo(left, bottom - half)
-                    ctx.lineTo(right, bottom - half)
+                    ctx.moveTo(left, bottom)
+                    ctx.lineTo(right, bottom)
                 }
                 if (!board.contains(GamePosition(row, col - 1))) {
-                    ctx.moveTo(left + half, top)
-                    ctx.lineTo(left + half, bottom)
+                    ctx.moveTo(left, top)
+                    ctx.lineTo(left, bottom)
                 }
                 if (!board.contains(GamePosition(row, col + 1))) {
-                    ctx.moveTo(right - half, top)
-                    ctx.lineTo(right - half, bottom)
+                    ctx.moveTo(right, top)
+                    ctx.lineTo(right, bottom)
                 }
             }
         }

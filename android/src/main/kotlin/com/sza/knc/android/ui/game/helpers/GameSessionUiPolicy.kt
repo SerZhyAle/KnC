@@ -21,7 +21,7 @@ data class SessionControlsPolicy(
 )
 
 /**
- * Pure-Kotlin state-to-UI policy governing session actions, defeat feedback deduplication,
+ * Pure-Kotlin state-to-UI policy governing session actions, outcome feedback deduplication,
  * and guarded win auto-advance across lifecycle transitions.
  */
 object GameSessionUiPolicy {
@@ -80,19 +80,19 @@ object GameSessionUiPolicy {
     fun needsGameTypeSwitchConfirmation(state: GameUiState, target: GameType): Boolean =
         state is GameUiState.Ready && state.gameType != target
 
-    fun defeatFeedbackKey(state: GameUiState): String? =
-        if (state is GameUiState.Ready &&
-            state.levelState.status == GameStatus.GAME_OVER &&
-            state.defeatConnection != null
-        ) {
-            "${state.boardInstanceId}:${state.turns}"
-        } else {
-            null
+    fun outcomeFeedbackKey(state: GameUiState): String? {
+        if (state !is GameUiState.Ready) return null
+        val hasOutcome = when (state.levelState.status) {
+            GameStatus.PLAYING -> false
+            GameStatus.LEVEL_WON -> true
+            GameStatus.GAME_OVER -> state.defeatConnection != null
         }
+        return if (hasOutcome) "${state.boardInstanceId}:${state.turns}" else null
+    }
 
-    fun shouldShowDefeatToast(state: GameUiState, lastShownDefeatKey: String?): Boolean {
-        val key = defeatFeedbackKey(state) ?: return false
-        return key != lastShownDefeatKey
+    fun shouldShowOutcomeToast(state: GameUiState, lastShownOutcomeKey: String?): Boolean {
+        val key = outcomeFeedbackKey(state) ?: return false
+        return key != lastShownOutcomeKey
     }
 
     fun autoAdvanceTargetBoardId(state: GameUiState, activeScheduledBoardId: Long?): Long? =

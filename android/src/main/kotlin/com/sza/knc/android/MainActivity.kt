@@ -70,7 +70,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var rankingsDialogManager: RankingsDialogManager
     private lateinit var helpLayer: HelpLayerController
 
-    private var lastShownDefeatKey: String? = null
+    private var lastShownOutcomeKey: String? = null
     private var autoAdvanceJob: Job? = null
     private var scheduledAutoAdvanceBoardId: Long? = null
     private var defaultResetTint: ColorStateList? = null
@@ -102,7 +102,7 @@ class MainActivity : AppCompatActivity() {
         boardView.renderedIntroHighlightKey()?.let { outState.putInt(KEY_RENDERED_INTRO_KEY, it) }
         boardView.animatedTurnKey()?.let { outState.putInt(KEY_ANIMATED_TURN_KEY, it) }
         outState.putBoolean(KEY_BOARD_MOVEMENT_FOCUSED, boardView.isBoardMovementFocused())
-        lastShownDefeatKey?.let { outState.putString(KEY_LAST_DEFEAT_FEEDBACK_KEY, it) }
+        lastShownOutcomeKey?.let { outState.putString(KEY_LAST_OUTCOME_FEEDBACK_KEY, it) }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -551,7 +551,7 @@ class MainActivity : AppCompatActivity() {
         binding.txtGameScore.text = getString(ContentR.string.game_score, ready.score)
         binding.txtGameTurns.text = getString(ContentR.string.game_turns, ready.turns)
         bindModeAndTypeLabels(ready.mode, ready.gameType)
-        maybeShowDefeatToast(ready)
+        maybeShowOutcomeToast(ready)
         maybeScheduleAutoAdvance(ready)
     }
 
@@ -636,10 +636,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun maybeShowDefeatToast(ready: GameUiState.Ready) {
-        if (!GameSessionUiPolicy.shouldShowDefeatToast(ready, lastShownDefeatKey)) return
-        lastShownDefeatKey = GameSessionUiPolicy.defeatFeedbackKey(ready)
-        Toast.makeText(this, ContentR.string.game_defeat_toast, Toast.LENGTH_SHORT).show()
+    private fun maybeShowOutcomeToast(ready: GameUiState.Ready) {
+        if (!GameSessionUiPolicy.shouldShowOutcomeToast(ready, lastShownOutcomeKey)) return
+        lastShownOutcomeKey = GameSessionUiPolicy.outcomeFeedbackKey(ready)
+        // The next board replaces a won one after AUTO_ADVANCE_DELAY_MS, so the level change needs words.
+        val message = if (ready.levelState.status == GameStatus.LEVEL_WON) {
+            getString(ContentR.string.game_level_complete_toast, ready.levelNumber)
+        } else {
+            getString(ContentR.string.game_defeat_toast)
+        }
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
     }
 
     private fun maybeScheduleAutoAdvance(ready: GameUiState.Ready) {
@@ -680,7 +686,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun restoreBoardTransientState(savedInstanceState: Bundle) {
-        lastShownDefeatKey = savedInstanceState.getString(KEY_LAST_DEFEAT_FEEDBACK_KEY)
+        lastShownOutcomeKey = savedInstanceState.getString(KEY_LAST_OUTCOME_FEEDBACK_KEY)
         if (!::boardView.isInitialized) return
         val introKey = if (savedInstanceState.containsKey(KEY_RENDERED_INTRO_KEY)) {
             savedInstanceState.getInt(KEY_RENDERED_INTRO_KEY)
@@ -708,6 +714,6 @@ class MainActivity : AppCompatActivity() {
         private const val KEY_RENDERED_INTRO_KEY = "knc.board.rendered_intro_key"
         private const val KEY_ANIMATED_TURN_KEY = "knc.board.animated_turn_key"
         private const val KEY_BOARD_MOVEMENT_FOCUSED = "knc.board.movement_focused"
-        private const val KEY_LAST_DEFEAT_FEEDBACK_KEY = "knc.session.last_defeat_feedback_key"
+        private const val KEY_LAST_OUTCOME_FEEDBACK_KEY = "knc.session.last_outcome_feedback_key"
     }
 }

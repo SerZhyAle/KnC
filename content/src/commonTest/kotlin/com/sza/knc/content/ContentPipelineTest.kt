@@ -31,11 +31,11 @@ class ContentPipelineTest {
     }
 
     @Test
-    fun stringsCoverAllNinetySevenKeysWithFullLocaleParityAndFormatting() {
-        assertEquals(97, ContentStrings.KEYS.size)
+    fun stringsCoverAllOneHundredTwoKeysWithFullLocaleParityAndFormatting() {
+        assertEquals(102, ContentStrings.KEYS.size)
         for (loc in ContentCatalog.LOCALES) {
             val table = ContentStrings.allForLocale(loc.code)
-            assertEquals(97, table.size, "Locale ${loc.code} should carry all 97 keys")
+            assertEquals(102, table.size, "Locale ${loc.code} should carry all 102 keys")
             for (key in ContentStrings.KEYS) {
                 assertFalse(table[key].isNullOrBlank(), "Blank key $key in ${loc.code}")
             }
@@ -58,6 +58,7 @@ class ContentPipelineTest {
         assertNotNull(ContentMods.byGameMode("CLASSIC"))
         assertNotNull(ContentMods.byGameMode("KRYVAVITSA"))
         assertNotNull(ContentMods.byGameMode("CONTRAST"))
+        assertTrue(ContentMods.ALL.all { "${it.nameKey}_hint" in ContentStrings.KEYS }, "Every mode needs its hint line")
 
         val errors = ContentDataValidator.validateSnapshot(ContentCatalog.snapshot()) { key, locale ->
             ContentStrings.get(key, locale)

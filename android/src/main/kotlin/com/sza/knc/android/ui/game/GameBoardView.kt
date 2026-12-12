@@ -34,6 +34,7 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.floor
 import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.sin
 
 class GameBoardView @JvmOverloads constructor(
@@ -264,22 +265,27 @@ class GameBoardView @JvmOverloads constructor(
         }
     }
 
+    private fun computeScale(state: GameBoardRenderState): GameBoardScale {
+        // Sized from the unframed cell, which is never smaller than the drawn one, so the frame always fits.
+        scalingManager.framePx = borderWidth(
+            min(width / state.boardWidth.toFloat(), height / state.boardHeight.toFloat())
+        )
+        return scalingManager.compute(width, height, state.boardWidth, state.boardHeight, state.isLargeBoard)
+    }
+
+    private fun borderWidth(cellSize: Float): Float = max(MIN_BORDER_WIDTH, cellSize * BORDER_WIDTH_FACTOR)
+
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         val currentRenderState = renderState ?: return
-        val scale = scalingManager.compute(
-            width,
-            height,
-            currentRenderState.boardWidth,
-            currentRenderState.boardHeight,
-            currentRenderState.isLargeBoard,
-        )
+        val scale = computeScale(currentRenderState)
         if (scale == GameBoardScale.EMPTY) return
 
         val animating = SystemClock.uptimeMillis() < actorAnimationUntilMs &&
             currentRenderState.actorTransitions.isNotEmpty()
         val boardWidth = currentRenderState.boardWidth
 
+        drawBoardBorder(canvas, scale, currentRenderState)
         currentRenderState.cells.forEach { cell ->
             if (cell.baseCell == GameBoardBaseCell.VOID) return@forEach
             val left = scale.offsetX + cell.column * scale.cellSize
@@ -309,7 +315,6 @@ class GameBoardView @JvmOverloads constructor(
         drawIntroHighlights(canvas, scale, currentRenderState)
         drawGuideArrow(canvas, scale, currentRenderState)
         if (currentRenderState.defeatConnection != null) drawDefeatHighlights(canvas, scale)
-        drawBoardBorder(canvas, scale, currentRenderState)
         currentRenderState.defeatConnection?.let { connection -> drawDefeatConnection(canvas, scale, connection) }
         if (isFocused || boardMovementFocused) {
             drawFocusIndicator(canvas)
@@ -328,13 +333,7 @@ class GameBoardView @JvmOverloads constructor(
         if (event.actionMasked == MotionEvent.ACTION_UP) {
             val tapDirection = if (touchTracker.canDispatchTapOnUp(scaleGestureDetector.isInProgress)) {
                 renderState?.let { currentRenderState ->
-                    val scale = scalingManager.compute(
-                        width,
-                        height,
-                        currentRenderState.boardWidth,
-                        currentRenderState.boardHeight,
-                        currentRenderState.isLargeBoard,
-                    )
+                    val scale = computeScale(currentRenderState)
                     GameBoardGestureMath.directionFromTap(event.x, event.y, scale, currentRenderState)
                 }
             } else {
@@ -527,9 +526,12 @@ class GameBoardView @JvmOverloads constructor(
         }
     }
 
+    /**
+     * Drawn before the cells, which cover the inner half of its lines: the whole frame stays outside them,
+     * so the outer row and column are not narrower.
+     */
     private fun drawBoardBorder(canvas: Canvas, scale: GameBoardScale, renderState: GameBoardRenderState) {
-        borderPaint.strokeWidth = max(MIN_BORDER_WIDTH, scale.cellSize * BORDER_WIDTH_FACTOR)
-        val halfStroke = borderPaint.strokeWidth / 2f
+        borderPaint.strokeWidth = borderWidth(scale.cellSize) * 2f
         for (row in 0 until renderState.boardHeight) {
             for (col in 0 until renderState.boardWidth) {
                 if (!renderState.isPlayableCell(row, col)) continue
@@ -537,22 +539,10 @@ class GameBoardView @JvmOverloads constructor(
                 val top = scale.offsetY + row * scale.cellSize
                 val right = left + scale.cellSize
                 val bottom = top + scale.cellSize
-                if (!renderState.isPlayableCell(row - 1, col)) {
-                    val y = top + halfStroke
-                    canvas.drawLine(left, y, right, y, borderPaint)
-                }
-                if (!renderState.isPlayableCell(row + 1, col)) {
-                    val y = bottom - halfStroke
-                    canvas.drawLine(left, y, right, y, borderPaint)
-                }
-                if (!renderState.isPlayableCell(row, col - 1)) {
-                    val x = left + halfStroke
-                    canvas.drawLine(x, top, x, bottom, borderPaint)
-                }
-                if (!renderState.isPlayableCell(row, col + 1)) {
-                    val x = right - halfStroke
-                    canvas.drawLine(x, top, x, bottom, borderPaint)
-                }
+                if (!renderState.isPlayableCell(row - 1, col)) canvas.drawLine(left, top, right, top, borderPaint)
+                if (!renderState.isPlayableCell(row + 1, col)) canvas.drawLine(left, bottom, right, bottom, borderPaint)
+                if (!renderState.isPlayableCell(row, col - 1)) canvas.drawLine(left, top, left, bottom, borderPaint)
+                if (!renderState.isPlayableCell(row, col + 1)) canvas.drawLine(right, top, right, bottom, borderPaint)
             }
         }
     }

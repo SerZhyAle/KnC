@@ -21,6 +21,23 @@ class GameScalingManagerTest {
     }
 
     @Test
+    fun frame_staysFreeAroundTheCellsAtFitAndAtPanLimit() {
+        val manager = GameScalingManager()
+        manager.framePx = 10f
+        val fitted = manager.compute(viewWidth = 400, viewHeight = 500, boardWidth = 20, boardHeight = 20, largeBoard = true)
+
+        assertEquals(19f, fitted.cellSize, 0.01f)
+        assertEquals(10f, fitted.offsetX, 0.01f)
+        assertEquals(60f, fitted.offsetY, 0.01f)
+
+        assertTrue(manager.zoomBy(2f))
+        assertTrue(manager.panBy(10_000f, -10_000f))
+        val zoomed = manager.compute(viewWidth = 400, viewHeight = 500, boardWidth = 20, boardHeight = 20, largeBoard = true)
+        assertEquals(10f, zoomed.offsetX, 0.01f)
+        assertEquals(500f - 10f, zoomed.offsetY + zoomed.cellSize * 20, 0.01f)
+    }
+
+    @Test
     fun largeBoard_clampsZoomTo1x4xAndBoundsPan() {
         val manager = GameScalingManager()
         val initial = manager.compute(viewWidth = 400, viewHeight = 400, boardWidth = 20, boardHeight = 20, largeBoard = true)

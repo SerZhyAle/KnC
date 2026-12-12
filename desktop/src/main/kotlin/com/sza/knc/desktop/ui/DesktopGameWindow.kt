@@ -414,7 +414,10 @@ fun ApplicationScope.DesktopGameWindow(
                         if (mod != null) {
                             Text(text = strings.content(mod.helpStringKeys.intro), style = MaterialTheme.typography.body1)
                             SectionTitle(strings.content("game_help_rules_title"))
-                            strings.content(mod.helpStringKeys.rules).lines().filter { it.isNotBlank() }.forEach { Paragraph(it) }
+                            val rules = strings.content(mod.helpStringKeys.rules).lines() +
+                                strings.content("game_help_notes").lines() +
+                                GameMode.entries.map { modeDescription(it, strings) }
+                            rules.filter { it.isNotBlank() }.forEach { Paragraph(it) }
                             SectionTitle(strings.content("game_help_legend_title"))
                             val legend = listOf(
                                 Triple(DesktopLegendItem.PLAYER, mod.assets.legendPlayer, mod.helpStringKeys.legendPlayer),
@@ -542,13 +545,8 @@ private fun FrameWindowScope.DesktopMenuBar(
         },
     )
     val boardItems = DesktopMnemonics.assign(listOf(strings["board_square"], strings["board_round"]))
-    val viewItems = DesktopMnemonics.assign(
-        listOf(
-            strings.content("game_mode_classic"),
-            strings.content("game_mode_kryvavitsa"),
-            strings.content("game_mode_contrast"),
-        ),
-    )
+    val modes = listOf(GameMode.CLASSIC, GameMode.KRYVAVITSA, GameMode.CONTRAST)
+    val viewItems = DesktopMnemonics.assign(modes.map { modeDescription(it, strings) })
     val helpItems = DesktopMnemonics.assign(
         listOf(strings.content("game_help_title"), strings["menu_diagnostics"], strings["action_about"]),
     )
@@ -611,7 +609,7 @@ private fun FrameWindowScope.DesktopMenuBar(
             }
         }
         Menu(text = titles[2].text, mnemonic = titles[2].mnemonic) {
-            listOf(GameMode.CLASSIC, GameMode.KRYVAVITSA, GameMode.CONTRAST).forEachIndexed { index, mode ->
+            modes.forEachIndexed { index, mode ->
                 RadioButtonItem(
                     text = viewItems[index].text,
                     selected = game.mode == mode,
@@ -805,6 +803,12 @@ private fun modeNameKey(mode: GameMode): String = when (mode) {
     GameMode.CLASSIC -> "game_mode_classic"
     GameMode.KRYVAVITSA -> "game_mode_kryvavitsa"
     GameMode.CONTRAST -> "game_mode_contrast"
+}
+
+/** "Name - what it changes", shared by the mode choices and the help. */
+internal fun modeDescription(mode: GameMode, strings: DesktopStrings): String {
+    val nameKey = modeNameKey(mode)
+    return strings.content(nameKey) + " - " + strings.content("${nameKey}_hint")
 }
 
 private fun boardDescription(game: DesktopGameState, strings: DesktopStrings): String {

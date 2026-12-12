@@ -87,20 +87,23 @@ class GameSessionUiPolicyTest {
     }
 
     @Test
-    fun defeatFeedbackAndAutoAdvanceGuards_fireOncePerTerminalBoardAndBlockStaleTimers() {
+    fun outcomeFeedbackAndAutoAdvanceGuards_fireOncePerTerminalBoardAndBlockStaleTimers() {
         val lost = readyState(GameStatus.GAME_OVER, boardInstanceId = 10L)
-        val key = GameSessionUiPolicy.defeatFeedbackKey(lost)
+        val key = GameSessionUiPolicy.outcomeFeedbackKey(lost)
         assertEquals("10:0", key)
-        assertTrue(GameSessionUiPolicy.shouldShowDefeatToast(lost, lastShownDefeatKey = null))
-        assertFalse(GameSessionUiPolicy.shouldShowDefeatToast(lost, lastShownDefeatKey = key))
+        assertTrue(GameSessionUiPolicy.shouldShowOutcomeToast(lost, lastShownOutcomeKey = null))
+        assertFalse(GameSessionUiPolicy.shouldShowOutcomeToast(lost, lastShownOutcomeKey = key))
         assertTrue(
-            GameSessionUiPolicy.shouldShowDefeatToast(
+            GameSessionUiPolicy.shouldShowOutcomeToast(
                 readyState(GameStatus.GAME_OVER, boardInstanceId = 11L),
-                lastShownDefeatKey = key,
+                lastShownOutcomeKey = key,
             )
         )
 
         val won = readyState(GameStatus.LEVEL_WON, boardInstanceId = 20L)
+        assertTrue(GameSessionUiPolicy.shouldShowOutcomeToast(won, lastShownOutcomeKey = key))
+        assertFalse(GameSessionUiPolicy.shouldShowOutcomeToast(won, lastShownOutcomeKey = "20:0"))
+        assertFalse(GameSessionUiPolicy.shouldShowOutcomeToast(readyState(GameStatus.PLAYING), lastShownOutcomeKey = null))
         assertEquals(20L, GameSessionUiPolicy.autoAdvanceTargetBoardId(won, activeScheduledBoardId = null))
         assertNull(GameSessionUiPolicy.autoAdvanceTargetBoardId(won, activeScheduledBoardId = 20L))
         assertTrue(GameSessionUiPolicy.canAutoAdvanceFire(won, expectedBoardInstanceId = 20L))

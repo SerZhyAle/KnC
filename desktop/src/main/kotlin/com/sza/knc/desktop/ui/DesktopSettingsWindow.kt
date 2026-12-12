@@ -790,7 +790,7 @@ private fun GameplayPage(
                         modeExpanded = false
                         onSelectGameMode(mode)
                     }) {
-                        Text(visualModeLabel(mode, strings))
+                        Text(modeDescription(mode, strings))
                     }
                 }
             }

@@ -17,7 +17,7 @@ class GameModeMenuManager(
     fun show(current: GameMode, onHelp: () -> Unit, onSelected: (GameMode) -> Unit) {
         dismiss()
         val modes = GameMode.entries.toList()
-        val labels = modes.map { mode -> context.getString(labelRes(mode)) }.toTypedArray()
+        val labels = modes.map { mode -> describe(context, mode) }.toTypedArray()
         val checkedIndex = modes.indexOf(current).coerceAtLeast(0)
 
         var dialogRef: AlertDialog? = null
@@ -54,6 +54,17 @@ class GameModeMenuManager(
                 GameMode.KRYVAVITSA -> ContentR.string.game_mode_kryvavitsa
                 GameMode.CONTRAST -> ContentR.string.game_mode_contrast
             }
+        }
+
+        /** "Name - what it changes", shared by the picker rows and the How to play screen. */
+        fun describe(context: Context, mode: GameMode): String =
+            "${context.getString(labelRes(mode))} - ${context.getString(hintRes(mode))}"
+
+        @StringRes
+        private fun hintRes(mode: GameMode): Int = when (mode) {
+            GameMode.CLASSIC -> ContentR.string.game_mode_classic_hint
+            GameMode.KRYVAVITSA -> ContentR.string.game_mode_kryvavitsa_hint
+            GameMode.CONTRAST -> ContentR.string.game_mode_contrast_hint
         }
     }
 }

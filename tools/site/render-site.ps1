@@ -1,4 +1,4 @@
-﻿#requires -Version 7.0
+#requires -Version 7.0
 <#
 .SYNOPSIS
     Deterministic single-source static site renderer and byte-exact checker for KnC (https://knc.sza.od.ua).
@@ -99,7 +99,7 @@ function Parse-Changelog([string]$RelPath) {
         } elseif ($currentEntry -and $line -match '^###\s+(.+)$') {
             $currentCategory = @{
                 name = $Matches[1].Trim()
-                items = [System.Collections.Generic.List[string]]::new()
+                items = [System.Collections.Generic.List[hashtable]]::new()
             }
             $currentEntry.categories.Add($currentCategory)
         } elseif ($currentEntry -and $currentCategory -and $line -match '^-\s+(.+)$') {

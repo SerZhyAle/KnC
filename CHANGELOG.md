@@ -12,6 +12,8 @@
 - Read the KnC overview in English, Russian, or Ukrainian.
 - Browse the localized product site at https://knc.sza.od.ua (English, Russian, Ukrainian) with player guide, history, changelog, privacy policy, support, Windows SmartScreen guide, and direct launch to /play/. <!-- editions: web, desktop, android, wear -->
 - Export a redacted diagnostic bundle from About with a pre-send review and local fallback, and read privacy and support disclosures on every edition.
+- Read what each visual mode changes in the mode list and in Help; Help also explains how the hunter moves and how the score adds up. <!-- editions: android, desktop, web -->
+- See a short message with the level number when you complete a level. <!-- editions: android -->
 
 ### Fixed
 
@@ -19,3 +21,4 @@
 - On Wear OS, swipe on the board to move, use the side controls to skip a turn or go back, and see the capture marker after a loss without the restart button covering it. <!-- editions: wear -->
 - Choose a numbered help marker on Android, Windows or the web to learn what the control does. <!-- editions: android, desktop, web -->
 - Restore missing letters in localized game help, rules, and settings text.
+- See the outer row and column of the board at full size, with the frame drawn around the cells instead of over them. <!-- editions: android, desktop, web -->

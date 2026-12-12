@@ -142,6 +142,12 @@ a:focus-visible {
     font-size: 0.88rem;
 }
 
+/* Each option carries its hint; the open list shows it whole. */
+#knc-mode-select {
+    max-width: 14rem;
+    text-overflow: ellipsis;
+}
+
 .knc-hud {
     display: flex;
     flex-wrap: wrap;

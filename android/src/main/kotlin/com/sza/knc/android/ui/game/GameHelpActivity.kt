@@ -11,10 +11,12 @@ import androidx.core.view.isVisible
 import com.sza.knc.android.R
 import com.sza.knc.android.databinding.ActivityGameHelpBinding
 import com.sza.knc.android.ui.game.helpers.GameHelpContentResolver
+import com.sza.knc.android.ui.game.helpers.GameModeMenuManager
 import com.sza.knc.android.util.applySystemBarAndCutoutInsets
 import com.sza.knc.android.util.applySystemBarIconContrast
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.content.R as ContentR
+import com.sza.knc.core.game.GameMode
 
 class GameHelpActivity : AppCompatActivity() {
 
@@ -118,7 +120,9 @@ class GameHelpActivity : AppCompatActivity() {
         val content = GameHelpContentResolver.resolve(rawModeName)
 
         binding.txtGameHelpIntro.setText(content.introRes)
-        binding.txtGameHelpRules.setText(content.rulesRes)
+        val modes = GameMode.entries.joinToString("\n") { GameModeMenuManager.describe(this, it) }
+        binding.txtGameHelpRules.text =
+            listOf(getString(content.rulesRes), getString(ContentR.string.game_help_notes), modes).joinToString("\n")
 
         val legend = binding.gameHelpLegend
         legend.icLegendPlayer.setImageResource(content.playerIconRes)

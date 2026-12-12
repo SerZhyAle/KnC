@@ -612,9 +612,7 @@ class WebAppController(
 
         modeLabelEl?.textContent = strings["mode_label"]
         modeSelect?.let { select ->
-            updateSelectOptionText(select, GameMode.CLASSIC.name, strings.content("game_mode_classic"))
-            updateSelectOptionText(select, GameMode.KRYVAVITSA.name, strings.content("game_mode_kryvavitsa"))
-            updateSelectOptionText(select, GameMode.CONTRAST.name, strings.content("game_mode_contrast"))
+            GameMode.entries.forEach { mode -> updateSelectOptionText(select, mode.name, modeDescription(mode)) }
             select.value = state.mode.name
         }
 
@@ -795,9 +793,10 @@ class WebAppController(
             rulesHeading.textContent = strings.content("game_help_rules_title")
             body.appendChild(rulesHeading)
 
-            strings.content(mod.helpStringKeys.rules)
-                .lines()
-                .filter { it.isNotBlank() }
+            val rules = strings.content(mod.helpStringKeys.rules).lines() +
+                strings.content("game_help_notes").lines() +
+                GameMode.entries.map(::modeDescription)
+            rules.filter { it.isNotBlank() }
                 .forEach { line ->
                     val p = document.createElement("p")
                     p.textContent = line
@@ -849,6 +848,12 @@ class WebAppController(
             keysList.appendChild(li)
         }
         body.appendChild(keysList)
+    }
+
+    /** "Name - what it changes", shared by the mode choice and the help. */
+    private fun modeDescription(mode: GameMode): String {
+        val nameKey = "game_mode_${mode.name.lowercase()}"
+        return "${strings.content(nameKey)} - ${strings.content("${nameKey}_hint")}"
     }
 
     private fun updateSelectOptionText(select: HTMLSelectElement, value: String, label: String) {

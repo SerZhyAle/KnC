@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.sza.knc.core.game.GameBoard
 import com.sza.knc.core.game.GameCell
@@ -52,7 +53,6 @@ import kotlinx.coroutines.delay
 
 private const val ACTOR_ANIMATION_MS = 200
 private const val INTRO_HIGHLIGHT_MS = 1_000L
-private const val BOARD_INSET_DP = 6
 private const val FOCUS_RING_DP = 3
 private const val GRID_STROKE_DP = 1
 private const val BORDER_MIN_DP = 3
@@ -125,13 +125,8 @@ fun DesktopBoard(
                     onTap = tap@{ offset ->
                         focusRequester.requestFocus()
                         val level = currentGame.levelState
-                        val metrics = DesktopBoardGeometry.metrics(
-                            width = size.width.toFloat(),
-                            height = size.height.toFloat(),
-                            columns = level.board.width,
-                            rows = level.board.height,
-                            inset = BOARD_INSET_DP.dp.toPx(),
-                        ) ?: return@tap
+                        val metrics = boardMetrics(size.width.toFloat(), size.height.toFloat(), level.board)
+                            ?: return@tap
                         val direction = DesktopBoardGeometry.directionToward(
                             x = offset.x,
                             y = offset.y,
@@ -145,13 +140,8 @@ fun DesktopBoard(
             },
     ) {
         val level = game.levelState
-        val metrics = DesktopBoardGeometry.metrics(
-            width = size.width,
-            height = size.height,
-            columns = level.board.width,
-            rows = level.board.height,
-            inset = BOARD_INSET_DP.dp.toPx(),
-        ) ?: return@Canvas
+        val metrics = boardMetrics(size.width, size.height, level.board) ?: return@Canvas
+        drawBoardBorder(level.board, metrics, colors)
         drawCells(level.board, metrics, colors, sprites)
         drawActors(level, game.turnMoves, progress.value, metrics, colors, sprites)
         if (introVisible) {
@@ -172,7 +162,6 @@ fun DesktopBoard(
                 stroke = colors.defeatHighlightStroke,
             )
         }
-        drawBoardBorder(level.board, metrics, colors)
         if (defeat != null) drawDefeatLine(defeat, metrics, colors)
         if (focused) {
             val ring = FOCUS_RING_DP.dp.toPx()
@@ -185,6 +174,21 @@ fun DesktopBoard(
         }
     }
 }
+
+/** Cells laid out with room for the focus ring and the whole frame around them. */
+private fun Density.boardMetrics(width: Float, height: Float, board: GameBoard): DesktopBoardMetrics? {
+    // Sized from the unframed cell, which is never smaller than the drawn one, so the frame always fits.
+    val frame = borderWidth(minOf(width / board.width, height / board.height))
+    return DesktopBoardGeometry.metrics(
+        width = width,
+        height = height,
+        columns = board.width,
+        rows = board.height,
+        inset = FOCUS_RING_DP.dp.toPx() + frame,
+    )
+}
+
+private fun Density.borderWidth(cell: Float): Float = max(BORDER_MIN_DP.dp.toPx(), cell * BORDER_WIDTH_FACTOR)
 
 private fun DrawScope.drawCells(
     board: GameBoard,
@@ -396,9 +400,14 @@ private fun DrawScope.drawGuideArrow(level: GameLevelState, metrics: DesktopBoar
     }
 }
 
+/**
+ * Drawn before the cells, which cover the inner half of its lines: the whole frame stays outside them,
+ * so the outer row and column are not narrower.
+ */
 private fun DrawScope.drawBoardBorder(board: GameBoard, metrics: DesktopBoardMetrics, colors: DesktopBoardColors) {
-    val width = max(BORDER_MIN_DP.dp.toPx(), metrics.cell * BORDER_WIDTH_FACTOR)
-    val half = width / 2f
+    val width = borderWidth(metrics.cell) * 2f
+    fun edge(x1: Float, y1: Float, x2: Float, y2: Float) =
+        drawLine(colors.border, Offset(x1, y1), Offset(x2, y2), strokeWidth = width, cap = StrokeCap.Square)
     for (row in 0 until board.height) {
         for (column in 0 until board.width) {
             if (!board.contains(GamePosition(row, column))) continue
@@ -406,18 +415,10 @@ private fun DrawScope.drawBoardBorder(board: GameBoard, metrics: DesktopBoardMet
             val top = metrics.cellTop(row)
             val right = left + metrics.cell
             val bottom = top + metrics.cell
-            if (!board.contains(GamePosition(row - 1, column))) {
-                drawLine(colors.border, Offset(left, top + half), Offset(right, top + half), strokeWidth = width)
-            }
-            if (!board.contains(GamePosition(row + 1, column))) {
-                drawLine(colors.border, Offset(left, bottom - half), Offset(right, bottom - half), strokeWidth = width)
-            }
-            if (!board.contains(GamePosition(row, column - 1))) {
-                drawLine(colors.border, Offset(left + half, top), Offset(left + half, bottom), strokeWidth = width)
-            }
-            if (!board.contains(GamePosition(row, column + 1))) {
-                drawLine(colors.border, Offset(right - half, top), Offset(right - half, bottom), strokeWidth = width)
-            }
+            if (!board.contains(GamePosition(row - 1, column))) edge(left, top, right, top)
+            if (!board.contains(GamePosition(row + 1, column))) edge(left, bottom, right, bottom)
+            if (!board.contains(GamePosition(row, column - 1))) edge(left, top, left, bottom)
+            if (!board.contains(GamePosition(row, column + 1))) edge(right, top, right, bottom)
         }
     }
 }
