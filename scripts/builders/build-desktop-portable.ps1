@@ -101,9 +101,12 @@ if (-not $SkipGradle) {
         Write-Error "build-desktop-portable: gradlew.bat not found at $gradlew" -ErrorAction Continue
         exit 1
     }
+    # The addresses in About are links only once the public site answers (ABOUT-PAGE rule 5); identities.json records that.
+    $identities = Get-Content -LiteralPath (Join-Path $repoRoot 'publishing\identities.json') -Raw | ConvertFrom-Json
     $gradleArgs = @(
         ':desktop:packageDesktopPortableZip',
         "-Pknc.stamp=$($stampObj.Instant)",
+        "-Pknc.publicSurfacesLive=$(([bool]$identities.publicSurfacesLive).ToString().ToLowerInvariant())",
         "-Pknc.desktop.appName=$AppName",
         "-Pknc.desktop.jdk=$resolvedJdk",
         '--no-daemon',

@@ -23,7 +23,7 @@ $surfaces = @{
 }[$Edition]
 $automation = @{
     fast = '^fast checks: PASS \([1-9][0-9]* checks\)$'
-    parity = '^parity tests: PASS \(run=[1-9][0-9]* skipped=0 groups=10\)$'
+    parity = '^parity tests: PASS \(run=[1-9][0-9]* skipped=0 groups=11\)$'
     build = '^BUILD SUCCESSFUL(?: in .+)?$'
     portDrift = '^check-port-drift: PASS \(.+\)$'
 }

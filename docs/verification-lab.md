@@ -37,9 +37,9 @@ It returns exit 0 when all rows are `OK`, `DECIDED`, or `LOCAL EDIT`, exit 1 on 
 input cannot be read. Run `pwsh -NoProfile -File scripts/port-ledger/test-port-ledger.ps1` to verify the
 self-test cases on isolated temporary trees.
 
-Run `pwsh -NoProfile -File a.ps1 test -NoHarness` for release-tier parity. It checks all 10 freshly
-executed groups: JVM, Android host, and JS browser for both core and content, plus the four client unit
-suites (`:android:testDebugUnitTest`, `:wear:testDebugUnitTest`, `:desktop:test`, `:web:jsBrowserTest`). Core
+Run `pwsh -NoProfile -File a.ps1 test -NoHarness` for release-tier parity. It checks all 11 freshly
+executed groups: JVM, Android host, and JS browser for both core and content, the four client unit
+suites (`:android:testDebugUnitTest`, `:wear:testDebugUnitTest`, `:desktop:test`, `:web:jsBrowserTest`) and `:server:test`. Core
 covers the 25 S4859 reference cases, including golden seeds. Content covers the common manifest and rules
 hashes. Missing, stale, empty or skipped required results prevent a pass. Android host tests exercise the
 shared code on the host. Browser suites exercise the JS targets through the configured browser. Capture the

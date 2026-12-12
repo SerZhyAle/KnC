@@ -318,7 +318,7 @@ try {
     Write-Utf8File $artifactPath 'synthetic-zip'
     $artifactSha = (Get-FileHash -LiteralPath $artifactPath -Algorithm SHA256).Hash.ToLowerInvariant()
     Write-Utf8File (Join-Path $pvDir 'fast.log') "fast checks: PASS (4 checks)`n"
-    Write-Utf8File (Join-Path $pvDir 'parity.log') "parity tests: PASS (run=25 skipped=0 groups=10)`n"
+    Write-Utf8File (Join-Path $pvDir 'parity.log') "parity tests: PASS (run=25 skipped=0 groups=11)`n"
     Write-Utf8File (Join-Path $pvDir 'build.log') "BUILD SUCCESSFUL in 1s`n"
     Write-Utf8File (Join-Path $pvDir 'drift-pass.log') "check-port-drift: PASS (88 rows, OK 56, DECIDED 3, LOCAL EDIT 29, DRIFT 0, SOURCE GONE 0, NO DEST 0, NEW SOURCE 0; scope declared; source root from registry:fms-a)`n"
     Write-Utf8File (Join-Path $pvDir 'drift-fail.log') "check-port-drift: FAIL (1 rows, DRIFT 1)`n"

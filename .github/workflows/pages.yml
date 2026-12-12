@@ -17,8 +17,8 @@ on:
       - 'core/**'
       - 'content/**'
       - '.github/workflows/pages.yml'
-  release:
-    types: [published]
+  # The github-pages environment admits only main, so a release event (its ref is the tag) cannot deploy:
+  # after publishing a release run this workflow on main by hand (docs/release-runbook.md section 7).
   workflow_dispatch:
 
 permissions:
@@ -67,22 +67,36 @@ jobs:
           distribution: temurin
           java-version: '21'
       - uses: gradle/actions/setup-gradle@v4
+      # A released web edition is built from its own tag and stamp, so /play/ is the version the site names.
+      # Until the first web release /play/ is this commit, stamped with the clock.
       - name: Build web edition for /play/ and refresh release manifest
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          STAMP=$(date -u +%y%m%d%H%M)
-          WEB_VER="${STAMP:0:2}.${STAMP:2:4}.${STAMP:6:4}"
-          WEB_DATE=$(date -u +%Y-%m-%d)
-          ./gradlew :web:jsBrowserDistribution -Pknc.publicSurfacesLive=true -Pknc.stamp=$STAMP
-          pwsh -NoProfile -File tools/site/write-release-manifest.ps1 -WebVersion "$WEB_VER" -WebDate "$WEB_DATE"
+          set -euo pipefail
+          WEB_TAG=$(gh release list --limit 100 --json tagName,isDraft,isPrerelease --jq '[.[] | select((.isDraft or .isPrerelease) | not) | .tagName | select(startswith("web-v"))] | sort | last // ""')
+          if [ -n "$WEB_TAG" ]; then
+            git worktree add --detach "$RUNNER_TEMP/web-release" "$WEB_TAG"
+            WEB_TREE="$RUNNER_TEMP/web-release"
+            WEB_VER="${WEB_TAG#web-v}"
+            STAMP="${WEB_VER//./}"
+          else
+            WEB_TREE="$GITHUB_WORKSPACE"
+            STAMP=$(date -u +%y%m%d%H%M)
+            WEB_VER="${STAMP:0:2}.${STAMP:2:4}.${STAMP:6:4}"
+          fi
+          echo "web edition $WEB_VER from ${WEB_TAG:-this commit}"
+          echo "WEB_TREE=$WEB_TREE" >> "$GITHUB_ENV"
+          (cd "$WEB_TREE" && ./gradlew :web:jsBrowserDistribution -Pknc.publicSurfacesLive=true "-Pknc.stamp=$STAMP")
+          pwsh -NoProfile -File tools/site/write-release-manifest.ps1 -WebVersion "$WEB_VER" -WebDate "$(date -u +%Y-%m-%d)"
           pwsh -NoProfile -File tools/site/render-site.ps1
       - name: Stage static site and /play/ web client
         run: |
           rm -rf _site
           mkdir -p _site/play
           cp -R site/. _site/
-          cp -R web/build/dist/js/productionExecutable/. _site/play/
+          cp -R "$WEB_TREE/web/build/dist/js/productionExecutable/." _site/play/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -12,7 +12,7 @@
     "retentionDays": 90,
     "deletion": "On request"
   },
-  "publicSurfacesLive": false,
+  "publicSurfacesLive": true,
   "play": {
     "applicationId": "com.sza.knc",
     "devApplicationIds": {

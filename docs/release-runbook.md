@@ -137,6 +137,11 @@ For one edition, on the owner's word:
 - **Windows** - the GitHub release asset `KnC-<version>-windows-x64.zip` with its `.sha256`, a winget pull request
   for it, and the Microsoft Store MSIX (the Store re-signs, `WINDOWS-STORE`). The listing uses the [300 × 300 tile icon](../assets/identity/microsoft-store-tile.png).
 - **Web** - `https://knc.sza.od.ua` and `/play/` (`manifest.webmanifest` `id` `/play/`), built and deployed by `.github/workflows/pages.yml` (`build_type=workflow`, `core.autocrlf false` check job before `deploy` staging `site/` + `:web:jsBrowserDistribution` into `_site/play/`). Origin and manifest id never change once published.
+  A web release is the tag `web-v<version>` with a GitHub Release of the same name and no asset. The workflow builds
+  `/play/` from the newest published web tag, with that tag's stamp; a later push to `main` changes the site pages only.
+- **After publishing any release** run `gh workflow run pages.yml --ref main`. The site reads its download buttons and
+  versions from the published releases while it deploys, and the Pages environment admits only `main`, so a release
+  event cannot start it.
 - `THIRD-PARTY-NOTICES.txt` ships inside every package.
 
 Which channels each edition uses, and their frozen anchors (application ids and signing key, the Windows package
