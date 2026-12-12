@@ -33,7 +33,7 @@
     });
   }
 
-  /* Language switcher (RU / EN / UA): writes sza-lang ('ru'|'en'|'ua') and navigates */
+  /* Language switcher (RU / EN / UA) and footer language links: writes sza-lang ('ru'|'en'|'ua') */
   qAll('.seg button[data-lang][data-href]').forEach(function(btn){
     btn.addEventListener('click', function(){
       var lang = btn.getAttribute('data-lang');
@@ -42,6 +42,14 @@
         try { localStorage.setItem('sza-lang', lang); } catch (e) {}
       }
       if (href) location.href = href;
+    });
+  });
+  qAll('a[data-lang]').forEach(function(link){
+    link.addEventListener('click', function(){
+      var lang = link.getAttribute('data-lang');
+      if (lang === 'ru' || lang === 'en' || lang === 'ua') {
+        try { localStorage.setItem('sza-lang', lang); } catch (e) {}
+      }
     });
   });
 

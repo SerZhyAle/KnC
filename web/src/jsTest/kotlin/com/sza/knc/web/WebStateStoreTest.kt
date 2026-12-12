@@ -91,4 +91,21 @@ class WebStateStoreTest {
         failingStore.save(WebGameState(freshLevel, GameMode.CLASSIC, stamp))
         assertEquals("precious-corrupt-data", failingKv.get(WebStateStore.KEY_SNAPSHOT))
     }
+
+    @Test
+    fun siteLocaleReadsSzaLangAndMapsUaToUkWithoutWriting() {
+        val kv = FakeWebKeyValueStore()
+        val store = WebStateStore(kv)
+        assertNull(store.loadSiteLocale())
+
+        kv.set(WebStateStore.KEY_SITE_LOCALE, "ua")
+        assertEquals("uk", store.loadSiteLocale())
+
+        kv.set(WebStateStore.KEY_SITE_LOCALE, "ru")
+        assertEquals("ru", store.loadSiteLocale())
+
+        store.saveLocaleOverride("de")
+        assertEquals("de", store.loadLocaleOverride())
+        assertEquals("ru", kv.get(WebStateStore.KEY_SITE_LOCALE))
+    }
 }

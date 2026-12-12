@@ -204,7 +204,6 @@ class DesktopStateStore(
             backup
         } catch (exception: IOException) {
             DesktopLog.warn("The unreadable save could not be kept as $backup", exception)
-            DesktopLog.warn("KNCGAM-0007: Backup failed; writes to the original save are disabled")
             null
         }
     }

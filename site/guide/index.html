@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0f0a">
   <title>How to play - KnC: Kryvavitsa and the Monster</title>
-  <meta name="description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <meta name="description" content="Board rules, wall pushing, Kryvavitsa and Shadow movement, scoring, visual modes, and controls for Android, Wear OS, Windows, and web.">
   <link rel="canonical" href="https://knc.sza.od.ua/guide/">
   <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/guide/">
   <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/guide/">
@@ -14,7 +14,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
   <meta property="og:title" content="How to play - KnC: Kryvavitsa and the Monster">
-  <meta property="og:description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <meta property="og:description" content="Board rules, wall pushing, Kryvavitsa and Shadow movement, scoring, visual modes, and controls for Android, Wear OS, Windows, and web.">
   <meta property="og:url" content="https://knc.sza.od.ua/guide/">
   <meta property="og:locale" content="en_US">
   <meta property="og:locale:alternate" content="ru_RU">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="KnC: Kryvavitsa and the Monster game preview card">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to play - KnC: Kryvavitsa and the Monster">
-  <meta name="twitter:description" content="Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.">
+  <meta name="twitter:description" content="Board rules, wall pushing, Kryvavitsa and Shadow movement, scoring, visual modes, and controls for Android, Wear OS, Windows, and web.">
   <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -44,10 +44,11 @@
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"How to play - KnC: Kryvavitsa and the Monster","description":"Board rules, Kryvavitsa and Shadow movement, visual modes, and keyboard or touch controls for Android, Wear OS, Windows, and web.","url":"https://knc.sza.od.ua/guide/","inLanguage":"en","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://knc.sza.od.ua/guide/#webpage","name":"How to play - KnC: Kryvavitsa and the Monster","description":"Board rules, wall pushing, Kryvavitsa and Shadow movement, scoring, visual modes, and controls for Android, Wear OS, Windows, and web.","url":"https://knc.sza.od.ua/guide/","inLanguage":"en","isPartOf":{"@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"},"breadcrumb":{"@id":"https://knc.sza.od.ua/guide/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://knc.sza.od.ua/guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://knc.sza.od.ua/"},{"@type":"ListItem","position":2,"name":"How to play KnC","item":"https://knc.sza.od.ua/guide/"}]}]}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/">KnC<span class="dot">.</span></a>
   <nav class="header-nav" aria-label="Site navigation">
@@ -59,7 +60,7 @@
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
     <a class="btn btn-primary" href="/#get"><span>Play / Get</span></a>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
   <nav class="breadcrumbs" aria-label="Breadcrumb">
     <a href="/">Home</a>
@@ -68,17 +69,27 @@
   </nav>
     <p class="kicker">Player guide</p>
     <h1>How to play KnC</h1>
-    <p class="lead">Objective, board modes, turn resolution, and controls across every platform.</p>
+    <p class="lead">Objective, board modes, scoring, visual modes, and controls across every platform.</p>
   </section>
   <section class="section" id="objective" aria-labelledby="h-objective">
     <div class="section-head"><h2 id="h-objective">Objective and pieces</h2></div>
-    <p>Move the Monster onto the green Exit tile to clear the level. Each step advances one turn. Kryvavitsa is lethal on contact, walls block movement, and shuffled Shadows patrol the board after every turn.</p>
+    <p>Move the Monster onto the green Exit tile to clear the level. Each step or skipped turn advances one turn.</p>
+    <p>Walk into a wall to push it one cell when the cell behind it is free. A pushed wall crushes a Shadow standing there. The border of the board never moves.</p>
+    <p>Kryvavitsa hunts the Monster and Shadows wander at random. The run ends when any of them reaches your cell or a neighboring one.</p>
     <p>You can pass a turn in place (Skip turn / Space) to let Shadows shift without stepping into danger.</p>
   </section>
   <section class="section" id="boards" aria-labelledby="h-boards">
     <div class="section-head"><h2 id="h-boards">Two board types</h2></div>
-    <p>SQUARE_GROWING expands the grid as you progress through levels, testing long-range routing and escape timing.</p>
-    <p>ROUND_FIXED keeps a circular coordinate grid designed for round Wear OS watches and available on every client for quick tactical sessions.</p>
+    <p>The growing square board expands as you progress through levels, testing long-range routing and escape timing.</p>
+    <p>The fixed round board keeps a circular grid designed for round Wear OS watches and available on every client for quick tactical sessions.</p>
+  </section>
+  <section class="section" id="scoring" aria-labelledby="h-scoring">
+    <div class="section-head"><h2 id="h-scoring">Scoring</h2></div>
+    <p>Every turn costs 10 points. Pushing a wall earns 10, crushing a Shadow 50, and reaching the Exit 1000. Restarting a level costs 500.</p>
+  </section>
+  <section class="section" id="visual-modes" aria-labelledby="h-visual-modes">
+    <div class="section-head"><h2 id="h-visual-modes">Visual modes</h2></div>
+    <p>Choose Classic, Kryvavitsa, or Contrast. A visual mode changes the pieces and colors, and your current run stays the same.</p>
   </section>
   <section class="section" id="controls" aria-labelledby="h-controls">
     <div class="section-head"><h2 id="h-controls">Controls and built-in help by platform</h2></div>
@@ -91,6 +102,11 @@
       <li>On Android, Windows and the web, choose a numbered marker to see what the control does.</li>
     </ul>
   </section>
+  <section class="section">
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/play/"><span>Play in browser</span></a>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
@@ -99,14 +115,18 @@
       <a href="/guide/">How to play</a>
       <a href="/history/">History (1999-2026)</a>
       <a href="/whats-new/">What&#39;s new</a>
-      <a href="/install-trust/">Windows install trust</a>
       <a href="/privacy/">Privacy policy</a>
       <a href="/support/">Support</a>
+    </nav>
+    <nav class="footer-links" aria-label="Language">
+      <a href="/guide/" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/ru/guide/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/uk/guide/" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
 
     <div class="footer-bottom">
       <span>&copy; 2026 Author: <a href="https://sza.od.ua">Serhii Zhyhunenko</a></span>
-      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle/knc/issues">Report a bug</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net?subject=KnC%20support">sza@ukr.net</a></span>
     </div>
   </div>
 </footer>

@@ -42,12 +42,36 @@ class WebStrings(val locale: String) {
             "zh" to "中文",
         )
 
-        fun supportedLocale(raw: String?): String {
-            if (raw.isNullOrBlank()) return ContentCatalog.DEFAULT_LOCALE
+        fun supportedLocale(raw: String?): String =
+            resolveSupportedLocale(raw) ?: ContentCatalog.DEFAULT_LOCALE
+
+        fun queryLocale(search: String?): String? {
+            if (search.isNullOrBlank()) return null
+            val trimmed = search.removePrefix("?")
+            if (trimmed.isEmpty()) return null
+            var fallbackL: String? = null
+            for (pair in trimmed.split('&')) {
+                if (pair.isEmpty()) continue
+                val eq = pair.indexOf('=')
+                if (eq <= 0) continue
+                val key = pair.substring(0, eq).lowercase()
+                val value = pair.substring(eq + 1)
+                if (key == "lang") {
+                    val resolved = resolveSupportedLocale(value)
+                    if (resolved != null) return resolved
+                } else if (key == "l" && fallbackL == null) {
+                    fallbackL = resolveSupportedLocale(value)
+                }
+            }
+            return fallbackL
+        }
+
+        private fun resolveSupportedLocale(raw: String?): String? {
+            if (raw.isNullOrBlank()) return null
             val normalized = raw.trim().lowercase().replace('_', '-')
-            val primary = normalized.substringBefore('-')
+            val primaryRaw = normalized.substringBefore('-')
+            val primary = if (primaryRaw == "ua") "uk" else primaryRaw
             return ContentCatalog.LOCALES.firstOrNull { it.code == normalized || it.code == primary }?.code
-                ?: ContentCatalog.DEFAULT_LOCALE
         }
 
         val EN: Map<String, String> = mapOf(

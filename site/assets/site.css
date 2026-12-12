@@ -1,6 +1,13 @@
 /* KnC page-layer stylesheet extending byte-identical sza-kit.css (PAGE-STYLE 3.14).
    Never sets max-width on containers or text wrappers and never alters --wide. */
 
+.skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+.skip-link:focus{position:fixed;left:1rem;top:1rem;width:auto;height:auto;z-index:200;padding:.55rem .95rem;
+  background:var(--bg);color:var(--text);border:2px solid var(--acc);border-radius:var(--ui-radius);font-family:var(--font-heading);font-weight:700}
+
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem 1rem;margin:1rem 0 .75rem}
+.hero-note{color:var(--text-2);font-size:.94rem}
+
 .header-nav{display:inline-flex;align-items:center;gap:var(--ui-gap);flex-wrap:wrap}
 .header-link{display:inline-flex;align-items:center;min-height:var(--ui-target);padding:0 calc(6px*var(--ui-scale));
   font-family:var(--font-heading);font-weight:700;font-size:var(--ui-font);color:var(--text-2);border-radius:var(--ui-radius)}
@@ -9,6 +16,7 @@
 .section-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:1.1rem}
 .section-head h2{font-size:clamp(1.35rem,2.6vw,1.8rem);font-weight:800}
 .section-intro{color:var(--text-2);margin-bottom:1.15rem}
+.section > p + p{margin-top:.75rem}
 
 .card h3{font-size:1.06rem;font-weight:800;margin-bottom:.45rem;color:var(--text)}
 .card p,.card li{color:var(--text-2);font-size:.94rem}
@@ -18,10 +26,11 @@
 .proof-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.1rem 1.2rem}
 .proof-card .kicker{margin-bottom:.35rem}
 .proof-card strong{display:block;font-family:var(--font-heading);font-size:1.02rem;margin-bottom:.25rem;color:var(--text)}
-.proof-card p{color:var(--text-2);font-size:.9rem}
+.proof-card p{color:var(--text-2);font-size:.94rem}
 
 .get .channels{margin-top:.2rem}
-.get-meta{color:var(--muted);font-size:.86rem}
+.get-version{color:var(--text-2);font-size:.94rem;margin:.5rem 0 .25rem}
+.get-meta{color:var(--muted);font-size:.94rem}
 .trust-inline{color:var(--text-2);font-size:.9rem}
 
 .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--card);margin:1rem 0}
@@ -57,4 +66,4 @@
 .release-entry{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.2rem 1.35rem;margin-bottom:1rem}
 .release-entry h2{font-size:1.15rem;margin-bottom:.5rem}
 .release-entry h3{font-size:.94rem;color:var(--acc-strong);margin:.8rem 0 .35rem}
-.release-entry ul{padding-inline-start:1.2rem;display:grid;gap:.35rem;color:var(--text-2);font-size:.93rem}
+.release-entry ul{padding-inline-start:1.2rem;display:grid;gap:.35rem;color:var(--text-2);font-size:.94rem}

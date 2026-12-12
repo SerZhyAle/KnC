@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0f0a">
   <title>Як грати - KnC: Кривавиця і Чудовисько</title>
-  <meta name="description" content="Правила поля, рух Кривавиці та Тіней, режими оформлення і керування на Android, Wear OS, Windows та у браузері.">
+  <meta name="description" content="Правила поля, зсування стін, рух Кривавиці й Тіней, очки, режими оформлення та керування на всіх платформах.">
   <link rel="canonical" href="https://knc.sza.od.ua/uk/guide/">
   <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/guide/">
   <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/guide/">
   <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/guide/">
   <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/guide/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:site_name" content="KnC: Кривавиця і Чудовисько">
   <meta property="og:title" content="Як грати - KnC: Кривавиця і Чудовисько">
-  <meta property="og:description" content="Правила поля, рух Кривавиці та Тіней, режими оформлення і керування на Android, Wear OS, Windows та у браузері.">
+  <meta property="og:description" content="Правила поля, зсування стін, рух Кривавиці й Тіней, очки, режими оформлення та керування на всіх платформах.">
   <meta property="og:url" content="https://knc.sza.od.ua/uk/guide/">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Картка гри KnC: Kryvavitsa and the Monster">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Як грати - KnC: Кривавиця і Чудовисько">
-  <meta name="twitter:description" content="Правила поля, рух Кривавиці та Тіней, режими оформлення і керування на Android, Wear OS, Windows та у браузері.">
+  <meta name="twitter:description" content="Правила поля, зсування стін, рух Кривавиці й Тіней, очки, режими оформлення та керування на всіх платформах.">
   <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -44,41 +44,52 @@
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Як грати - KnC: Кривавиця і Чудовисько","description":"Правила поля, рух Кривавиці та Тіней, режими оформлення і керування на Android, Wear OS, Windows та у браузері.","url":"https://knc.sza.od.ua/uk/guide/","inLanguage":"uk","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://knc.sza.od.ua/uk/guide/#webpage","name":"Як грати - KnC: Кривавиця і Чудовисько","description":"Правила поля, зсування стін, рух Кривавиці й Тіней, очки, режими оформлення та керування на всіх платформах.","url":"https://knc.sza.od.ua/uk/guide/","inLanguage":"uk","isPartOf":{"@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"},"breadcrumb":{"@id":"https://knc.sza.od.ua/uk/guide/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://knc.sza.od.ua/uk/guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Головна","item":"https://knc.sza.od.ua/uk/"},{"@type":"ListItem","position":2,"name":"Як грати у KnC","item":"https://knc.sza.od.ua/uk/guide/"}]}]}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<a class="skip-link" href="#main">Перейти до вмісту</a>
 <header class="site-header">
   <a class="brand" href="/uk/">KnC<span class="dot">.</span></a>
-  <nav class="header-nav" aria-label="Site navigation">
+  <nav class="header-nav" aria-label="Навігація сайтом">
     <a class="header-link" href="/uk/guide/" aria-current="page">Правила</a>
   </nav>
-  <div class="seg" role="group" aria-label="Language">
+  <div class="seg" role="group" aria-label="Мова">
     <button type="button" data-lang="ru" data-href="/ru/guide/" aria-pressed="false">RU</button><button type="button" data-lang="en" data-href="/guide/" aria-pressed="false">EN</button><button type="button" data-lang="ua" data-href="/uk/guide/" aria-pressed="true">UA</button>
   </div>
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Увімкнути світлу тему" data-label-dark="Увімкнути темну тему" aria-label="Увімкнути світлу тему" title="Увімкнути світлу тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
     <a class="btn btn-primary" href="/uk/#get"><span>Грати</span></a>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Шлях до сторінки">
     <a href="/uk/">Головна</a>
     <span aria-hidden="true">/</span>
     <span>Як грати у KnC</span>
   </nav>
     <p class="kicker">Довідник гравця</p>
     <h1>Як грати у KnC</h1>
-    <p class="lead">Мета гри, типи полів, розрахунок ходу та керування на кожній платформі.</p>
+    <p class="lead">Мета гри, типи полів, підрахунок очок, режими оформлення та керування на кожній платформі.</p>
   </section>
   <section class="section" id="objective" aria-labelledby="h-objective">
     <div class="section-head"><h2 id="h-objective">Мета і фігури</h2></div>
-    <p>Доведіть Чудовисько до зеленого Виходу, щоб завершити рівень. Кожен крок займає один хід. Зіткнення з Кривавицею або Тінню завершує партію поразкою, стіни перекривають прохід, а перемішані Тіні роблять крок після вашого ходу.</p>
+    <p>Доведіть Чудовисько до зеленого Виходу, щоб завершити рівень. Кожен крок або пропуск займає один хід.</p>
+    <p>Ідіть на стіну, щоб зсунути її на одну клітинку, якщо клітинка за нею вільна. Зсунута стіна розчавлює Тінь, яка там стоїть. Межа поля не рухається.</p>
+    <p>Кривавиця йде до Чудовиська, а Тіні ходять випадково. Партія закінчується, коли ворог опиняється на вашій або сусідній клітинці.</p>
     <p>Хід можна пропустити на місці, щоб перечекати небезпеку й знайти безпечний прохід.</p>
   </section>
   <section class="section" id="boards" aria-labelledby="h-boards">
     <div class="section-head"><h2 id="h-boards">Два типи ігрового поля</h2></div>
-    <p>Зростаюче квадратне поле (SQUARE_GROWING) збільшується з кожним рівнем і перевіряє планування довгих маршрутів.</p>
-    <p>Фіксоване кругле поле (ROUND_FIXED) розроблено для круглих екранів годинників Wear OS і доступне на всіх клієнтах для швидких тактичних партій.</p>
+    <p>Зростаюче квадратне поле збільшується з кожним рівнем і перевіряє планування довгих маршрутів.</p>
+    <p>Фіксоване кругле поле розроблено для круглих екранів годинників Wear OS і доступне на всіх клієнтах для швидких тактичних партій.</p>
+  </section>
+  <section class="section" id="scoring" aria-labelledby="h-scoring">
+    <div class="section-head"><h2 id="h-scoring">Підрахунок очок</h2></div>
+    <p>Кожен хід забирає 10 очок. Поштовх стіни дає 10, розчавлена Тінь - 50, Вихід - 1000. Перезапуск рівня забирає 500.</p>
+  </section>
+  <section class="section" id="visual-modes" aria-labelledby="h-visual-modes">
+    <div class="section-head"><h2 id="h-visual-modes">Режими оформлення</h2></div>
+    <p>Оберіть режим &#171;Класика&#187;, &#171;Кривавиця&#187; або &#171;На контрасті&#187;. Режим змінює фігури й кольори, поточна партія зберігається.</p>
   </section>
   <section class="section" id="controls" aria-labelledby="h-controls">
     <div class="section-head"><h2 id="h-controls">Керування та вбудована довідка</h2></div>
@@ -91,22 +102,31 @@
       <li>На Android, у Windows і в браузері виберіть пронумеровану позначку, щоб дізнатися призначення елемента.</li>
     </ul>
   </section>
+  <section class="section">
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/play/?lang=uk"><span>Грати у браузері</span></a>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links" aria-label="Footer navigation">
+    <nav class="footer-links" aria-label="Посилання внизу сторінки">
       <a href="/uk/">Головна</a>
       <a href="/uk/guide/">Як грати</a>
       <a href="/uk/history/">Історія (1999-2026)</a>
       <a href="/uk/whats-new/">Що нового</a>
-      <a href="/uk/install-trust/">Перевірка SmartScreen</a>
       <a href="/uk/privacy/">Приватність</a>
       <a href="/uk/support/">Підтримка</a>
+    </nav>
+    <nav class="footer-links" aria-label="Мова">
+      <a href="/guide/" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/ru/guide/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/uk/guide/" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
 
     <div class="footer-bottom">
       <span>&copy; 2026 Автор: <a href="https://sza.od.ua">Сергій Жигуненко</a></span>
-      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Зв&#39;язок: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle/knc/issues">Повідомити про помилку</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Зв&#39;язок: <a href="mailto:sza@ukr.net?subject=KnC%20support">sza@ukr.net</a></span>
     </div>
   </div>
 </footer>

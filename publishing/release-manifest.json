@@ -1,0 +1,10 @@
+{
+  "schema": "1",
+  "winget": false,
+  "editions": {
+    "desktop": null,
+    "android": null,
+    "wear": null,
+    "web": null
+  }
+}

@@ -104,15 +104,15 @@ function Parse-Changelog([string]$RelPath) {
             $currentEntry.categories.Add($currentCategory)
         } elseif ($currentEntry -and $currentCategory -and $line -match '^-\s+(.+)$') {
             $item = $Matches[1].Trim()
-            $editions = ''
+            $editionList = @()
             if ($item -match '<!--\s*editions:\s*([^>]+?)\s*-->') {
-                $editions = $Matches[1].Trim()
+                $editionList = @($Matches[1].Trim() -split '\s*,\s*' | Where-Object { $_ })
                 $item = ($item -replace '\s*<!--\s*editions:[^>]+-->', '').Trim()
             }
-            if ($editions) {
-                $item = "[$editions] $item"
-            }
-            $currentCategory.items.Add($item)
+            $currentCategory.items.Add(@{
+                text = $item
+                editions = $editionList
+            })
         }
     }
     return $entries
@@ -121,7 +121,37 @@ function Parse-Changelog([string]$RelPath) {
 $data = Read-JsonUtf8 'tools/site/site-data.json'
 $identities = Read-JsonUtf8 'publishing/identities.json'
 $posture = Read-JsonUtf8 'publishing/privacy/posture-inventory.json'
+$releases = Read-JsonUtf8 'publishing/release-manifest.json'
+$contentStrings = Read-JsonUtf8 'content/strings/strings.json'
+$channelsPath = Join-Path $repoRoot 'docs\releases\channels.json'
+$channelsData = if (Test-Path -LiteralPath $channelsPath -PathType Leaf) {
+    [IO.File]::ReadAllText($channelsPath, $utf8NoBom) | ConvertFrom-Json -AsHashtable -ErrorAction Stop
+} else {
+    @{ channels = @() }
+}
 $changelogEntries = Parse-Changelog 'CHANGELOG.md'
+
+$releaseRows = @(foreach ($edition in @('desktop', 'android', 'wear')) {
+    $entry = $releases.editions[$edition]
+    if ($null -eq $entry) { continue }
+    foreach ($asset in @($entry.assets)) {
+        @{
+            edition = $edition
+            version = [string]$entry.version
+            date = [string]$entry.date
+            name = [string]$asset.name
+            url = [string]$asset.url
+            sha256 = [string]$asset.sha256
+            size = ([double]$asset.sizeBytes / 1MB).ToString('0.0', [cultureinfo]::InvariantCulture) + ' MB'
+        }
+    }
+})
+$hasDesktop = ($null -ne $releases.editions['desktop'] -and @($releases.editions['desktop'].assets).Count -gt 0)
+$hasWinget = [bool]$releases.winget
+$hasMsStore = @($channelsData.channels | Where-Object { $_ -and $_.channel -eq 'msstore' }).Count -gt 0
+$webRelease = $releases.editions['web']
+$liveChannels = @('web') + @($releaseRows | ForEach-Object { $_.edition } | Select-Object -Unique)
+if ($hasWinget) { $liveChannels += 'winget' }
 
 if ([string]$identities.web.origin -cne [string]$data.origin) {
     throw "Origin mismatch between identities.json ($($identities.web.origin)) and site-data.json ($($data.origin))"
@@ -145,11 +175,11 @@ function Build-PrePaintScript([bool]$IsRootLanding) {
   h.setAttribute('data-theme',t);
   h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
   var q=(location.search.match(/[?&]lang=(ru|en|uk|ua)\b/i)||location.search.match(/[?&]l=(ru|en|uk|ua)\b/i)||[])[1];
-  if(q){q=q.toLowerCase();if(q==='uk')q='ua';if(q==='ru'){localStorage.setItem('sza-lang','ru');location.replace('/ru/');return;}if(q==='ua'){localStorage.setItem('sza-lang','ua');location.replace('/uk/');return;}if(q==='en'){localStorage.setItem('sza-lang','en');return;}}
+  if(q){q=q.toLowerCase();if(q==='uk')q='ua';if(q==='ru'){localStorage.setItem('sza-lang','ru');location.replace('/ru/'+location.hash);return;}if(q==='ua'){localStorage.setItem('sza-lang','ua');location.replace('/uk/'+location.hash);return;}if(q==='en'){localStorage.setItem('sza-lang','en');return;}}
   var s=localStorage.getItem('sza-lang');
   if(s==='uk')s='ua';
-  if(s==='ru'){location.replace('/ru/');return;}
-  if(s==='ua'){location.replace('/uk/');return;}
+  if(s==='ru'){location.replace('/ru/'+location.hash);return;}
+  if(s==='ua'){location.replace('/uk/'+location.hash);return;}
 }catch(e){}})();
 </script>
 "@.Trim()
@@ -197,7 +227,7 @@ function Build-Head([string]$GroupId, [string]$Locale, [hashtable]$PageData, [st
   <link rel="alternate" hreflang="uk" href="$ukUrl">
   <link rel="alternate" hreflang="x-default" href="$enUrl">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="$(Esc $data.publicName)">
+  <meta property="og:site_name" content="$(Esc $chrome.localizedProductName)">
   <meta property="og:title" content="$(Esc $PageData.title)">
   <meta property="og:description" content="$(Esc $PageData.description)">
   <meta property="og:url" content="$canonical">
@@ -245,12 +275,13 @@ function Build-Header([string]$GroupId, [string]$Locale) {
     }
 
     return @"
+<a class="skip-link" href="#main">$(Esc $chrome.skipToContent)</a>
 <header class="site-header">
   <a class="brand" href="$homePath">$(Esc $data.shortName)<span class="dot">.</span></a>
-  <nav class="header-nav" aria-label="Site navigation">
+  <nav class="header-nav" aria-label="$(Esc $chrome.siteNavLabel)">
     <a class="header-link" href="$guidePath"$guideCurrent>$(Esc $chrome.navGuide)</a>
   </nav>
-  <div class="seg" role="group" aria-label="Language">
+  <div class="seg" role="group" aria-label="$(Esc $chrome.languageLabel)">
     <button type="button" data-lang="ru" data-href="$ruHref" aria-pressed="$ruPressed">RU</button><button type="button" data-lang="en" data-href="$enHref" aria-pressed="$enPressed">EN</button><button type="button" data-lang="ua" data-href="$uaHref" aria-pressed="$uaPressed">UA</button>
   </div>
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="$(Esc $chrome.themeToLight)" data-label-dark="$(Esc $chrome.themeToDark)" aria-label="$(Esc $chrome.themeToLight)" title="$(Esc $chrome.themeToLight)"><span class="gi gi-theme" aria-hidden="true"></span></button>
@@ -261,10 +292,15 @@ $ctaHtml
 
 function Build-Footer([string]$GroupId, [string]$Locale, [bool]$IncludeGrid) {
     $chrome = $data.chrome[$Locale]
-    $linksHtml = (@($chrome.footerLinks | ForEach-Object {
+    $linksHtml = (@($chrome.footerLinks | Where-Object { $hasDesktop -or ([string]$_.group -ne 'install-trust') } | ForEach-Object {
         $href = Get-GroupPath $groups ([string]$_.group) $Locale
         "      <a href=`"$href`">$(Esc $_.label)</a>"
     }) -join "`n")
+
+    $enHref = Get-GroupPath $groups $GroupId 'en'
+    $ruHref = Get-GroupPath $groups $GroupId 'ru'
+    $ukHref = Get-GroupPath $groups $GroupId 'uk'
+    $enLangHref = if ($GroupId -eq 'landing') { '/?lang=en' } else { $enHref }
 
     $gridSection = ''
     if ($IncludeGrid) {
@@ -283,13 +319,18 @@ $cards
     return @"
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links" aria-label="Footer navigation">
+    <nav class="footer-links" aria-label="$(Esc $chrome.footerNavLabel)">
 $linksHtml
+    </nav>
+    <nav class="footer-links" aria-label="$(Esc $chrome.languageLabel)">
+      <a href="$enLangHref" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="$ruHref" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="$ukHref" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
 $gridSection
     <div class="footer-bottom">
       <span>&copy; 2026 $(Esc $chrome.footerAuthorPrefix) <a href="$($data.hubUrl)">$(Esc $chrome.footerAuthorName)</a></span>
-      <span><a href="$($data.hubUrl)">sza.od.ua</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - $(Esc $chrome.footerContactLabel) <a href="mailto:$($data.contactEmail)">$($data.contactEmail)</a></span>
+      <span><a href="$($data.hubUrl)">sza.od.ua</a> - <a href="$($data.issueTrackerUrl)">$(Esc $chrome.footerIssuesLabel)</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - $(Esc $chrome.footerContactLabel) <a href="mailto:$($data.contactEmail)?subject=KnC%20support">$($data.contactEmail)</a></span>
     </div>
   </div>
 </footer>
@@ -306,6 +347,7 @@ function Build-LandingBody([string]$Locale, [hashtable]$P) {
     $guidePath = Get-GroupPath $groups 'guide' $Locale
     $historyPath = Get-GroupPath $groups 'history' $Locale
     $trustPath = Get-GroupPath $groups 'install-trust' $Locale
+    $playHref = if ($Locale -eq 'en') { '/play/' } else { "/play/?lang=$Locale" }
 
     $proofCardsHtml = (@($P.proofCards | ForEach-Object {
         @"
@@ -317,7 +359,44 @@ function Build-LandingBody([string]$Locale, [hashtable]$P) {
 "@
     }) -join "`n")
 
-    $quickItemsHtml = (@($P.quickstart | ForEach-Object { "        <li>$(Esc $_)</li>" }) -join "`n")
+    $quickItems = @($P.quickstart)
+    if ($releaseRows.Count -gt 0 -and $P.quickstartDownload) {
+        $quickItems[0] = "$($quickItems[0]) $($P.quickstartDownload)"
+    }
+    $quickItemsHtml = (@($quickItems | ForEach-Object { "        <li>$(Esc $_)</li>" }) -join "`n")
+
+    $getParts = @(@('web', 'desktop', 'winget', 'android', 'wear') |
+        Where-Object { $liveChannels -contains $_ } |
+        ForEach-Object { [string]$P.getMetaParts[$_] })
+    $getMeta = "$($P.getMetaPrefix) $($getParts -join ', ')."
+
+    $webVersionHtml = ''
+    if ($null -ne $webRelease -and $webRelease.version) {
+        $verText = if ($webRelease.date) { "$($webRelease.version) - $($webRelease.date)" } else { [string]$webRelease.version }
+        $webVersionHtml = "`n    <p class=`"get-version`">$(Esc $P.webVersionPrefix) <strong>$(Esc $verText)</strong></p>"
+    }
+
+    $releaseControls = ''
+    $releaseList = ''
+    if ($releaseRows.Count -gt 0) {
+        $trustBtn = if ($hasDesktop) { "`n      <a class=`"btn btn-ghost`" href=`"$trustPath`"><span>$(Esc $P.trustLinkLabel)</span></a>" } else { '' }
+        $releaseControls = "`n      <a class=`"btn`" href=`"$($data.releasesLatestUrl)`"><span>$(Esc $P.githubReleasesLabel)</span></a>$trustBtn"
+        $releaseList = "`n    <ul class=`"prose-list`">`n" + (@($releaseRows | ForEach-Object {
+            $shaPart = if ($_.sha256) { " - SHA-256 <code>$(Esc $_.sha256)</code>" } else { '' }
+            "      <li><a href=`"$(Esc $_.url)`">$(Esc $P.downloadLabel) $(Esc $_.name) $(Esc $_.version)</a> ($($_.size)) - $(Esc $_.date)$shaPart</li>"
+        }) -join "`n") + "`n    </ul>"
+    }
+
+    $wingetBox = ''
+    if ($hasWinget) {
+        $wingetBox = @"
+
+    <div class="copybox">
+      <span class="cb-text"><span class="tok">$(Esc $P.copyBoxPrefix)</span> $(Esc $P.copyBoxRest)</span>
+      <button type="button" class="copy" data-copy="$(Esc $data.wingetCommand)"><span class="gi gi-copy" aria-hidden="true"></span><span class="cl"><span class="cl-idle">$(Esc $chrome.copyIdle)</span><span class="cl-done">$(Esc $chrome.copyDone)</span></span></button>
+    </div>
+"@
+    }
 
     $featureCardsHtml = (@($P.features | ForEach-Object {
         $bullets = (@($_.bullets | ForEach-Object { "          <li>$(Esc $_)</li>" }) -join "`n")
@@ -331,7 +410,7 @@ $bullets
 "@
     }) -join "`n")
 
-    $guideCardsHtml = (@($P.guidesCards | ForEach-Object {
+    $guideCardsHtml = (@($P.guidesCards | Where-Object { $hasDesktop -or ([string]$_.group -ne 'install-trust') } | ForEach-Object {
         $href = Get-GroupPath $groups ([string]$_.group) $Locale
         @"
       <a class="card" href="$href">
@@ -352,17 +431,21 @@ $paras
     }) -join "`n")
 
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
     <div class="identity">
       <img class="product-icon" src="/assets/icon.png" width="104" height="104" alt="">
       <div>
-        <p class="product-name">$(Esc $data.publicName)</p>
+        <p class="product-name">$(Esc $chrome.localizedProductName)</p>
         <p class="kicker">$(Esc $P.kicker)</p>
       </div>
     </div>
     <h1>$(Esc $P.h1)</h1>
     <p class="lead">$(Esc $P.lead)</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="$playHref"><span>$(Esc $P.playWebLabel)</span></a>
+      <span class="hero-note">$(Esc $P.heroFreeNote)</span>
+    </div>
     <p class="get whatfor">$(Esc $P.whatfor)</p>
   </section>
 
@@ -378,16 +461,10 @@ $proofCardsHtml
   <section class="get" id="get" aria-labelledby="get-title">
     <h2 id="get-title">$(Esc $P.getTitle)</h2>
     <div class="channels">
-      <a class="btn btn-primary" href="/play/"><span>$(Esc $P.playWebLabel)</span></a>
-      <a class="btn" href="$($data.releasesLatestUrl)"><span>$(Esc $P.githubReleasesLabel)</span></a>
-      <a class="btn btn-ghost" href="$($data.repositoryUrl)"><span>$(Esc $P.sourceCodeLabel)</span></a>
-      <a class="btn btn-ghost" href="$trustPath"><span>$(Esc $P.trustLinkLabel)</span></a>
-    </div>
-    <div class="copybox">
-      <span class="cb-text"><span class="tok">$(Esc $P.copyBoxPrefix)</span> $(Esc $P.copyBoxRest)</span>
-      <button type="button" class="copy" data-copy="$(Esc $data.wingetCommand)"><span class="gi gi-copy" aria-hidden="true"></span><span class="cl"><span class="cl-idle">$(Esc $chrome.copyIdle)</span><span class="cl-done">$(Esc $chrome.copyDone)</span></span></button>
-    </div>
-    <p class="get-meta">$(Esc $P.getMeta)</p>
+      <a class="btn btn-primary" href="$playHref"><span>$(Esc $P.playWebLabel)</span></a>
+      <a class="btn btn-ghost" href="$($data.repositoryUrl)"><span>$(Esc $P.sourceCodeLabel)</span></a>$releaseControls
+    </div>$webVersionHtml$releaseList$wingetBox
+    <p class="get-meta">$(Esc $getMeta)</p>
     <h3>$(Esc $P.quickstartTitle)</h3>
     <ol class="quickstart">
 $quickItemsHtml
@@ -440,7 +517,7 @@ function Build-Breadcrumbs([string]$Locale, [string]$PageTitle) {
     $chrome = $data.chrome[$Locale]
     $homePath = Get-GroupPath $groups 'landing' $Locale
     return @"
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="$(Esc $chrome.breadcrumbLabel)">
     <a href="$homePath">$(Esc $chrome.breadcrumbHome)</a>
     <span aria-hidden="true">/</span>
     <span>$(Esc $PageTitle)</span>
@@ -449,6 +526,7 @@ function Build-Breadcrumbs([string]$Locale, [string]$PageTitle) {
 }
 
 function Build-GuideBody([string]$Locale, [hashtable]$P) {
+    $playHref = if ($Locale -eq 'en') { '/play/' } else { "/play/?lang=$Locale" }
     $sectionsHtml = (@($P.sections | ForEach-Object {
         $inner = ''
         if ($_.paragraphs) {
@@ -467,7 +545,7 @@ $inner
     }) -join "`n")
 
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
@@ -475,11 +553,17 @@ $(Build-Breadcrumbs $Locale $P.h1)
     <p class="lead">$(Esc $P.lead)</p>
   </section>
 $sectionsHtml
+  <section class="section">
+    <div class="btn-row">
+      <a class="btn btn-primary" href="$playHref"><span>$(Esc $P.playCtaLabel)</span></a>
+    </div>
+  </section>
 </main>
 "@
 }
 
 function Build-HistoryBody([string]$Locale, [hashtable]$P) {
+    $chrome = $data.chrome[$Locale]
     $milestonesHtml = (@($P.milestones | ForEach-Object {
         @"
     <article class="milestone">
@@ -491,14 +575,14 @@ function Build-HistoryBody([string]$Locale, [hashtable]$P) {
     }) -join "`n")
 
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
     <h1>$(Esc $P.h1)</h1>
     <p class="lead">$(Esc $P.lead)</p>
   </section>
-  <section class="timeline" aria-label="Timeline">
+  <section class="timeline" aria-label="$(Esc $chrome.timelineLabel)">
 $milestonesHtml
   </section>
   <aside class="note">
@@ -510,20 +594,48 @@ $milestonesHtml
 }
 
 function Build-WhatsNewBody([string]$Locale, [hashtable]$P) {
+    $chrome = $data.chrome[$Locale]
     $translations = $data.pages['whats-new'].translations
     $catLabels = if ($P.categoryLabels) { $P.categoryLabels } else { @{} }
-    $entriesHtml = (@($changelogEntries | ForEach-Object {
-        $heading = if ($_.isCurrent) { $P.currentHeading } elseif ($_.date) { "$($_.tag) - $($_.date)" } else { $_.tag }
+    $datedEntries = @($changelogEntries | Where-Object { -not $_.isCurrent })
+    $renderEntries = if ($datedEntries.Count -gt 0) {
+        $datedEntries
+    } else {
+        @($changelogEntries | Where-Object { $_.isCurrent })
+    }
+    $filterWebOnly = ($datedEntries.Count -eq 0)
+
+    $entriesHtml = (@($renderEntries | ForEach-Object {
+        $isCut = (-not $_.isCurrent)
+        $heading = if ($isCut) {
+            if ($_.date) { "$($_.tag) - $($_.date)" } else { $_.tag }
+        } elseif ($null -ne $webRelease -and $webRelease.version) {
+            $verStamp = if ($webRelease.date) { "$($webRelease.version) - $($webRelease.date)" } else { [string]$webRelease.version }
+            "$($P.webHeading) - $verStamp"
+        } else {
+            [string]$P.webHeading
+        }
+        $headingHtml = if ($isCut) {
+            $releaseUrl = "$($data.repositoryUrl)/releases/tag/$($_.tag)"
+            "<a href=`"$(Esc $releaseUrl)`">$(Esc $heading)</a>"
+        } else {
+            Esc $heading
+        }
         $catsHtml = (@($_.categories | ForEach-Object {
             $catName = if ($catLabels.ContainsKey($_.name)) { [string]$catLabels[$_.name] } else { [string]$_.name }
-            $items = (@($_.items | ForEach-Object {
-                $rawItem = [string]$_
+            $selectedItems = @($_.items | Where-Object {
+                if (-not $filterWebOnly) { $true }
+                else { $_.editions.Count -eq 0 -or ($_.editions -contains 'web') }
+            })
+            if ($selectedItems.Count -eq 0) { return }
+            $items = (@($selectedItems | ForEach-Object {
+                $bareItem = [string]$_.text -replace '^\[[a-z, ]+\]\s+', ''
                 $displayItem = if ($Locale -eq 'en') {
-                    $rawItem
-                } elseif ($translations.ContainsKey($rawItem) -and $translations[$rawItem].ContainsKey($Locale)) {
-                    [string]$translations[$rawItem][$Locale]
+                    $bareItem
+                } elseif ($translations.ContainsKey($bareItem) -and $translations[$bareItem].ContainsKey($Locale)) {
+                    [string]$translations[$bareItem][$Locale]
                 } else {
-                    $rawItem
+                    $bareItem
                 }
                 "        <li>$(Esc $displayItem)</li>"
             }) -join "`n")
@@ -531,25 +643,31 @@ function Build-WhatsNewBody([string]$Locale, [hashtable]$P) {
         }) -join "`n")
         @"
     <article class="release-entry">
-      <h2>$(Esc $heading)</h2>
+      <h2>$headingHtml</h2>
 $catsHtml
     </article>
 "@
     }) -join "`n")
 
+    $noteFull = if ($releaseRows.Count -gt 0 -and $P.noteDownloadsText) {
+        "$($P.noteText) $($P.noteDownloadsText)"
+    } else {
+        [string]$P.noteText
+    }
+
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
     <h1>$(Esc $P.h1)</h1>
     <p class="lead">$(Esc $P.lead)</p>
   </section>
-  <section class="section" aria-label="Releases">
+  <section class="section" aria-label="$(Esc $chrome.releasesLabel)">
 $entriesHtml
     <aside class="note">
       <span class="tag">$(Esc $P.noteTag)</span>
-      <p>$(Esc $P.noteText)</p>
+      <p>$(Esc $noteFull)</p>
     </aside>
   </section>
 </main>
@@ -567,7 +685,7 @@ function Build-PrivacyBody([string]$Locale, [hashtable]$P) {
     }) -join "`n")
 
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
@@ -620,7 +738,7 @@ function Build-SupportBody([string]$Locale, [hashtable]$P) {
     $b1 = (@($P.sec1Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     $b2 = (@($P.sec2Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
@@ -635,7 +753,7 @@ $b1
     </ul>
     <div class="btn-row">
       <a class="btn btn-primary" href="$($data.issueTrackerUrl)"><span>GitHub Issues</span></a>
-      <a class="btn" href="mailto:$($data.contactEmail)"><span>$($data.contactEmail)</span></a>
+      <a class="btn" href="mailto:$($data.contactEmail)?subject=KnC%20support"><span>$($data.contactEmail)</span></a>
     </div>
   </section>
 
@@ -655,11 +773,15 @@ $b2
 }
 
 function Build-InstallTrustBody([string]$Locale, [hashtable]$P) {
-    $b2 = (@($P.s2Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
+    $s2List = @($P.s2Bullets)
+    if (($hasWinget -or $hasMsStore) -and $P.s2ChannelBullet) { $s2List += [string]$P.s2ChannelBullet }
+    $s4List = @($P.s4Bullets)
+    if ($hasMsStore -and $P.s4StoreBullet) { $s4List += [string]$P.s4StoreBullet }
+    $b2 = (@($s2List | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     $steps = (@($P.s3Steps | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
-    $b4 = (@($P.s4Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
+    $b4 = (@($s4List | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     return @"
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
 $(Build-Breadcrumbs $Locale $P.h1)
     <p class="kicker">$(Esc $P.kicker)</p>
@@ -709,13 +831,13 @@ function Render-AllTo([string]$OutDir) {
     $sitemapRows = [System.Collections.Generic.List[string]]::new()
 
     $groupSources = @{
-        'landing' = @('tools/site/site-data.json', 'publishing/identities.json')
+        'landing' = @('tools/site/site-data.json', 'publishing/identities.json', 'publishing/release-manifest.json')
         'guide' = @('tools/site/site-data.json', 'README.md')
         'history' = @('tools/site/site-data.json', 'content/knc26/HISTORY.md')
-        'whats-new' = @('CHANGELOG.md')
-        'privacy' = @('publishing/privacy/posture-inventory.json', 'docs/privacy.html')
-        'support' = @('docs/support/diagnostic-intake.md', 'publishing/identities.json')
-        'install-trust' = @('tools/site/site-data.json', 'publishing/winget/SZA.KnC.template.yaml')
+        'whats-new' = @('CHANGELOG.md', 'tools/site/site-data.json', 'publishing/release-manifest.json')
+        'privacy' = @('tools/site/site-data.json', 'publishing/privacy/posture-inventory.json', 'docs/privacy.html')
+        'support' = @('tools/site/site-data.json', 'docs/support/diagnostic-intake.md', 'publishing/identities.json')
+        'install-trust' = @('tools/site/site-data.json', 'publishing/winget/SZA.KnC.template.yaml', 'publishing/release-manifest.json')
     }
 
     foreach ($g in $groups) {
@@ -735,13 +857,21 @@ function Render-AllTo([string]$OutDir) {
                 $ldObj = [ordered]@{
                     '@context' = 'https://schema.org'
                     '@type' = 'SoftwareApplication'
+                    '@id' = "$origin/#app"
                     name = [string]$data.publicName
                     description = [string]$pageData.description
                     operatingSystem = 'Android, Wear OS, Windows 10/11, Web'
                     applicationCategory = 'GameApplication'
                     url = $canonical
+                    inLanguage = $loc
                     installUrl = "$origin/play/"
-                    downloadUrl = [string]$data.releasesLatestUrl
+                    isAccessibleForFree = $true
+                    license = "$($data.repositoryUrl)/blob/main/LICENSE"
+                    softwareHelp = [ordered]@{
+                        '@type' = 'CreativeWork'
+                        url = "$origin$(Get-GroupPath $groups 'guide' $loc)"
+                    }
+                    releaseNotes = "$origin$(Get-GroupPath $groups 'whats-new' $loc)"
                     offers = [ordered]@{
                         '@type' = 'Offer'
                         price = '0'
@@ -751,21 +881,43 @@ function Render-AllTo([string]$OutDir) {
                         '@type' = 'Person'
                         name = 'Serhii Zhyhunenko'
                         url = [string]$data.hubUrl
+                        sameAs = @([string]$data.githubProfileUrl)
                     }
+                }
+                if ($loc -ne 'en' -and $contentStrings.strings.game_title[$loc]) {
+                    $ldObj['alternateName'] = "KnC: $([string]$contentStrings.strings.game_title[$loc])"
+                }
+                if ($releaseRows.Count -gt 0) {
+                    $ldObj['downloadUrl'] = [string]$data.releasesLatestUrl
                 }
             } else {
                 $ldObj = [ordered]@{
                     '@context' = 'https://schema.org'
-                    '@type' = 'WebPage'
-                    name = [string]$pageData.title
-                    description = [string]$pageData.description
-                    url = $canonical
-                    inLanguage = $loc
-                    isPartOf = [ordered]@{
-                        '@type' = 'SoftwareApplication'
-                        name = [string]$data.publicName
-                        url = "$origin/"
-                    }
+                    '@graph' = @(
+                        [ordered]@{
+                            '@type' = 'WebPage'
+                            '@id' = "$canonical#webpage"
+                            name = [string]$pageData.title
+                            description = [string]$pageData.description
+                            url = $canonical
+                            inLanguage = $loc
+                            isPartOf = [ordered]@{
+                                '@type' = 'SoftwareApplication'
+                                '@id' = "$origin/#app"
+                                name = [string]$data.publicName
+                                url = "$origin/"
+                            }
+                            breadcrumb = [ordered]@{ '@id' = "$canonical#breadcrumb" }
+                        },
+                        [ordered]@{
+                            '@type' = 'BreadcrumbList'
+                            '@id' = "$canonical#breadcrumb"
+                            itemListElement = @(
+                                [ordered]@{ '@type' = 'ListItem'; position = 1; name = [string]$data.chrome[$loc].breadcrumbHome; item = "$origin$(Get-GroupPath $groups 'landing' $loc)" },
+                                [ordered]@{ '@type' = 'ListItem'; position = 2; name = [string]$pageData.h1; item = $canonical }
+                            )
+                        }
+                    )
                 }
             }
             $jsonLd = ($ldObj | ConvertTo-Json -Depth 8 -Compress)
@@ -854,13 +1006,13 @@ function Render-AllTo([string]$OutDir) {
   </nav>
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
     <p class="kicker">404</p>
     <h1>Page not found</h1>
     <p class="lead">The requested address does not exist on knc.sza.od.ua. Choose a landing page, guide, or support route below.</p>
     <div class="btn-row">
-      <a class="btn btn-primary" href="/"><span>English home</span></a>
+      <a class="btn btn-primary" href="/?lang=en"><span>English home</span></a>
       <a class="btn" href="/ru/"><span>Русская главная</span></a>
       <a class="btn" href="/uk/"><span>Українська головна</span></a>
       <a class="btn btn-ghost" href="/guide/"><span>How to play</span></a>
@@ -872,7 +1024,7 @@ function Render-AllTo([string]$OutDir) {
   <div class="container">
     <div class="footer-bottom">
       <span>&copy; 2026 <a href="$($data.hubUrl)">Serhii Zhyhunenko</a></span>
-      <span><a href="$($data.hubUrl)">sza.od.ua</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - <a href="mailto:$($data.contactEmail)">$($data.contactEmail)</a></span>
+      <span><a href="$($data.hubUrl)">sza.od.ua</a> - <a href="$($data.issueTrackerUrl)">Report a bug</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - <a href="mailto:$($data.contactEmail)?subject=KnC%20support">$($data.contactEmail)</a></span>
     </div>
   </div>
 </footer>

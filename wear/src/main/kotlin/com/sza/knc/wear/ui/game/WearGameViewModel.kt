@@ -120,7 +120,6 @@ class WearGameViewModel(
      */
     fun configureScreen(isRound: Boolean, shorterEdgeDp: Int) {
         screenProfile = WearScreenProfile(isRound = isRound, shorterEdgeDp = shorterEdgeDp)
-        WearKncLogger.d(message = "KNCGAM-0026: Wear game view active")
     }
 
     suspend fun restoreOrStart() {

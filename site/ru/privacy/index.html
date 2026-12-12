@@ -12,7 +12,7 @@
   <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/privacy/">
   <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/privacy/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:site_name" content="KnC: Крывавица и Чудовище">
   <meta property="og:title" content="Политика приватности - KnC: Крывавица и Чудовище">
   <meta property="og:description" content="Отсутствие телеметрии и рекламы, только локальные сохранения, перечень разрешений и 90-дневное хранение диагностики KnC.">
   <meta property="og:url" content="https://knc.sza.od.ua/ru/privacy/">
@@ -44,24 +44,25 @@
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Политика приватности - KnC: Крывавица и Чудовище","description":"Отсутствие телеметрии и рекламы, только локальные сохранения, перечень разрешений и 90-дневное хранение диагностики KnC.","url":"https://knc.sza.od.ua/ru/privacy/","inLanguage":"ru","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://knc.sza.od.ua/ru/privacy/#webpage","name":"Политика приватности - KnC: Крывавица и Чудовище","description":"Отсутствие телеметрии и рекламы, только локальные сохранения, перечень разрешений и 90-дневное хранение диагностики KnC.","url":"https://knc.sza.od.ua/ru/privacy/","inLanguage":"ru","isPartOf":{"@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"},"breadcrumb":{"@id":"https://knc.sza.od.ua/ru/privacy/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://knc.sza.od.ua/ru/privacy/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://knc.sza.od.ua/ru/"},{"@type":"ListItem","position":2,"name":"Политика приватности - KnC: Крывавица и Чудовище","item":"https://knc.sza.od.ua/ru/privacy/"}]}]}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <a class="brand" href="/ru/">KnC<span class="dot">.</span></a>
-  <nav class="header-nav" aria-label="Site navigation">
+  <nav class="header-nav" aria-label="Навигация по сайту">
     <a class="header-link" href="/ru/guide/">Правила</a>
   </nav>
-  <div class="seg" role="group" aria-label="Language">
+  <div class="seg" role="group" aria-label="Язык">
     <button type="button" data-lang="ru" data-href="/ru/privacy/" aria-pressed="true">RU</button><button type="button" data-lang="en" data-href="/privacy/" aria-pressed="false">EN</button><button type="button" data-lang="ua" data-href="/uk/privacy/" aria-pressed="false">UA</button>
   </div>
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Включить светлую тему" data-label-dark="Включить тёмную тему" aria-label="Включить светлую тему" title="Включить светлую тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
     <a class="btn btn-primary" href="/ru/#get"><span>Играть</span></a>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Путь к странице">
     <a href="/ru/">Главная</a>
     <span aria-hidden="true">/</span>
     <span>Политика приватности - KnC: Крывавица и Чудовище</span>
@@ -89,7 +90,7 @@
         <tr><td>Android (com.sza.knc)</td><td>Приватное хранилище DataStore для прогресса; временный ZIP-архив в кэше только при ручном экспорте диагностики.</td><td>Без запрашиваемых разрешений; android:allowBackup=&quot;false&quot;; нет фонового сетевого доступа.</td></tr>
         <tr><td>Wear OS (com.sza.knc)</td><td>Приватное хранилище DataStore для прогресса; опциональная плитка часов под системным разрешением BIND_TILE_PROVIDER.</td><td>Автономное приложение для часов; android:allowBackup=&quot;false&quot;; нет фонового сетевого доступа.</td></tr>
         <tr><td>Windows (SZA.KnC)</td><td>Файл сохранения в %APPDATA%\KnC\. Пакет MSIX объявляет runFullTrust только для запуска встроенной среды JVM и чтения/записи этого файла.</td><td>Нет сетевых сокетов, перехвата клавиш или телеметрии.</td></tr>
-        <tr><td>Веб (/play/) и сайт</td><td>Локальное хранилище браузера для игры, выбранной темы/языка (sza-theme, sza-lang) и создания ZIP диагностики в памяти по запросу.</td><td>Статические страницы размещаются на GitHub Pages по HTTPS; шрифты сайта загружаются с fonts.googleapis.com / fonts.gstatic.com. Скриптов аналитики и рекламы нет.</td></tr>
+        <tr><td>Веб (/play/) и сайт</td><td>Локальное хранилище браузера для игры и языка (knc.web.v1.locale), темы/языка сайта (sza-theme, sza-lang) и создания ZIP диагностики в памяти по запросу.</td><td>Статические страницы размещаются на GitHub Pages по HTTPS; шрифты сайта загружаются с fonts.googleapis.com / fonts.gstatic.com. Скриптов аналитики и рекламы нет.</td></tr>
         </tbody>
       </table>
     </div>
@@ -121,19 +122,23 @@
 </main>
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links" aria-label="Footer navigation">
+    <nav class="footer-links" aria-label="Ссылки внизу страницы">
       <a href="/ru/">Главная</a>
       <a href="/ru/guide/">Как играть</a>
       <a href="/ru/history/">История (1999-2026)</a>
       <a href="/ru/whats-new/">Что нового</a>
-      <a href="/ru/install-trust/">Проверка SmartScreen</a>
       <a href="/ru/privacy/">Приватность</a>
       <a href="/ru/support/">Поддержка</a>
+    </nav>
+    <nav class="footer-links" aria-label="Язык">
+      <a href="/privacy/" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/ru/privacy/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/uk/privacy/" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
 
     <div class="footer-bottom">
       <span>&copy; 2026 Автор: <a href="https://sza.od.ua">Сергей Жигуненко</a></span>
-      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle/knc/issues">Сообщить об ошибке</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net?subject=KnC%20support">sza@ukr.net</a></span>
     </div>
   </div>
 </footer>

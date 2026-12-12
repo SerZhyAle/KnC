@@ -104,6 +104,5 @@ class WearMainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         launchReturnToken += 1
-        WearKncLogger.d(message = "KNCGAM-0028: Wear warm launch returned to game root")
     }
 }

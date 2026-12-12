@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0f0a">
   <title>Как играть - KnC: Крывавица и Чудовище</title>
-  <meta name="description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <meta name="description" content="Правила поля, толчок стен, движение Крывавицы и Теней, очки, режимы оформления и управление на всех платформах.">
   <link rel="canonical" href="https://knc.sza.od.ua/ru/guide/">
   <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/guide/">
   <link rel="alternate" hreflang="ru" href="https://knc.sza.od.ua/ru/guide/">
   <link rel="alternate" hreflang="uk" href="https://knc.sza.od.ua/uk/guide/">
   <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/guide/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
+  <meta property="og:site_name" content="KnC: Крывавица и Чудовище">
   <meta property="og:title" content="Как играть - KnC: Крывавица и Чудовище">
-  <meta property="og:description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <meta property="og:description" content="Правила поля, толчок стен, движение Крывавицы и Теней, очки, режимы оформления и управление на всех платформах.">
   <meta property="og:url" content="https://knc.sza.od.ua/ru/guide/">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:locale:alternate" content="en_US">
@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Карточка игры KnC: Kryvavitsa and the Monster">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Как играть - KnC: Крывавица и Чудовище">
-  <meta name="twitter:description" content="Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.">
+  <meta name="twitter:description" content="Правила поля, толчок стен, движение Крывавицы и Теней, очки, режимы оформления и управление на всех платформах.">
   <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
@@ -44,41 +44,52 @@
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Как играть - KnC: Крывавица и Чудовище","description":"Правила поля, движение Крывавицы и Теней, режимы оформления и управление на Android, Wear OS, Windows и в браузере.","url":"https://knc.sza.od.ua/ru/guide/","inLanguage":"ru","isPartOf":{"@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://knc.sza.od.ua/ru/guide/#webpage","name":"Как играть - KnC: Крывавица и Чудовище","description":"Правила поля, толчок стен, движение Крывавицы и Теней, очки, режимы оформления и управление на всех платформах.","url":"https://knc.sza.od.ua/ru/guide/","inLanguage":"ru","isPartOf":{"@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","url":"https://knc.sza.od.ua/"},"breadcrumb":{"@id":"https://knc.sza.od.ua/ru/guide/#breadcrumb"}},{"@type":"BreadcrumbList","@id":"https://knc.sza.od.ua/ru/guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://knc.sza.od.ua/ru/"},{"@type":"ListItem","position":2,"name":"Как играть в KnC","item":"https://knc.sza.od.ua/ru/guide/"}]}]}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<a class="skip-link" href="#main">Перейти к содержимому</a>
 <header class="site-header">
   <a class="brand" href="/ru/">KnC<span class="dot">.</span></a>
-  <nav class="header-nav" aria-label="Site navigation">
+  <nav class="header-nav" aria-label="Навигация по сайту">
     <a class="header-link" href="/ru/guide/" aria-current="page">Правила</a>
   </nav>
-  <div class="seg" role="group" aria-label="Language">
+  <div class="seg" role="group" aria-label="Язык">
     <button type="button" data-lang="ru" data-href="/ru/guide/" aria-pressed="true">RU</button><button type="button" data-lang="en" data-href="/guide/" aria-pressed="false">EN</button><button type="button" data-lang="ua" data-href="/uk/guide/" aria-pressed="false">UA</button>
   </div>
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Включить светлую тему" data-label-dark="Включить тёмную тему" aria-label="Включить светлую тему" title="Включить светлую тему"><span class="gi gi-theme" aria-hidden="true"></span></button>
     <a class="btn btn-primary" href="/ru/#get"><span>Играть</span></a>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
-  <nav class="breadcrumbs" aria-label="Breadcrumb">
+  <nav class="breadcrumbs" aria-label="Путь к странице">
     <a href="/ru/">Главная</a>
     <span aria-hidden="true">/</span>
     <span>Как играть в KnC</span>
   </nav>
     <p class="kicker">Руководство игрока</p>
     <h1>Как играть в KnC</h1>
-    <p class="lead">Цель игры, типы полей, логика хода и управление на всех поддерживаемых устройствах.</p>
+    <p class="lead">Цель игры, типы полей, подсчёт очков, режимы оформления и управление на всех устройствах.</p>
   </section>
   <section class="section" id="objective" aria-labelledby="h-objective">
     <div class="section-head"><h2 id="h-objective">Цель и фигуры</h2></div>
-    <p>Доведите Чудовище до зелёного Выхода, чтобы завершить уровень. Каждый шаг занимает один ход. Столкновение с Крывавицей или Тенью приводит к поражению, стены перекрывают проход, а перемешанные Тени двигаются после вашего хода.</p>
+    <p>Доведите Чудовище до зелёного Выхода, чтобы завершить уровень. Каждый шаг или пропуск занимает один ход.</p>
+    <p>Идите на стену, чтобы сдвинуть её на одну клетку, если клетка за ней свободна. Сдвинутая стена давит Тень, которая там стоит. Граница поля не двигается.</p>
+    <p>Крывавица идёт к Чудовищу, а Тени ходят случайно. Партия заканчивается, когда враг оказывается на вашей или соседней клетке.</p>
     <p>Ход можно пропустить на месте, чтобы переждать приближение Тени и открыть безопасный путь.</p>
   </section>
   <section class="section" id="boards" aria-labelledby="h-boards">
     <div class="section-head"><h2 id="h-boards">Два типа игрового поля</h2></div>
-    <p>Растущее квадратное поле (SQUARE_GROWING) расширяется с каждым уровнем и требует расчёта длинных маршрутов.</p>
-    <p>Круглое фиксированное поле (ROUND_FIXED) создано под круглые экраны часов Wear OS и доступно на всех остальных платформах для коротких тактических партий.</p>
+    <p>Растущее квадратное поле расширяется с каждым уровнем и требует расчёта длинных маршрутов.</p>
+    <p>Круглое фиксированное поле создано под круглые экраны часов Wear OS и доступно на всех остальных платформах для коротких тактических партий.</p>
+  </section>
+  <section class="section" id="scoring" aria-labelledby="h-scoring">
+    <div class="section-head"><h2 id="h-scoring">Подсчёт очков</h2></div>
+    <p>Каждый ход отнимает 10 очков. Толчок стены даёт 10, раздавленная Тень - 50, Выход - 1000. Перезапуск уровня отнимает 500.</p>
+  </section>
+  <section class="section" id="visual-modes" aria-labelledby="h-visual-modes">
+    <div class="section-head"><h2 id="h-visual-modes">Режимы оформления</h2></div>
+    <p>Выберите режим &#171;Классика&#187;, &#171;Крывавица&#187; или &#171;На контрасте&#187;. Режим меняет фигуры и цвета, текущая партия сохраняется.</p>
   </section>
   <section class="section" id="controls" aria-labelledby="h-controls">
     <div class="section-head"><h2 id="h-controls">Управление и встроенная справка</h2></div>
@@ -91,22 +102,31 @@
       <li>На Android, в Windows и в браузере выберите пронумерованную метку, чтобы узнать назначение элемента.</li>
     </ul>
   </section>
+  <section class="section">
+    <div class="btn-row">
+      <a class="btn btn-primary" href="/play/?lang=ru"><span>Играть в браузере</span></a>
+    </div>
+  </section>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <nav class="footer-links" aria-label="Footer navigation">
+    <nav class="footer-links" aria-label="Ссылки внизу страницы">
       <a href="/ru/">Главная</a>
       <a href="/ru/guide/">Как играть</a>
       <a href="/ru/history/">История (1999-2026)</a>
       <a href="/ru/whats-new/">Что нового</a>
-      <a href="/ru/install-trust/">Проверка SmartScreen</a>
       <a href="/ru/privacy/">Приватность</a>
       <a href="/ru/support/">Поддержка</a>
+    </nav>
+    <nav class="footer-links" aria-label="Язык">
+      <a href="/guide/" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/ru/guide/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/uk/guide/" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
 
     <div class="footer-bottom">
       <span>&copy; 2026 Автор: <a href="https://sza.od.ua">Сергей Жигуненко</a></span>
-      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle/knc/issues">Сообщить об ошибке</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Связь: <a href="mailto:sza@ukr.net?subject=KnC%20support">sza@ukr.net</a></span>
     </div>
   </div>
 </footer>

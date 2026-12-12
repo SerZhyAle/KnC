@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0a0f0a">
-  <title>KnC: Kryvavitsa and the Monster - Survival Puzzle</title>
+  <title>KnC: Kryvavitsa and the Monster - browser survival puzzle</title>
   <meta name="description" content="Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.">
   <link rel="canonical" href="https://knc.sza.od.ua/">
   <link rel="alternate" hreflang="en" href="https://knc.sza.od.ua/">
@@ -13,7 +13,7 @@
   <link rel="alternate" hreflang="x-default" href="https://knc.sza.od.ua/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KnC: Kryvavitsa and the Monster">
-  <meta property="og:title" content="KnC: Kryvavitsa and the Monster - Survival Puzzle">
+  <meta property="og:title" content="KnC: Kryvavitsa and the Monster - browser survival puzzle">
   <meta property="og:description" content="Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.">
   <meta property="og:url" content="https://knc.sza.od.ua/">
   <meta property="og:locale" content="en_US">
@@ -24,7 +24,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="KnC: Kryvavitsa and the Monster game preview card">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KnC: Kryvavitsa and the Monster - Survival Puzzle">
+  <meta name="twitter:title" content="KnC: Kryvavitsa and the Monster - browser survival puzzle">
   <meta name="twitter:description" content="Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.">
   <meta name="twitter:image" content="https://knc.sza.od.ua/assets/social-card.png">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -41,19 +41,20 @@
   h.setAttribute('data-theme',t);
   h.setAttribute('data-ui-profile',matchMedia('(pointer: coarse)').matches?'touch':'pointer');
   var q=(location.search.match(/[?&]lang=(ru|en|uk|ua)\b/i)||location.search.match(/[?&]l=(ru|en|uk|ua)\b/i)||[])[1];
-  if(q){q=q.toLowerCase();if(q==='uk')q='ua';if(q==='ru'){localStorage.setItem('sza-lang','ru');location.replace('/ru/');return;}if(q==='ua'){localStorage.setItem('sza-lang','ua');location.replace('/uk/');return;}if(q==='en'){localStorage.setItem('sza-lang','en');return;}}
+  if(q){q=q.toLowerCase();if(q==='uk')q='ua';if(q==='ru'){localStorage.setItem('sza-lang','ru');location.replace('/ru/'+location.hash);return;}if(q==='ua'){localStorage.setItem('sza-lang','ua');location.replace('/uk/'+location.hash);return;}if(q==='en'){localStorage.setItem('sza-lang','en');return;}}
   var s=localStorage.getItem('sza-lang');
   if(s==='uk')s='ua';
-  if(s==='ru'){location.replace('/ru/');return;}
-  if(s==='ua'){location.replace('/uk/');return;}
+  if(s==='ru'){location.replace('/ru/'+location.hash);return;}
+  if(s==='ua'){location.replace('/uk/'+location.hash);return;}
 }catch(e){}})();
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KnC: Kryvavitsa and the Monster","description":"Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.","operatingSystem":"Android, Wear OS, Windows 10/11, Web","applicationCategory":"GameApplication","url":"https://knc.sza.od.ua/","installUrl":"https://knc.sza.od.ua/play/","downloadUrl":"https://github.com/SerZhyAle/knc/releases/latest","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","description":"Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.","operatingSystem":"Android, Wear OS, Windows 10/11, Web","applicationCategory":"GameApplication","url":"https://knc.sza.od.ua/","inLanguage":"en","installUrl":"https://knc.sza.od.ua/play/","isAccessibleForFree":true,"license":"https://github.com/SerZhyAle/knc/blob/main/LICENSE","softwareHelp":{"@type":"CreativeWork","url":"https://knc.sza.od.ua/guide/"},"releaseNotes":"https://knc.sza.od.ua/whats-new/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua","sameAs":["https://github.com/SerZhyAle"]}}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <a class="brand" href="/">KnC<span class="dot">.</span></a>
   <nav class="header-nav" aria-label="Site navigation">
@@ -65,7 +66,7 @@
   <button type="button" class="theme-btn" id="themeBtn" data-label-light="Switch to light theme" data-label-dark="Switch to dark theme" aria-label="Switch to light theme" title="Switch to light theme"><span class="gi gi-theme" aria-hidden="true"></span></button>
     <a class="btn btn-primary" href="#get"><span>Play / Get</span></a>
 </header>
-<main class="container">
+<main id="main" class="container">
   <section class="hero">
     <div class="identity">
       <img class="product-icon" src="/assets/icon.png" width="104" height="104" alt="">
@@ -76,6 +77,10 @@
     </div>
     <h1>Outmaneuver Kryvavitsa and reach the Exit.</h1>
     <p class="lead">Fast turn-based survival puzzle game kept from the DOS original of 13 February 1999.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/play/"><span>Play in browser</span></a>
+      <span class="hero-note">Free, no ads, no account.</span>
+    </div>
     <p class="get whatfor">You control the Monster on a growing square grid or a fixed round watch board, predict shuffled Shadows, and survive Kryvavitsa across four native and browser editions.</p>
   </section>
 
@@ -96,8 +101,8 @@
       </article>
       <article class="proof-card">
         <p class="kicker">Three visual modes</p>
-        <strong>Switch between Classic 1999, Windows 2003, and Color</strong>
-        <p>Jump between original 1999 DOS sprites, 2003 desktop GIFs, and modern high-contrast vector tiles.</p>
+        <strong>Switch between Classic, Kryvavitsa, and Contrast</strong>
+        <p>Play with plain colored pieces, drawn figures, or bold shapes and black walls. Switching keeps your current run.</p>
       </article>
     </div>
   </section>
@@ -105,21 +110,15 @@
   <section class="get" id="get" aria-labelledby="get-title">
     <h2 id="get-title">Play or install</h2>
     <div class="channels">
-      <a class="btn btn-primary" href="/play/"><span>Play in browser (/play/)</span></a>
-      <a class="btn" href="https://github.com/SerZhyAle/knc/releases/latest"><span>GitHub Releases</span></a>
+      <a class="btn btn-primary" href="/play/"><span>Play in browser</span></a>
       <a class="btn btn-ghost" href="https://github.com/SerZhyAle/knc"><span>Source code</span></a>
-      <a class="btn btn-ghost" href="/install-trust/"><span>Windows SmartScreen guide</span></a>
     </div>
-    <div class="copybox">
-      <span class="cb-text"><span class="tok">winget</span> install SZA.KnC</span>
-      <button type="button" class="copy" data-copy="winget install SZA.KnC"><span class="gi gi-copy" aria-hidden="true"></span><span class="cl"><span class="cl-idle">Copy</span><span class="cl-done">Copied</span></span></button>
-    </div>
-    <p class="get-meta">Supported editions: Web app (/play/), Windows portable ZIP &amp; winget, Android (phone, tablet, TV) &amp; Wear OS APKs.</p>
+    <p class="get-meta">Available editions: web app (/play/).</p>
     <h3>Quick start</h3>
     <ol class="quickstart">
-        <li>Open the browser edition at /play/ for instant play, or download the Windows ZIP or Android APK from GitHub Releases.</li>
+        <li>Open the browser edition at /play/ and start a run.</li>
         <li>Pick the growing square or fixed round board and select your visual mode and one of 13 UI languages.</li>
-        <li>Move the Monster step by step with arrow keys, swipes, or tap, skip a turn to bait Shadows, and reach the green Exit.</li>
+        <li>Move the Monster step by step with arrow keys, swipes, or tap, push gray walls, skip a turn to bait Shadows, and reach the green Exit.</li>
     </ol>
   </section>
 
@@ -165,7 +164,7 @@
       <h2 id="guides-title">Guides, releases, and trust</h2>
       <a href="/guide/">Guide</a>
     </div>
-    <p class="section-intro">Everything players and reviewers need is one click away.</p>
+    <p class="section-intro">Guides, release notes, privacy, and support in one place.</p>
     <div class="grid">
       <a class="card" href="/guide/">
         <h3>How to play &amp; controls</h3>
@@ -174,10 +173,6 @@
       <a class="card" href="/whats-new/">
         <h3>What&#39;s new</h3>
         <p>Recent gameplay, localization, and packaging changes rendered from CHANGELOG.</p>
-      </a>
-      <a class="card" href="/install-trust/">
-        <h3>Windows install trust</h3>
-        <p>Why SmartScreen appears on unsigned ZIP builds, what to click, and what KnC never does.</p>
       </a>
       <a class="card" href="/privacy/">
         <h3>Privacy &amp; permissions</h3>
@@ -200,13 +195,13 @@
     </div>
     <details class="sec" id="editions">
       <summary><span class="secnum">01</span><span>Editions, requirements, and controls</span></summary>
-      <p>Android edition (KNC_A) targets phones, tablets, and Android TV with optional launcher widget. Wear OS edition (KNC_A_WEAR) runs standalone on circular watches with an optional Kryvavitsa tile.</p>
-      <p>Windows desktop ships as a self-contained x64 portable ZIP and winget package (SZA.KnC). The web edition runs locally in modern desktop and mobile browsers at /play/.</p>
+      <p>The Android edition targets phones, tablets, and Android TV with an optional launcher widget. The Wear OS edition runs standalone on circular watches with an optional Kryvavitsa tile.</p>
+      <p>The Windows desktop app is a self-contained x64 program. The web edition runs locally in modern desktop and mobile browsers at /play/.</p>
     </details>
     <details class="sec" id="visuals">
-      <summary><span class="secnum">02</span><span>Visual modes and original assets</span></summary>
-      <p>Original 1999 mode renders DOSBox reference sprites over a bright cyan field (#00aaaa). Windows 2003 mode uses classic animated GIF sprites from OLD/KnC_NEW/ and OLD/KNC3/.</p>
-      <p>Color mode renders crisp vector tiles generated from canonical SVG pieces with high-contrast boundaries.</p>
+      <summary><span class="secnum">02</span><span>Visual modes</span></summary>
+      <p>Classic shows colored pieces on a light board. Kryvavitsa shows drawn figures and a door for the Exit.</p>
+      <p>Contrast shows filled shapes and black walls on a white board. Historical 1999 DOS and 2003 Windows assets live in the project archive.</p>
     </details>
     <details class="sec" id="privacy-summary">
       <summary><span class="secnum">03</span><span>Local persistence and redacted diagnostics</span></summary>
@@ -226,9 +221,13 @@
       <a href="/guide/">How to play</a>
       <a href="/history/">History (1999-2026)</a>
       <a href="/whats-new/">What&#39;s new</a>
-      <a href="/install-trust/">Windows install trust</a>
       <a href="/privacy/">Privacy policy</a>
       <a href="/support/">Support</a>
+    </nav>
+    <nav class="footer-links" aria-label="Language">
+      <a href="/?lang=en" hreflang="en" lang="en" data-lang="en">English</a>
+      <a href="/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a>
+      <a href="/uk/" hreflang="uk" lang="uk" data-lang="ua">Українська</a>
     </nav>
     <p class="footer-section-title">More tools by SZA</p>
     <div class="tools-grid">
@@ -248,7 +247,7 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Author: <a href="https://sza.od.ua">Serhii Zhyhunenko</a></span>
-      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net">sza@ukr.net</a></span>
+      <span><a href="https://sza.od.ua">sza.od.ua</a> - <a href="https://github.com/SerZhyAle/knc/issues">Report a bug</a> - <a href="https://github.com/SerZhyAle">GitHub</a> - Contact: <a href="mailto:sza@ukr.net?subject=KnC%20support">sza@ukr.net</a></span>
     </div>
   </div>
 </footer>

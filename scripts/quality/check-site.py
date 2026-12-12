@@ -407,17 +407,20 @@ def main() -> int:
             failures.append(f"Expected 1 JSON-LD block in site/{rel}, got {len(parser.json_ld_blocks)}")
         else:
             ld = json.loads(parser.json_ld_blocks[0])
-            if "aggregateRating" in ld or "review" in ld or "softwareVersion" in ld:
+            nodes = ld.get("@graph", [ld])
+            if any(k in n for n in nodes for k in ("aggregateRating", "review", "softwareVersion")):
                 failures.append(f"Forbidden aggregateRating/review/softwareVersion in JSON-LD of site/{rel}")
             if gid == "landing":
-                if ld.get("@type") != "SoftwareApplication" or ld.get("offers", {}).get("price") != "0":
+                app = next((n for n in nodes if n.get("@type") == "SoftwareApplication"), {})
+                if app.get("@type") != "SoftwareApplication" or app.get("offers", {}).get("price") != "0":
                     failures.append(f"Landing JSON-LD invalid in site/{rel}")
             else:
-                if ld.get("@type") != "WebPage" or "isPartOf" not in ld:
-                    failures.append(f"Child JSON-LD must be WebPage with isPartOf in site/{rel}")
+                page = next((n for n in nodes if n.get("@type") == "WebPage"), {})
+                if "isPartOf" not in page or not any(n.get("@type") == "BreadcrumbList" for n in nodes):
+                    failures.append(f"Child JSON-LD must be WebPage with isPartOf and BreadcrumbList in site/{rel}")
 
         # Footer contact check on every page + family grid on landings
-        if "sza@ukr.net" not in parser.mailto_links:
+        if not any(link.split("?", 1)[0] == "sza@ukr.net" for link in parser.mailto_links):
             failures.append(f"Missing sza@ukr.net contact link in site/{rel}")
         if gid == "landing":
             expected_tools = [(row["tool"], row["url"]) for row in site_data["familyMap"]]

@@ -113,6 +113,12 @@ class WebStateStore(
 
     fun loadLocaleOverride(): String? = kv.get(KEY_LOCALE)?.takeIf { it.isNotBlank() }
 
+    fun loadSiteLocale(): String? {
+        val raw = kv.get(KEY_SITE_LOCALE)?.trim()?.lowercase() ?: return null
+        if (raw.isEmpty()) return null
+        return if (raw == "ua") "uk" else raw
+    }
+
     fun saveLocaleOverride(locale: String) {
         kv.set(KEY_LOCALE, locale)
     }
@@ -149,6 +155,7 @@ class WebStateStore(
         const val KEY_CONTENT_VERSION = "knc.web.v1.contentVersion"
         const val KEY_CONTENT_HASH = "knc.web.v1.contentHash"
         const val KEY_LOCALE = "knc.web.v1.locale"
+        const val KEY_SITE_LOCALE = "sza-lang"
         const val KEY_UNREADABLE_COUNT = "knc.web.v1.unreadableBackups"
         const val KEY_UNREADABLE_PREFIX = "knc.web.v1.unreadable."
         const val KEY_LB_GUEST = "knc.web.v1.lbGuest"

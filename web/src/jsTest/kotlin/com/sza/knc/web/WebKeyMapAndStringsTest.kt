@@ -39,7 +39,13 @@ class WebKeyMapAndStringsTest {
 
         assertEquals("ru", WebStrings.supportedLocale("ru-RU"))
         assertEquals("uk", WebStrings.supportedLocale("uk_UA"))
+        assertEquals("uk", WebStrings.supportedLocale("ua"))
         assertEquals("en", WebStrings.supportedLocale("xx-UNKNOWN"))
+        assertEquals("ru", WebStrings.queryLocale("?lang=ru"))
+        assertEquals("uk", WebStrings.queryLocale("?foo=1&lang=ua"))
+        assertEquals("uk", WebStrings.queryLocale("?l=ua"))
+        assertEquals("ru", WebStrings.queryLocale("?l=uk&lang=ru"))
+        assertNull(WebStrings.queryLocale("?lang=unknown"))
         assertTrue(WebStrings("ar").isRightToLeft)
         assertTrue(WebStrings("ur").isRightToLeft)
         assertFalse(WebStrings("en").isRightToLeft)

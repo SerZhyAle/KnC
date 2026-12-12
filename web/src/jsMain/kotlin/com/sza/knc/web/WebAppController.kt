@@ -88,7 +88,12 @@ class WebAppController(
         leaderboardTracker = leaderboardTracker,
     )
     private var strings = WebStrings(
-        WebStrings.supportedLocale(store.loadLocaleOverride() ?: window.navigator.language),
+        WebStrings.supportedLocale(
+            WebStrings.queryLocale(window.location.search)
+                ?: store.loadLocaleOverride()
+                ?: store.loadSiteLocale()
+                ?: window.navigator.language,
+        ),
     )
 
     private val rootEl = document.getElementById("knc-root") as? HTMLElement
