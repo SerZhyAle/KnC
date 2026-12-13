@@ -53,6 +53,7 @@
 
 .prose-list{padding-inline-start:1.25rem;display:grid;gap:.45rem;margin:.6rem 0 1rem;color:var(--text-2)}
 .prose-list strong{color:var(--text)}
+.prose-list code{overflow-wrap:anywhere}
 
 .breadcrumbs{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;font-size:.86rem;color:var(--muted);margin-bottom:.9rem}
 .breadcrumbs a{color:var(--text-2)}
