@@ -110,6 +110,10 @@ button:disabled {
     cursor: default;
 }
 
+.knc-dialog a {
+    color: var(--knc-accent);
+}
+
 button:focus-visible,
 select:focus-visible,
 canvas:focus-visible,
