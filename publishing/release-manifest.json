@@ -2,9 +2,26 @@
   "schema": "1",
   "winget": false,
   "editions": {
-    "desktop": null,
+    "desktop": {
+      "version": "26.1213.0104",
+      "tag": "desktop-v26.1213.0104",
+      "date": "2026-12-13",
+      "assets": [
+        {
+          "name": "KnC-26.1213.0104-windows-x64.zip",
+          "url": "https://github.com/SerZhyAle/KnC/releases/download/desktop-v26.1213.0104/KnC-26.1213.0104-windows-x64.zip",
+          "sizeBytes": 73579122,
+          "sha256": "3644a3ff7dc79fa5469f137e9ea7c5e056d5cd54d96e4260a6d4a5e92aaa618d"
+        }
+      ]
+    },
     "android": null,
     "wear": null,
-    "web": null
+    "web": {
+      "version": "26.1213.0118",
+      "tag": "web-v26.1213.0118",
+      "date": "2026-12-13",
+      "assets": []
+    }
   }
 }

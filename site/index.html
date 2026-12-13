@@ -50,7 +50,7 @@
 </script>
   <link rel="stylesheet" href="/assets/sza-kit.css">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","description":"Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.","operatingSystem":"Android, Wear OS, Windows 10/11, Web","applicationCategory":"GameApplication","url":"https://knc.sza.od.ua/","inLanguage":"en","installUrl":"https://knc.sza.od.ua/play/","isAccessibleForFree":true,"license":"https://github.com/SerZhyAle/knc/blob/main/LICENSE","softwareHelp":{"@type":"CreativeWork","url":"https://knc.sza.od.ua/guide/"},"releaseNotes":"https://knc.sza.od.ua/whats-new/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua","sameAs":["https://github.com/SerZhyAle"]}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","@id":"https://knc.sza.od.ua/#app","name":"KnC: Kryvavitsa and the Monster","description":"Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.","operatingSystem":"Android, Wear OS, Windows 10/11, Web","applicationCategory":"GameApplication","url":"https://knc.sza.od.ua/","inLanguage":"en","installUrl":"https://knc.sza.od.ua/play/","isAccessibleForFree":true,"license":"https://github.com/SerZhyAle/knc/blob/main/LICENSE","softwareHelp":{"@type":"CreativeWork","url":"https://knc.sza.od.ua/guide/"},"releaseNotes":"https://knc.sza.od.ua/whats-new/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Serhii Zhyhunenko","url":"https://sza.od.ua","sameAs":["https://github.com/SerZhyAle"]},"downloadUrl":"https://github.com/SerZhyAle/knc/releases/latest"}</script>
 </head>
 <body>
 <div class="bg-blobs"><div class="blob blob-1"></div><div class="blob blob-2"></div><div class="blob blob-3"></div></div>
@@ -112,11 +112,17 @@
     <div class="channels">
       <a class="btn btn-primary" href="/play/"><span>Play in browser</span></a>
       <a class="btn btn-ghost" href="https://github.com/SerZhyAle/knc"><span>Source code</span></a>
+      <a class="btn" href="https://github.com/SerZhyAle/knc/releases/latest"><span>GitHub Releases</span></a>
+      <a class="btn btn-ghost" href="/install-trust/"><span>Windows SmartScreen guide</span></a>
     </div>
-    <p class="get-meta">Available editions: web app (/play/).</p>
+    <p class="get-version">Web edition: <strong>26.1213.0118 - 2026-12-13</strong></p>
+    <ul class="prose-list">
+      <li><a href="https://github.com/SerZhyAle/KnC/releases/download/desktop-v26.1213.0104/KnC-26.1213.0104-windows-x64.zip">Download KnC-26.1213.0104-windows-x64.zip 26.1213.0104</a> (70.2 MB) - 2026-12-13 - SHA-256 <code>3644a3ff7dc79fa5469f137e9ea7c5e056d5cd54d96e4260a6d4a5e92aaa618d</code></li>
+    </ul>
+    <p class="get-meta">Available editions: web app (/play/), Windows portable ZIP.</p>
     <h3>Quick start</h3>
     <ol class="quickstart">
-        <li>Open the browser edition at /play/ and start a run.</li>
+        <li>Open the browser edition at /play/ and start a run. Or download a package from the list above.</li>
         <li>Pick the growing square or fixed round board and select your visual mode and one of 13 UI languages.</li>
         <li>Move the Monster step by step with arrow keys, swipes, or tap, push gray walls, skip a turn to bait Shadows, and reach the green Exit.</li>
     </ol>
@@ -174,6 +180,10 @@
         <h3>What&#39;s new</h3>
         <p>Recent gameplay, localization, and packaging changes rendered from CHANGELOG.</p>
       </a>
+      <a class="card" href="/install-trust/">
+        <h3>Windows install trust</h3>
+        <p>Why SmartScreen appears on unsigned Windows builds, what to click, and what KnC never does.</p>
+      </a>
       <a class="card" href="/privacy/">
         <h3>Privacy &amp; permissions</h3>
         <p>Local storage inventory, zero telemetry proof, and 90-day diagnostic retention.</p>
@@ -221,6 +231,7 @@
       <a href="/guide/">How to play</a>
       <a href="/history/">History (1999-2026)</a>
       <a href="/whats-new/">What&#39;s new</a>
+      <a href="/install-trust/">Windows install trust</a>
       <a href="/privacy/">Privacy policy</a>
       <a href="/support/">Support</a>
     </nav>

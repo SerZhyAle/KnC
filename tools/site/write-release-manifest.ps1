@@ -54,7 +54,8 @@ function Invoke-GitHubJson([string]$Uri) {
 function Invoke-TextUrl([string]$Uri) {
     try {
         $resp = Invoke-WebRequest -Uri $Uri -Headers @{ 'User-Agent' = 'KnC-Site-Renderer/1' } -Method Get -TimeoutSec 20
-        return [string]$resp.Content
+        # GitHub serves a .sha256 asset as application/octet-stream, so the body arrives as bytes.
+        return $resp.Content -is [byte[]] ? [System.Text.Encoding]::UTF8.GetString($resp.Content) : [string]$resp.Content
     } catch {
         return ''
     }
@@ -69,7 +70,14 @@ $editions = [ordered]@{
 $wingetLive = $false
 
 if (-not $Offline) {
-    $releases = @(Invoke-GitHubJson "https://api.github.com/repos/$Repository/releases?per_page=100" |
+    # Invoke-RestMethod hands a JSON array on as one object; only a stored answer is walked item by item.
+    $answer = Invoke-GitHubJson "https://api.github.com/repos/$Repository/releases?per_page=100"
+    if ($null -eq $answer) {
+        # Writing "no releases" here would publish a site without its download buttons.
+        Write-Error "GitHub did not answer with the releases of $Repository; pass -Offline to write an empty manifest" -ErrorAction Continue
+        exit 1
+    }
+    $releases = @($answer |
         Where-Object { $_ -and -not $_.draft -and -not $_.prerelease })
 
     $patterns = [ordered]@{
