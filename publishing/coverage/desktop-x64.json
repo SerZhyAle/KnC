@@ -1,0 +1,11 @@
+{
+  "schema": "1",
+  "package": "desktop",
+  "flavor": "x64",
+  "version": "26.1213.0104",
+  "facts": {
+    "architectures": [
+      "x64"
+    ]
+  }
+}
