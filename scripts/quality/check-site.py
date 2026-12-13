@@ -31,6 +31,35 @@ EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 OWNER_HOSTS = {"sza.od.ua", "serzhyale.github.io", "eltr.od.ua", "knc.sza.od.ua"}
 LOCALES = ("en", "ru", "uk")
 GROUPS = ("landing", "guide", "history", "whats-new", "privacy", "support", "install-trust")
+# SITE-FAMILY-MAP 1.22 section 2 sibling rows (omitting KnC itself under section 2).
+EXPECTED_FAMILY_MAP: list[tuple[str, str, str | None]] = [
+    ("Fast Media Sorter & Organizer", "https://serzhyale.github.io/FastMediaSorter_mob_v2/", None),
+    (
+        "Fast Media Sorter & Sharing for Windows",
+        "https://serzhyale.github.io/FastMediaSorter_Lite/",
+        "https://serzhyale.github.io/FastMediaSorter_Lite/docs/help/en/",
+    ),
+    ("FastMediaSorter for Web", "https://serzhyale.github.io/FastMediaSorter_WEB/", None),
+    ("CyrFlip", "https://serzhyale.github.io/CyrFlip/", "https://serzhyale.github.io/CyrFlip/help/en/"),
+    (
+        "doc-html-translate",
+        "https://serzhyale.github.io/doc-html-translate/",
+        "https://serzhyale.github.io/doc-html-translate/help/en/",
+    ),
+    ("FileDO", "https://serzhyale.github.io/FileDO/", "https://serzhyale.github.io/FileDO/help/en/"),
+    ("STREAMS Player", "https://serzhyale.github.io/StreamsPlayer/", None),
+    (
+        "StreamsPlayer",
+        "https://serzhyale.github.io/StreamsPlayer_Android/",
+        "https://serzhyale.github.io/StreamsPlayer_Android/help/en/",
+    ),
+    ("OneClickRunner", "https://serzhyale.github.io/OneClickRunner/", None),
+    ("Universal Agent Kit", "https://serzhyale.github.io/universal-agent-kit/", None),
+    ("DeviceInfo", "https://serzhyale.github.io/DeviceInfo_Android/", "https://serzhyale.github.io/DeviceInfo_Android/help/en/"),
+    ("Tourist", "https://serzhyale.github.io/Tourist_Android/", None),
+    ("Filler", "https://serzhyale.github.io/Filler_Android/", None),
+    ("SZA (hub)", "https://sza.od.ua", None),
+]
 
 
 class PageInspector(HTMLParser):
@@ -213,6 +242,19 @@ def main() -> int:
     identities = json.loads((repo / "publishing" / "identities.json").read_text(encoding="utf-8"))
     site_data = json.loads((repo / "tools" / "site" / "site-data.json").read_text(encoding="utf-8"))
     origin = identities["web"]["origin"].rstrip("/")
+
+    # Check SITE-FAMILY-MAP 1.22 catalog rows (landing + helpIndex) and KnC self-omission
+    actual_family_map = [
+        (row.get("tool"), row.get("url"), row.get("helpIndex"))
+        for row in site_data.get("familyMap", [])
+    ]
+    if actual_family_map != EXPECTED_FAMILY_MAP:
+        failures.append(
+            f"tools/site/site-data.json familyMap does not match SITE-FAMILY-MAP 1.22 "
+            f"(expected {len(EXPECTED_FAMILY_MAP)} sibling rows with landing and helpIndex URLs, got {len(actual_family_map)})"
+        )
+    if any((row.get("url") or "").rstrip("/") == origin for row in site_data.get("familyMap", [])):
+        failures.append("tools/site/site-data.json familyMap must omit KnC itself under SITE-FAMILY-MAP section 2")
 
     # Check static root files
     cname_path = site / "CNAME"
@@ -423,9 +465,11 @@ def main() -> int:
         if not any(link.split("?", 1)[0] == "sza@ukr.net" for link in parser.mailto_links):
             failures.append(f"Missing sza@ukr.net contact link in site/{rel}")
         if gid == "landing":
-            expected_tools = [(row["tool"], row["url"]) for row in site_data["familyMap"]]
+            expected_tools = [(tool, url_item) for tool, url_item, _ in EXPECTED_FAMILY_MAP]
             if parser.tools_grid_links != expected_tools:
                 failures.append(f"SITE-FAMILY-MAP footer grid mismatch in site/{rel}")
+            if any(href.rstrip("/") == origin for _, href in parser.tools_grid_links):
+                failures.append(f"SITE-FAMILY-MAP footer grid must omit KnC itself in site/{rel}")
 
         # INSTALL-TRUST 1.2 check
         if gid == "install-trust":

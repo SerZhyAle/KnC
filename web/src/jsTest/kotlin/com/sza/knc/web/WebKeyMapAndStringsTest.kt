@@ -62,4 +62,30 @@ class WebKeyMapAndStringsTest {
         assertTrue(contrast.filledActors)
         assertTrue(contrast.steppedMove)
     }
+
+    @Test
+    fun gameLocaleChoiceReplacesLocaleQueriesAndKeepsOtherUrlParts() {
+        assertEquals(
+            "https://knc.sza.od.ua/play/?keep=a%20b&lang=de#board",
+            WebStrings.urlWithLocale("https://knc.sza.od.ua/play/?LANG=ru&keep=a%20b&l=ua#board", "de"),
+        )
+        assertEquals(
+            "https://knc.sza.od.ua/play/?lang=uk",
+            WebStrings.urlWithLocale("https://knc.sza.od.ua/play/", "ua"),
+        )
+    }
+
+    @Test
+    fun siteNavigationHasLabelsForEveryGameLocaleAndPathsForEverySiteLocale() {
+        val english = WebStrings("en").siteNavigation
+        for (locale in WebStrings.LOCALE_DISPLAY_NAMES.keys) {
+            val strings = WebStrings(locale)
+            val expectedPrefix = if (locale == "ru" || locale == "uk") "/$locale" else ""
+            assertEquals(expectedPrefix, strings.sitePathPrefix)
+            if (locale == "en") continue
+            assertTrue(strings.siteNavigation.label != english.label, locale)
+            assertTrue(strings.siteNavigation.home != english.home, locale)
+            assertTrue(strings.siteNavigation.privacy != english.privacy, locale)
+        }
+    }
 }

@@ -68,3 +68,7 @@
 .release-entry h2{font-size:1.15rem;margin-bottom:.5rem}
 .release-entry h3{font-size:.94rem;color:var(--acc-strong);margin:.8rem 0 .35rem}
 .release-entry ul{padding-inline-start:1.2rem;display:grid;gap:.35rem;color:var(--text-2);font-size:.94rem}
+
+.demo-figure{margin:0}
+.demo-video{width:100%;height:auto;display:block;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg-2)}
+.demo-caption{margin-top:.55rem;color:var(--text-2);font-size:.94rem}

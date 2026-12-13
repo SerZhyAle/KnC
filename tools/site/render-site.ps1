@@ -1,4 +1,4 @@
-#requires -Version 7.0
+﻿#requires -Version 7.0
 <#
 .SYNOPSIS
     Deterministic single-source static site renderer and byte-exact checker for KnC (https://knc.sza.od.ua).
@@ -22,7 +22,7 @@ $ErrorActionPreference = 'Stop'
 $repoRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $siteDir = Join-Path $repoRoot 'site'
 $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
-$expectedKitSha = 'b784a1b0237a86aa554757abd249b12dba62773704f4e14e061864e281c550da'
+$expectedKitSha = '40061d690214ab92a8350901739caaa8d101dfcd51b0105272ec73df45e7bd03'
 
 function Read-JsonUtf8([string]$RelPath) {
     $full = Join-Path $repoRoot ($RelPath -replace '/', '\')
@@ -152,6 +152,9 @@ $hasMsStore = @($channelsData.channels | Where-Object { $_ -and $_.channel -eq '
 $webRelease = $releases.editions['web']
 $liveChannels = @('web') + @($releaseRows | ForEach-Object { $_.edition } | Select-Object -Unique)
 if ($hasWinget) { $liveChannels += 'winget' }
+$platformNames = [ordered]@{ desktop = 'Windows'; web = 'Web'; android = 'Android'; wear = 'Wear OS' }
+$livePlatforms = @($platformNames.Keys | Where-Object { $liveChannels -contains $_ })
+$operatingSystems = ($livePlatforms | ForEach-Object { $platformNames[$_] }) -join ', '
 
 if ([string]$identities.web.origin -cne [string]$data.origin) {
     throw "Origin mismatch between identities.json ($($identities.web.origin)) and site-data.json ($($data.origin))"
@@ -291,6 +294,7 @@ $ctaHtml
 }
 
 function Build-Footer([string]$GroupId, [string]$Locale, [bool]$IncludeGrid) {
+    $hubHref = if ($Locale -eq 'en') { [string]$data.hubUrl } else { "$($data.hubUrl)/$Locale/" }
     $chrome = $data.chrome[$Locale]
     $linksHtml = (@($chrome.footerLinks | Where-Object { $hasDesktop -or ([string]$_.group -ne 'install-trust') } | ForEach-Object {
         $href = Get-GroupPath $groups ([string]$_.group) $Locale
@@ -329,8 +333,8 @@ $linksHtml
     </nav>
 $gridSection
     <div class="footer-bottom">
-      <span>&copy; 2026 $(Esc $chrome.footerAuthorPrefix) <a href="$($data.hubUrl)">$(Esc $chrome.footerAuthorName)</a></span>
-      <span><a href="$($data.hubUrl)">sza.od.ua</a> - <a href="$($data.issueTrackerUrl)">$(Esc $chrome.footerIssuesLabel)</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - $(Esc $chrome.footerContactLabel) <a href="mailto:$($data.contactEmail)?subject=KnC%20support">$($data.contactEmail)</a></span>
+      <span>&copy; 2026 $(Esc $chrome.footerAuthorPrefix) <a href="$hubHref">$(Esc $chrome.footerAuthorName)</a></span>
+      <span><a href="$hubHref">sza.od.ua</a> - <a href="$($data.issueTrackerUrl)">$(Esc $chrome.footerIssuesLabel)</a> - <a href="$($data.githubProfileUrl)">GitHub</a> - $(Esc $chrome.footerContactLabel) <a href="mailto:$($data.contactEmail)?subject=KnC%20support">$($data.contactEmail)</a></span>
     </div>
   </div>
 </footer>
@@ -456,6 +460,18 @@ $paras
     <div class="proof-grid">
 $proofCardsHtml
     </div>
+  </section>
+
+  <section class="section" aria-labelledby="demo-title">
+    <div class="section-head">
+      <h2 id="demo-title">$(Esc $P.demoTitle)</h2>
+    </div>
+    <figure class="demo-figure">
+      <video class="demo-video" controls muted loop playsinline preload="metadata" poster="/assets/demo-poster.png" aria-label="$(Esc $P.demoAriaLabel)">
+        <source src="/assets/demo.mp4" type="video/mp4">
+      </video>
+      <figcaption class="demo-caption">$(Esc $P.demoCaption)</figcaption>
+    </figure>
   </section>
 
   <section class="get" id="get" aria-labelledby="get-title">
@@ -679,8 +695,9 @@ function Build-PrivacyBody([string]$Locale, [hashtable]$P) {
     $b3 = (@($P.sec3Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     $b4 = (@($P.sec4Bullets | ForEach-Object { "      <li>$(Esc $_)</li>" }) -join "`n")
     $th = (@($P.tableHeaders | ForEach-Object { "<th>$(Esc $_)</th>" }) -join '')
+    $storeNote = if ($hasMsStore) { " $($P.msStoreStorageNote)" } else { '' }
     $trs = (@($P.tableRows | ForEach-Object {
-        $tds = (@($_ | ForEach-Object { "<td>$(Esc $_)</td>" }) -join '')
+        $tds = (@($_ | ForEach-Object { "<td>$(Esc $_.Replace('{msStore}', $storeNote))</td>" }) -join '')
         "        <tr>$tds</tr>"
     }) -join "`n")
 
@@ -854,13 +871,18 @@ function Render-AllTo([string]$OutDir) {
             $canonical = "$origin$routePath"
 
             if ($gid -eq 'landing') {
+                $localizedPlatforms = ($livePlatforms | ForEach-Object {
+                    if ($_ -eq 'web') { $pageData.webPlatformName } else { $platformNames[$_] }
+                }) -join ', '
+                $pageData.description = $pageData.description.Replace('{platforms}', $localizedPlatforms)
+                $pageData.kicker = $pageData.kicker.Replace('{platforms}', $localizedPlatforms)
                 $ldObj = [ordered]@{
                     '@context' = 'https://schema.org'
                     '@type' = 'SoftwareApplication'
                     '@id' = "$origin/#app"
                     name = [string]$data.publicName
                     description = [string]$pageData.description
-                    operatingSystem = 'Android, Wear OS, Windows 10/11, Web'
+                    operatingSystem = $operatingSystems
                     applicationCategory = 'GameApplication'
                     url = $canonical
                     inLanguage = $loc

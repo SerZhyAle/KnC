@@ -17,12 +17,19 @@ Run the intake script on a received archive before reading any extracted files:
 pwsh -NoProfile -File scripts/support/ingest-diagnostic-bundle.ps1 -BundlePath temp\received\KnC-logs.zip
 ```
 
+For portable bundles from sibling products conforming to `DIAGNOSTIC-REPORT` 0.16 section 8 A/B, pass `-Profile shared`:
+
+```powershell
+pwsh -NoProfile -File scripts/support/ingest-diagnostic-bundle.ps1 -BundlePath temp\received\Product-logs.zip -Profile shared
+```
+
 What the intake check enforces:
 
-1. Rejects archives over the size cap (`10 MB`), entry count cap (`64`), or unpacked size cap (`32 MB`), and rejects any ZipSlip path-traversal entry (`..`, leading slash, or drive colon).
-2. Validates `environment.txt` (`schema_version=1`, version, edition, rules/content versions) and `diagnostic-envelope.json` (`schemaVersion: 1`).
-3. Scans all extracted entries for unredacted credentials, private keys, or personal profile paths (`C:\Users\..`, `/Users/..`, `/home/..`, `/data/user/0/..`) and exits non-zero if any leak is present.
-4. Prints `[Diag]` compaction, truncation, or omission markers (`oversized_untrusted`, `archive_cap`, `PATH REDACTION TIMEOUT`).
+1. Rejects archives over the size cap (`10 MB`), entry count cap (`64`), or unpacked size cap (`32 MB`), and rejects any ZipSlip path-traversal entry (`..`, leading slash, or drive colon) in both profiles.
+2. In the default `knc` profile, requires both `environment.txt` (`schema_version=1`, `app_version`, `app_edition`, `rules_version`, `content_version`) and `diagnostic-envelope.json` (`schemaVersion: 1`).
+3. In the `shared` profile, accepts `environment.txt` (`schema_version` optional, absent defaults to `1`, non-empty `app_version`, unknown per-product metrics ignored) or `environment.json`, and treats `diagnostic-envelope.json` as optional (strictly validated as integer `schemaVersion: 1` when present).
+4. Scans all extracted entries for unredacted credentials, private keys, or personal profile paths (`C:\Users\..`, `/Users/..`, `/home/..`, `/data/user/0/..`) and exits non-zero if any leak is present in either profile.
+5. Prints `[Diag]` compaction, truncation, or omission markers (`oversized_untrusted`, `archive_cap`, `PATH REDACTION TIMEOUT`).
 
 ## 3. Triage and ticket filing
 

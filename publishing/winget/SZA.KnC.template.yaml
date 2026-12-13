@@ -20,9 +20,9 @@ Installers:
     InstallerType: zip
     NestedInstallerType: portable
     NestedInstallerFiles:
-      - RelativeFilePath: KnC\KnC.exe
+      - RelativeFilePath: KnC.exe
         PortableCommandAlias: knc
-    InstallerUrl: https://github.com/SerZhyAle/knc/releases/download/desktop-v__VERSION__/KnC-__VERSION__-windows-x64.zip
+    InstallerUrl: https://github.com/SerZhyAle/KnC/releases/download/desktop-v__VERSION__/KnC-__VERSION__-windows-x64.zip
     InstallerSha256: __SHA256__
 ManifestType: singleton
 ManifestVersion: 1.6.0

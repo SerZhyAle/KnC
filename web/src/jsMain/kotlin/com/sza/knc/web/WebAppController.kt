@@ -98,6 +98,10 @@ class WebAppController(
 
     private val rootEl = document.getElementById("knc-root") as? HTMLElement
     private val titleEl = document.getElementById("knc-title")
+    private val siteLinks = document.getElementById("knc-site-links")
+    private val siteHome = document.getElementById("knc-site-home") as? HTMLAnchorElement
+    private val siteGuide = document.getElementById("knc-site-guide") as? HTMLAnchorElement
+    private val sitePrivacy = document.getElementById("knc-site-privacy") as? HTMLAnchorElement
     private val boardLabelEl = document.getElementById("knc-board-label")
     private val boardSelect = document.getElementById("knc-board-select") as? HTMLSelectElement
     private val modeLabelEl = document.getElementById("knc-mode-label")
@@ -265,6 +269,8 @@ class WebAppController(
             val nextLocale = WebStrings.supportedLocale(langSelect.value)
             strings = WebStrings(nextLocale)
             store.saveLocaleOverride(nextLocale)
+            val localeUrl = WebStrings.urlWithLocale(window.location.href, nextLocale)
+            window.history.replaceState(window.history.state, "", localeUrl)
             refreshAll()
         })
 
@@ -599,8 +605,10 @@ class WebAppController(
         rootEl?.setAttribute("dir", if (strings.isRightToLeft) "rtl" else "ltr")
 
         val gameTitle = strings.content("game_title")
-        document.title = gameTitle
-        titleEl?.textContent = gameTitle
+        val brandedTitle = "KnC: $gameTitle"
+        document.title = brandedTitle
+        titleEl?.textContent = brandedTitle
+        refreshSiteLinks()
         helpDialog.querySelector(".knc-help-heading img")?.setAttribute("alt", gameTitle)
 
         boardLabelEl?.textContent = strings["board_label"]
@@ -713,6 +721,24 @@ class WebAppController(
         renderer.render(state)
     }
 
+    private fun refreshSiteLinks() {
+        val prefix = strings.sitePathPrefix
+        val labels = strings.siteNavigation
+        siteLinks?.setAttribute("aria-label", labels.label)
+        siteHome?.apply {
+            href = "$prefix/"
+            textContent = labels.home
+        }
+        siteGuide?.apply {
+            href = "$prefix/guide/"
+            textContent = strings.content("game_help_title")
+        }
+        sitePrivacy?.apply {
+            href = "$prefix/privacy/"
+            textContent = labels.privacy
+        }
+    }
+
     private fun refreshAboutContent() {
         aboutTitle?.textContent = strings["about_title"]
         aboutAppName?.textContent = strings.content("game_title")
@@ -742,11 +768,11 @@ class WebAppController(
         aboutSupportContact?.textContent = strings.format("about_support_contact", SupportConfig.SUPPORT_EMAIL)
         aboutSupportResponse?.textContent = strings["about_support_response"]
         aboutSupportRetention?.textContent = strings["about_support_retention"]
-        aboutPrivacyLink?.textContent = strings["about_privacy_link"]
+        aboutPrivacyLink?.textContent = strings.siteNavigation.privacy
         aboutIssuesLink?.textContent = strings["about_issues_link"]
         if (WebBuildInfo.PUBLIC_SURFACES_LIVE) {
             aboutLiveLinks?.hidden = false
-            aboutPrivacyLink?.href = SupportConfig.PRIVACY_POLICY_URL
+            aboutPrivacyLink?.href = "${SupportConfig.WEB_ORIGIN}${strings.sitePathPrefix}/privacy/"
             aboutIssuesLink?.href = SupportConfig.ISSUE_TRACKER_URL
         } else {
             aboutLiveLinks?.hidden = true

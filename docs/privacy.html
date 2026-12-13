@@ -35,7 +35,7 @@
         <tbody>
             <tr><td>Android (<code>com.sza.knc</code>)</td><td>App-private DataStore for saved game state; temporary app-cache ZIP only when you export diagnostics.</td><td>No runtime permissions; <code>android:allowBackup="false"</code>; no background network access.</td></tr>
             <tr><td>Wear OS (<code>com.sza.knc</code>)</td><td>App-private DataStore for saved game state; optional watch tile guarded by system <code>BIND_TILE_PROVIDER</code>.</td><td>Standalone watch app; <code>android:allowBackup="false"</code>; no background network access.</td></tr>
-            <tr><td>Windows Desktop (<code>SZA.KnC</code>)</td><td>Local profile file under <code>%APPDATA%\KnC\</code>. The Microsoft Store MSIX declares <code>runFullTrust</code> only to run the self-contained JVM desktop runtime and read/write that local save file.</td><td>No network sockets, no keylogging, no telemetry.</td></tr>
+            <tr><td>Windows Desktop (<code>SZA.KnC</code>)</td><td>Local profile file under <code>%APPDATA%\KnC\</code>. The MSIX packaging configuration declares <code>runFullTrust</code> to launch the bundled JVM and access that save file.</td><td>No network sockets, no keylogging, no telemetry.</td></tr>
             <tr><td>Web (<code>https://knc.sza.od.ua/play/</code>)</td><td>Browser local storage for game state and in-memory diagnostic ZIP generation on user request.</td><td>Static files served over HTTPS via GitHub Pages (which may log standard HTTP requests under GitHub's own policy). KnC loads zero third-party analytics or ad scripts.</td></tr>
         </tbody>
     </table>

@@ -1,4 +1,4 @@
-Source: sza-kit.css (PAGE-STYLE 3.14)
-Bytes: 31992
-SHA-256: b784a1b0237a86aa554757abd249b12dba62773704f4e14e061864e281c550da
+Source: sza-kit.css (PAGE-STYLE 3.16)
+Bytes: 32139
+SHA-256: 40061d690214ab92a8350901739caaa8d101dfcd51b0105272ec73df45e7bd03
 Copied byte-for-byte without modification; marked -text in .gitattributes.

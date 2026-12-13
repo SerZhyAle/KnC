@@ -89,7 +89,7 @@
         <tbody>
         <tr><td>Android (com.sza.knc)</td><td>App-private DataStore for saved game state; temporary app-cache ZIP only when you export diagnostics.</td><td>No runtime permissions; android:allowBackup=&quot;false&quot;; no background network access.</td></tr>
         <tr><td>Wear OS (com.sza.knc)</td><td>App-private DataStore for saved game state; optional watch tile guarded by system BIND_TILE_PROVIDER.</td><td>Standalone watch app; android:allowBackup=&quot;false&quot;; no background network access.</td></tr>
-        <tr><td>Windows Desktop (SZA.KnC)</td><td>Local profile file under %APPDATA%\KnC\. Microsoft Store MSIX declares runFullTrust only to run the self-contained JVM desktop runtime and read/write that save file.</td><td>No network sockets, no keylogging, no telemetry.</td></tr>
+        <tr><td>Windows Desktop (SZA.KnC)</td><td>Local profile file under %APPDATA%\KnC\.</td><td>No network sockets, no keylogging, no telemetry.</td></tr>
         <tr><td>Web (/play/) and Site</td><td>Browser localStorage for game state and language (knc.web.v1.locale), site theme/language choice (sza-theme, sza-lang), and in-memory diagnostic ZIP generation on request.</td><td>Static pages served over HTTPS via GitHub Pages and fonts loaded from fonts.googleapis.com / fonts.gstatic.com. Zero analytics or ad scripts.</td></tr>
         </tbody>
       </table>

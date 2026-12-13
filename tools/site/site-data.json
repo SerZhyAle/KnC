@@ -38,6 +38,7 @@
     {
       "tool": "Fast Media Sorter & Sharing for Windows",
       "url": "https://serzhyale.github.io/FastMediaSorter_Lite/",
+      "helpIndex": "https://serzhyale.github.io/FastMediaSorter_Lite/docs/help/en/",
       "type": {
         "en": "Windows media and file manager",
         "ru": "Медиа- и файловый менеджер для Windows",
@@ -56,6 +57,7 @@
     {
       "tool": "CyrFlip",
       "url": "https://serzhyale.github.io/CyrFlip/",
+      "helpIndex": "https://serzhyale.github.io/CyrFlip/help/en/",
       "type": {
         "en": "Windows layout fixer",
         "ru": "Исправление раскладки Windows",
@@ -65,6 +67,7 @@
     {
       "tool": "doc-html-translate",
       "url": "https://serzhyale.github.io/doc-html-translate/",
+      "helpIndex": "https://serzhyale.github.io/doc-html-translate/help/en/",
       "type": {
         "en": "Windows ebook converter",
         "ru": "Конвертер и переводчик книг для Windows",
@@ -74,6 +77,7 @@
     {
       "tool": "FileDO",
       "url": "https://serzhyale.github.io/FileDO/",
+      "helpIndex": "https://serzhyale.github.io/FileDO/help/en/",
       "type": {
         "en": "Windows storage CLI",
         "ru": "Консольная утилита проверки накопителей",
@@ -87,6 +91,16 @@
         "en": "Windows stream player",
         "ru": "Плеер потокового видео для Windows",
         "uk": "Програвач потокового відео для Windows"
+      }
+    },
+    {
+      "tool": "StreamsPlayer",
+      "url": "https://serzhyale.github.io/StreamsPlayer_Android/",
+      "helpIndex": "https://serzhyale.github.io/StreamsPlayer_Android/help/en/",
+      "type": {
+        "en": "Android and Wear OS stream player",
+        "ru": "Плеер потокового видео для Android и Wear OS",
+        "uk": "Програвач потокового відео для Android та Wear OS"
       }
     },
     {
@@ -110,6 +124,7 @@
     {
       "tool": "DeviceInfo",
       "url": "https://serzhyale.github.io/DeviceInfo_Android/",
+      "helpIndex": "https://serzhyale.github.io/DeviceInfo_Android/help/en/",
       "type": {
         "en": "Android and Wear OS device information",
         "ru": "Сведения об устройстве Android и Wear OS",
@@ -255,12 +270,16 @@
     "landing": {
       "en": {
         "title": "KnC: Kryvavitsa and the Monster - browser survival puzzle",
-        "description": "Turn-based survival puzzle game preserved from the 1999 DOS original for Android, Wear OS, Windows, and web browsers with zero telemetry.",
-        "kicker": "Turn-based survival puzzle - Android, Wear OS, Windows, Web",
+        "description": "Outmaneuver Kryvavitsa in a turn-based survival puzzle preserved from the 1999 DOS original. Available on {platforms}.",
+        "kicker": "Turn-based survival puzzle - {platforms}",
+        "webPlatformName": "web browsers",
         "h1": "Outmaneuver Kryvavitsa and reach the Exit.",
         "lead": "Fast turn-based survival puzzle game kept from the DOS original of 13 February 1999.",
         "heroFreeNote": "Free, no ads, no account.",
-        "whatfor": "You control the Monster on a growing square grid or a fixed round watch board, predict shuffled Shadows, and survive Kryvavitsa across four native and browser editions.",
+        "whatfor": "Guide the Monster across a growing square grid or a fixed round board, predict the Shadows' next moves, and outmaneuver Kryvavitsa.",
+        "demoTitle": "Gameplay clip",
+        "demoCaption": "Silent 16-second capture from the Windows release (Classic mode, growing square board).",
+        "demoAriaLabel": "Silent gameplay clip of KnC: Kryvavitsa and the Monster",
         "proofTitle": "Core scenarios",
         "proofCards": [
           {
@@ -270,8 +289,8 @@
           },
           {
             "kicker": "Round fixed board",
-            "title": "Play tactical runs tuned for circular screens",
-            "text": "Designed for standalone Wear OS watches and equally playable on phone, tablet, TV, desktop, and web."
+            "title": "Play tactical runs on a compact board",
+            "text": "The round board stays the same size as you advance."
           },
           {
             "kicker": "Three visual modes",
@@ -299,30 +318,30 @@
         "quickstartTitle": "Quick start",
         "quickstart": [
           "Open the browser edition at /play/ and start a run.",
-          "Pick the growing square or fixed round board and select your visual mode and one of 13 UI languages.",
+          "Pick the growing square or fixed round board, a visual mode, and a language.",
           "Move the Monster step by step with arrow keys, swipes, or tap, push gray walls, skip a turn to bait Shadows, and reach the green Exit."
         ],
         "quickstartDownload": "Or download a package from the list above.",
         "featuresTitle": "Built on one shared core",
         "features": [
           {
-            "title": "Shared rules across four editions",
+            "title": "Shared game rules",
             "bullets": [
-              "One Kotlin Multiplatform game engine drives Android, Wear OS, Windows desktop, and browser clients.",
+              "Both boards follow the same rules in Windows and the browser.",
               "Saved games record rules and content versions so runs resume cleanly."
             ]
           },
           {
-            "title": "Controls for every device",
+            "title": "Keyboard and pointer controls",
             "bullets": [
-              "Desktop and web support keyboard arrows, WASD, tap, mouse click, and F1 help.",
-              "Android TV uses D-pad navigation, while Wear OS supports board swipes, Skip turn, and native Back."
+              "Move with the arrow keys or WASD, and press F1 for help.",
+              "Click a cell on Windows, or tap the board or use the on-screen arrows in the browser."
             ]
           },
           {
-            "title": "13 UI languages and zero telemetry",
+            "title": "Game languages and privacy",
             "bullets": [
-              "Interface strings ship in 13 languages with localized built-in rules and piece legends.",
+              "Game text, rules and piece legends come in 13 languages. Windows and browser controls and dialogs are fully translated in English, Russian and Ukrainian. Some use English in the other ten languages.",
               "Offline local persistence only: zero analytics, zero ads, and optional redacted diagnostic export."
             ]
           }
@@ -381,12 +400,16 @@
       },
       "ru": {
         "title": "KnC: Крывавица и Чудовище - головоломка для браузера",
-        "description": "Пошаговая головоломка на выживание из оригинала DOS 1999 года для Android, Wear OS, Windows и браузера без телеметрии.",
-        "kicker": "Пошаговая головоломка на выживание - Android, Wear OS, Windows, Web",
+        "description": "Перехитрите Крывавицу в пошаговой головоломке на выживание из DOS-оригинала 1999 года. Доступные платформы - {platforms}.",
+        "kicker": "Пошаговая головоломка на выживание - {platforms}",
+        "webPlatformName": "браузер",
         "h1": "Перехитрите Крывавицу и выведите Чудовище к Выходу.",
         "lead": "Быстрая пошаговая головоломка на выживание, сохранённая из оригинала для DOS от 13 февраля 1999 года.",
         "heroFreeNote": "Бесплатно, без рекламы и учётной записи.",
-        "whatfor": "Вы управляете Чудовищем на растущем квадратном поле или фиксированном круглом поле для часов, просчитываете ходы перемешанных Теней и обходите Крывавицу на четырёх платформах.",
+        "whatfor": "Ведите Чудовище по растущему квадратному или фиксированному круглому полю, предугадывайте ходы Теней и обходите Крывавицу.",
+        "demoTitle": "Фрагмент партии",
+        "demoCaption": "Короткая немая запись партии из версии для Windows (оформление «Классика», растущее квадратное поле).",
+        "demoAriaLabel": "Немая запись игрового процесса KnC: Крывавица и Чудовище",
         "proofTitle": "Основные режимы игры",
         "proofCards": [
           {
@@ -396,8 +419,8 @@
           },
           {
             "kicker": "Круглое фиксированное поле",
-            "title": "Тактические партии для круглого экрана часов",
-            "text": "Создано для автономных часов Wear OS и полностью доступно на телефоне, планшете, ТВ, Windows и в браузере."
+            "title": "Тактические партии на компактном поле",
+            "text": "Размер круглого поля сохраняется при переходе на следующий уровень."
           },
           {
             "kicker": "Три режима оформления",
@@ -425,30 +448,30 @@
         "quickstartTitle": "Быстрый старт",
         "quickstart": [
           "Откройте веб-версию по ссылке /play/ и начните партию.",
-          "Выберите тип поля (квадратное растущее или круглое фиксированное), визуальный режим и один из 13 языков интерфейса.",
+          "Выберите растущее квадратное или фиксированное круглое поле, режим оформления и язык.",
           "Перемещайте Чудовище стрелками, клавишами WASD, нажатиями или свайпами, двигайте серые стены, пропускайте ход, чтобы отвести Тени, и добирайтесь до зелёного Выхода."
         ],
         "quickstartDownload": "Или скачайте пакет из списка выше.",
         "featuresTitle": "Единое ядро на всех платформах",
         "features": [
           {
-            "title": "Одинаковые правила на четырёх платформах",
+            "title": "Общие правила игры",
             "bullets": [
-              "Общее ядро на Kotlin Multiplatform работает в клиентах для Android, Wear OS, Windows и веб-браузера.",
+              "На обоих полях действуют одинаковые правила в Windows и в браузере.",
               "Сохранения фиксируют версию правил и контента для точного продолжения партии."
             ]
           },
           {
-            "title": "Удобное управление на любом экране",
+            "title": "Управление клавиатурой, мышью и касанием",
             "bullets": [
-              "На Windows и в браузере работают стрелки, WASD, мышь, касания и справка по клавише F1.",
-              "На Android TV поддерживается крестовина пульта, а на Wear OS - свайпы, пропуск хода и системный возврат."
+              "Двигайтесь стрелками или WASD и открывайте справку клавишей F1.",
+              "В Windows щёлкайте по клеткам, а в браузере касайтесь поля или нажимайте экранные стрелки."
             ]
           },
           {
-            "title": "13 языков интерфейса и приватность",
+            "title": "Языки игры и приватность",
             "bullets": [
-              "Игровой интерфейс, правила и легенда фигур переведены на 13 языков.",
+              "Текст игры, правила и легенда фигур доступны на 13 языках. При выборе языка, кроме русского, украинского и английского, часть кнопок и окон в Windows и браузере остаётся на английском.",
               "Полностью офлайн-работа: никакой телеметрии, рекламы или слежки, только локальное сохранение и обезличенный экспорт диагностики по запросу."
             ]
           }
@@ -507,12 +530,16 @@
       },
       "uk": {
         "title": "KnC: Кривавиця і Чудовисько - головоломка для браузера",
-        "description": "Покрокова головоломка на виживання з оригіналу DOS 1999 року для Android, Wear OS, Windows і браузера без телеметрії.",
-        "kicker": "Покрокова головоломка на виживання - Android, Wear OS, Windows, Web",
+        "description": "Перехитріть Кривавицю в покроковій головоломці на виживання з оригіналу для DOS 1999 року. Доступні платформи - {platforms}.",
+        "kicker": "Покрокова головоломка на виживання - {platforms}",
+        "webPlatformName": "браузер",
         "h1": "Оминіть Кривавицю і виведіть Чудовисько до Виходу.",
         "lead": "Швидка покрокова головоломка на виживання, збережена з оригіналу для DOS від 13 лютого 1999 року.",
         "heroFreeNote": "Безкоштовно, без реклами та облікового запису.",
-        "whatfor": "Ви керуєте Чудовиськом на квадратному полі, що зростає, або на фіксованому круглому полі для годинника, передбачаєте рух перемішаних Тіней і уникаєте Кривавиці на чотирьох платформах.",
+        "whatfor": "Ведіть Чудовисько квадратним полем, що зростає, або фіксованим круглим полем, передбачайте ходи Тіней та оминайте Кривавицю.",
+        "demoTitle": "Фрагмент партії",
+        "demoCaption": "Короткий німий запис партії з версії для Windows (оформлення «Класика», зростаюче квадратне поле).",
+        "demoAriaLabel": "Німий запис ігрового процесу KnC: Кривавиця і Чудовисько",
         "proofTitle": "Основні сценарії гри",
         "proofCards": [
           {
@@ -522,8 +549,8 @@
           },
           {
             "kicker": "Фіксоване кругле поле",
-            "title": "Тактичні партії для круглого екрана годинника",
-            "text": "Створено для автономних годинників Wear OS і доступно на телефоні, планшеті, ТБ, Windows і у браузері."
+            "title": "Тактичні партії на компактному полі",
+            "text": "Розмір круглого поля зберігається під час переходу на наступний рівень."
           },
           {
             "kicker": "Три режими оформлення",
@@ -551,30 +578,30 @@
         "quickstartTitle": "Швидкий старт",
         "quickstart": [
           "Відкрийте вебверсію за адресою /play/ і почніть партію.",
-          "Оберіть тип поля (зростаюче квадратне або фіксоване кругле), режим оформлення й одну з 13 мов інтерфейсу.",
+          "Оберіть квадратне поле, що зростає, або фіксоване кругле поле, режим оформлення й мову.",
           "Пересувайте Чудовисько стрілками, клавішами WASD, дотиками чи свайпами, штовхайте сірі стіни, пропускайте хід, щоб відвести Тіні, і діставайтеся зеленого Виходу."
         ],
         "quickstartDownload": "Або завантажте пакет зі списку вище.",
         "featuresTitle": "Спільне ядро для всіх платформ",
         "features": [
           {
-            "title": "Єдині правила на чотирьох платформах",
+            "title": "Спільні правила гри",
             "bullets": [
-              "Спільне ядро Kotlin Multiplatform працює в застосунках для Android, Wear OS, Windows та браузера.",
+              "На обох полях діють однакові правила у Windows і браузері.",
               "Збереження фіксують версію правил і контенту для точного відновлення партії."
             ]
           },
           {
-            "title": "Зручне керування на кожному пристрої",
+            "title": "Керування клавіатурою, мишею й дотиком",
             "bullets": [
-              "На Windows і в браузері працюють стрілки, WASD, миша, дотики та довідка за клавішею F1.",
-              "На Android TV підтримується навігація пультом, а на Wear OS - свайпи, пропуск ходу й системне повернення."
+              "Рухайтеся стрілками або WASD та відкривайте довідку клавішею F1.",
+              "У Windows клацайте клітинки, а в браузері торкайтеся поля або натискайте екранні стрілки."
             ]
           },
           {
-            "title": "13 мов інтерфейсу та приватність",
+            "title": "Мови гри та приватність",
             "bullets": [
-              "Інтерфейс, правила й легенда фігур перекладені 13 мовами.",
+              "Текст гри, правила й легенда фігур доступні 13 мовами. Якщо вибрати мову, крім української, англійської й російської, частина кнопок і вікон у Windows і браузері залишиться англійською.",
               "Лише локальна робота офлайн: жодної телеметрії чи реклами, лише локальне збереження й знелікований експорт діагностики за запитом."
             ]
           }
@@ -679,8 +706,8 @@
             "bullets": [
               "Android (phone, tablet, TV): tap directional pads or swipe on the board, use D-pad on TV, open Help with F1 or the Help button in the game, About, either picker or the diagnostic bundle dialog.",
               "Wear OS: swipe on the board to move, tap Skip turn on the right to pass, press and hold the board for the menu, tap Back or swipe right from the left edge to exit, and open Rules from the game menu, either picker or About.",
-              "Windows desktop: move with arrow keys, WASD, or a mouse click. Press Space to skip a turn. In the game, Settings or the diagnostic bundle dialog, press F1 or click the Help button.",
-              "Web browser (/play/): move with arrow keys, WASD, a tap, or the on-screen pad. Press F1 or click the Help button in the game, About, or the diagnostic bundle dialog.",
+              "On Windows, move with the arrow keys, WASD, the number pad (8, 2, 4, 6), or a mouse click. Skip a turn with Space or number pad 5. Press Enter or number pad Enter to continue after a win or capture. R or Ctrl+R restarts the level, Ctrl+N starts a new game, and Ctrl+, opens Settings. Ctrl+1, Ctrl+2 and Ctrl+3 select Classic, Kryvavitsa and Contrast. In the game, Settings or the diagnostic bundle dialog, press F1 or click Help.",
+              "In the browser, move with the arrow keys, WASD, the number pad (8, 2, 4, 6), a tap, or the on-screen pad. Skip a turn with Space or number pad 5. Press Enter or number pad Enter to continue after a win or capture. R restarts the level and N starts a new game. The 1, 2 and 3 keys select Classic, Kryvavitsa and Contrast. Press F1 or ? for Help, or use the Help button in the game, About or the diagnostic bundle dialog.",
               "On Android, Windows and the web, choose a numbered marker to see what the control does."
             ]
           }
@@ -732,8 +759,8 @@
             "bullets": [
               "Android (телефон, планшет, ТВ): нажимайте стрелки или проводите по полю, на ТВ используйте крестовину пульта; открывайте справку кнопкой или клавишей F1 в игре, на экране «О программе», в окнах выбора и при просмотре диагностического архива.",
               "Wear OS: проведите по полю для хода, нажмите «Пропустить ход» справа, удерживайте поле для открытия меню. Открывайте «Правила» в меню игры, в списках выбора или на экране «О программе»; выход - кнопка «Назад» слева или свайп от левого края.",
-              "Windows: двигайтесь стрелками, WASD или щелчком мыши. Нажмите пробел, чтобы пропустить ход. В игре, настройках или при просмотре диагностического архива нажмите F1 или кнопку справки.",
-              "Браузер (/play/): двигайтесь стрелками, WASD, касанием или экранной крестовиной. В игре, в окне «О программе» или при просмотре диагностического архива нажмите F1 или кнопку справки.",
+              "В Windows двигайтесь стрелками, WASD, клавишами 8, 2, 4, 6 на цифровом блоке или щелчком мыши. Пробел или 5 на цифровом блоке пропускает ход. Enter на основном или цифровом блоке продолжает игру после победы или поимки. R или Ctrl+R перезапускает уровень, Ctrl+N начинает новую игру, а Ctrl+, открывает настройки. Ctrl+1, Ctrl+2 и Ctrl+3 выбирают режимы «Классика», «Крывавица» и «На контрасте». Нажмите F1 или кнопку справки в игре, настройках или окне диагностики.",
+              "В браузере двигайтесь стрелками, WASD, клавишами 8, 2, 4, 6 на цифровом блоке, касанием или экранной крестовиной. Пробел или 5 на цифровом блоке пропускает ход. Enter на основном или цифровом блоке продолжает игру после победы или поимки. R перезапускает уровень, N начинает новую игру. Клавиши 1, 2 и 3 выбирают режимы «Классика», «Крывавица» и «На контрасте». Нажмите F1 или ? для справки либо воспользуйтесь кнопкой справки в игре, окне «О программе» или окне диагностики.",
               "На Android, в Windows и в браузере выберите пронумерованную метку, чтобы узнать назначение элемента."
             ]
           }
@@ -785,8 +812,8 @@
             "bullets": [
               "Android (телефон, планшет, ТБ): натискайте напрямки або проводьте по полю, на ТБ використовуйте хрестовину пульта; відкривайте довідку кнопкою або клавішею F1 у грі, на екрані «Про програму», у вікнах вибору та під час перегляду діагностичного архіву.",
               "Wear OS: проведіть по полю для ходу, натисніть «Пропустити хід» праворуч, утримуйте поле для меню. Відкривайте «Правила» в меню гри, у списках вибору або на екрані «Про програму»; вихід - кнопка «Назад» ліворуч або свайп від лівого краю.",
-              "Windows: рухайтеся стрілками, WASD або клацанням миші. Натисніть пробіл, щоб пропустити хід. У грі, налаштуваннях або під час перегляду діагностичного архіву натисніть F1 чи кнопку довідки.",
-              "Браузер (/play/): рухайтеся стрілками, WASD, дотиком або екранною хрестовиною. У грі, у вікні «Про програму» або під час перегляду діагностичного архіву натисніть F1 чи кнопку довідки.",
+              "У Windows рухайтеся стрілками, WASD, клавішами 8, 2, 4, 6 на цифровому блоці або клацанням миші. Пробіл чи 5 на цифровому блоці пропускає хід. Enter на основному або цифровому блоці продовжує гру після перемоги чи впіймання. R або Ctrl+R перезапускає рівень, Ctrl+N починає нову гру, а Ctrl+, відкриває налаштування. Ctrl+1, Ctrl+2 і Ctrl+3 вибирають режими «Класика», «Кривавиця» та «На контрасті». Натисніть F1 або кнопку довідки у грі, налаштуваннях чи вікні діагностики.",
+              "У браузері рухайтеся стрілками, WASD, клавішами 8, 2, 4, 6 на цифровому блоці, дотиком або екранною хрестовиною. Пробіл чи 5 на цифровому блоці пропускає хід. Enter на основному або цифровому блоці продовжує гру після перемоги чи впіймання. R перезапускає рівень, N починає нову гру. Клавіші 1, 2 і 3 вибирають режими «Класика», «Кривавиця» та «На контрасті». Натисніть F1 або ? для довідки чи скористайтеся кнопкою довідки у грі, вікні «Про програму» або вікні діагностики.",
               "На Android, у Windows і в браузері виберіть пронумеровану позначку, щоб дізнатися призначення елемента."
             ]
           }
@@ -1001,11 +1028,12 @@
           "Game state (current board, level, score, turns, visual mode, and Windows window position) is stored only locally on your device."
         ],
         "sec2Title": "2. Local storage and platform capabilities",
+        "msStoreStorageNote": "Microsoft Store MSIX declares runFullTrust only to run the bundled JVM and access that save file.",
         "tableHeaders": ["Edition", "Local storage and capabilities", "Cloud backup and network"],
         "tableRows": [
           ["Android (com.sza.knc)", "App-private DataStore for saved game state; temporary app-cache ZIP only when you export diagnostics.", "No runtime permissions; android:allowBackup=\"false\"; no background network access."],
           ["Wear OS (com.sza.knc)", "App-private DataStore for saved game state; optional watch tile guarded by system BIND_TILE_PROVIDER.", "Standalone watch app; android:allowBackup=\"false\"; no background network access."],
-          ["Windows Desktop (SZA.KnC)", "Local profile file under %APPDATA%\\KnC\\. Microsoft Store MSIX declares runFullTrust only to run the self-contained JVM desktop runtime and read/write that save file.", "No network sockets, no keylogging, no telemetry."],
+          ["Windows Desktop (SZA.KnC)", "Local profile file under %APPDATA%\\KnC\\.{msStore}", "No network sockets, no keylogging, no telemetry."],
           ["Web (/play/) and Site", "Browser localStorage for game state and language (knc.web.v1.locale), site theme/language choice (sza-theme, sza-lang), and in-memory diagnostic ZIP generation on request.", "Static pages served over HTTPS via GitHub Pages and fonts loaded from fonts.googleapis.com / fonts.gstatic.com. Zero analytics or ad scripts."]
         ],
         "sec3Title": "3. Third-party hosts, external links, and manual diagnostics",
@@ -1037,11 +1065,12 @@
           "Состояние игры (поле, уровень, счёт, ходы, режим оформления и положение окна на Windows) хранится только локально на вашем устройстве."
         ],
         "sec2Title": "2. Локальное хранилище и разрешения платформ",
+        "msStoreStorageNote": "Пакет MSIX из Microsoft Store использует разрешение runFullTrust только для запуска встроенной JVM и доступа к файлу сохранения.",
         "tableHeaders": ["Издание", "Локальное хранение и возможности", "Облачные копии и сеть"],
         "tableRows": [
           ["Android (com.sza.knc)", "Приватное хранилище DataStore для прогресса; временный ZIP-архив в кэше только при ручном экспорте диагностики.", "Без запрашиваемых разрешений; android:allowBackup=\"false\"; нет фонового сетевого доступа."],
           ["Wear OS (com.sza.knc)", "Приватное хранилище DataStore для прогресса; опциональная плитка часов под системным разрешением BIND_TILE_PROVIDER.", "Автономное приложение для часов; android:allowBackup=\"false\"; нет фонового сетевого доступа."],
-          ["Windows (SZA.KnC)", "Файл сохранения в %APPDATA%\\KnC\\. Пакет MSIX объявляет runFullTrust только для запуска встроенной среды JVM и чтения/записи этого файла.", "Нет сетевых сокетов, перехвата клавиш или телеметрии."],
+          ["Windows (SZA.KnC)", "Файл сохранения в %APPDATA%\\KnC\\.{msStore}", "Нет сетевых сокетов, перехвата клавиш или телеметрии."],
           ["Веб (/play/) и сайт", "Локальное хранилище браузера для игры и языка (knc.web.v1.locale), темы/языка сайта (sza-theme, sza-lang) и создания ZIP диагностики в памяти по запросу.", "Статические страницы размещаются на GitHub Pages по HTTPS; шрифты сайта загружаются с fonts.googleapis.com / fonts.gstatic.com. Скриптов аналитики и рекламы нет."]
         ],
         "sec3Title": "3. Сторонние хосты, внешние ссылки и экспорт диагностики",
@@ -1073,11 +1102,12 @@
           "Стан гри (поле, рівень, рахунок, ходи, режим оформлення та позиція вікна на Windows) зберігається лише локально на вашому пристрої."
         ],
         "sec2Title": "2. Локальне сховище та можливості платформ",
+        "msStoreStorageNote": "Пакет MSIX із Microsoft Store використовує дозвіл runFullTrust лише для запуску вбудованої JVM і доступу до файлу збереження.",
         "tableHeaders": ["Видання", "Локальне зберігання й можливості", "Хмарні копії та мережа"],
         "tableRows": [
           ["Android (com.sza.knc)", "Приватне сховище DataStore для прогресу; тимчасовий ZIP-архів у кеші лише при ручному експорті діагностики.", "Без дозволів під час роботи; android:allowBackup=\"false\"; без фонового доступу до мережі."],
           ["Wear OS (com.sza.knc)", "Приватне сховище DataStore для прогресу; опціональна плитка годинника під системним BIND_TILE_PROVIDER.", "Автономний застосунок для годинника; android:allowBackup=\"false\"; без фонового доступу до мережі."],
-          ["Windows (SZA.KnC)", "Файл збереження в %APPDATA%\\KnC\\. Пакет MSIX оголошує runFullTrust лише для запуску вбудованої JVM і роботи з цим файлом.", "Без мережевих сокетів, перехоплення клавіатури чи телеметрії."],
+          ["Windows (SZA.KnC)", "Файл збереження в %APPDATA%\\KnC\\.{msStore}", "Без мережевих сокетів, перехоплення клавіатури чи телеметрії."],
           ["Веб (/play/) та сайт", "Локальне сховище браузера для гри й мови (knc.web.v1.locale), теми й мови сайту (sza-theme, sza-lang) та створення ZIP діагностики в пам'яті за запитом.", "Статичні сторінки на GitHub Pages через HTTPS; шрифти сайту завантажуються з fonts.googleapis.com / fonts.gstatic.com. Скриптів аналітики та реклами немає."]
         ],
         "sec3Title": "3. Сторонні хости, зовнішні посилання та діагностика",

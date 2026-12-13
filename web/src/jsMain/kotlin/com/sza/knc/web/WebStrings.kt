@@ -3,15 +3,20 @@ package com.sza.knc.web
 import com.sza.knc.content.ContentCatalog
 import com.sza.knc.content.ContentStringFormatter
 import com.sza.knc.content.ContentStrings
+import org.w3c.dom.url.URL
 
 /**
  * Web UI text resolver. Shared game strings and help copy come from [ContentStrings] across all
  * 13 locales; web-specific chrome strings ship in `en`, `ru`, and `uk` with English fallback.
  */
 class WebStrings(val locale: String) {
+    internal data class SiteNavigation(val label: String, val home: String, val privacy: String)
+
     private val table: Map<String, String> = TABLES[locale] ?: EN
 
     val isRightToLeft: Boolean get() = locale in RIGHT_TO_LEFT_LOCALES
+    internal val siteNavigation: SiteNavigation = SITE_NAVIGATION[locale] ?: SITE_NAVIGATION.getValue("en")
+    internal val sitePathPrefix: String = if (locale == "ru" || locale == "uk") "/$locale" else ""
 
     operator fun get(key: String): String = table[key] ?: EN[key] ?: key
 
@@ -42,8 +47,34 @@ class WebStrings(val locale: String) {
             "zh" to "中文",
         )
 
+        private val SITE_NAVIGATION = mapOf(
+            "en" to SiteNavigation("Site links", "KnC Home", "Privacy Policy"),
+            "ru" to SiteNavigation("Ссылки на сайт", "Сайт KnC", "Политика приватности"),
+            "uk" to SiteNavigation("Посилання на сайт", "Сайт KnC", "Політика приватності"),
+            "ar" to SiteNavigation("روابط الموقع", "الصفحة الرئيسية لـ KnC", "سياسة الخصوصية"),
+            "bn" to SiteNavigation("সাইটের লিংক", "KnC-এর মূল পাতা", "গোপনীয়তা নীতি"),
+            "de" to SiteNavigation("Website-Links", "KnC-Startseite", "Datenschutzerklärung"),
+            "es" to SiteNavigation("Enlaces del sitio", "Inicio de KnC", "Política de privacidad"),
+            "fr" to SiteNavigation("Liens du site", "Accueil KnC", "Politique de confidentialité"),
+            "hi" to SiteNavigation("साइट के लिंक", "KnC का मुख्य पृष्ठ", "गोपनीयता नीति"),
+            "it" to SiteNavigation("Link del sito", "Pagina iniziale di KnC", "Informativa sulla privacy"),
+            "pt" to SiteNavigation("Links do site", "Página inicial do KnC", "Política de privacidade"),
+            "ur" to SiteNavigation("سائٹ کے لنکس", "KnC کا مرکزی صفحہ", "رازداری کی پالیسی"),
+            "zh" to SiteNavigation("网站链接", "KnC 首页", "隐私政策"),
+        )
+
         fun supportedLocale(raw: String?): String =
             resolveSupportedLocale(raw) ?: ContentCatalog.DEFAULT_LOCALE
+
+        internal fun urlWithLocale(href: String, locale: String): String {
+            val url = URL(href)
+            val otherParams = url.search.removePrefix("?").split('&').filter { pair ->
+                val key = pair.substringBefore('=').lowercase()
+                pair.isNotEmpty() && key != "lang" && key != "l"
+            }
+            url.search = (otherParams + "lang=${supportedLocale(locale)}").joinToString("&")
+            return url.href
+        }
 
         fun queryLocale(search: String?): String? {
             if (search.isNullOrBlank()) return null
@@ -139,7 +170,6 @@ class WebStrings(val locale: String) {
             "about_support_contact" to "Support: %1\$s",
             "about_support_response" to "Response: Best-effort, usually within a few days.",
             "about_support_retention" to "Diagnostic bundles sent to support are kept up to 90 days and deleted on request.",
-            "about_privacy_link" to "Privacy Policy",
             "about_issues_link" to "Report a bug (GitHub Issues)",
             "action_export_diagnostics" to "Export diagnostics",
             "diag_title" to "Diagnostic bundle",
@@ -222,7 +252,6 @@ class WebStrings(val locale: String) {
             "about_support_contact" to "Поддержка: %1\$s",
             "about_support_response" to "Ответ: по мере возможности, обычно в течение нескольких дней.",
             "about_support_retention" to "Диагностические архивы хранятся в поддержке не более 90 дней и удаляются по запросу.",
-            "about_privacy_link" to "Политика конфиденциальности",
             "about_issues_link" to "Сообщить об ошибке (GitHub Issues)",
             "action_export_diagnostics" to "Экспорт диагностики",
             "diag_title" to "Диагностический архив",
@@ -305,7 +334,6 @@ class WebStrings(val locale: String) {
             "about_support_contact" to "Підтримка: %1\$s",
             "about_support_response" to "Відповідь: за можливості, зазвичай протягом кількох днів.",
             "about_support_retention" to "Діагностичні архіви зберігаються у підтримці не довше 90 днів і видаляються за запитом.",
-            "about_privacy_link" to "Політика приватності",
             "about_issues_link" to "Повідомити про помилку (GitHub Issues)",
             "action_export_diagnostics" to "Експорт діагностики",
             "diag_title" to "Діагностичний архів",

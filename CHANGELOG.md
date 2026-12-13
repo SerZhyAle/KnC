@@ -15,6 +15,7 @@
 
 ### Fixed
 
+- Keep the language you choose in the browser game after reload. The game keeps the KnC name in the heading and tab, and its site links follow your language where a matching page exists. <!-- editions: web -->
 - Open Help or Rules from the Android and Wear OS pickers, Android About, Windows Settings, browser About, or the Android, Windows and browser diagnostic bundle dialogs without leaving the current game. <!-- editions: android, wear -->
 - On Wear OS, swipe on the board to move, use the side controls to skip a turn or go back, and see the capture marker after a loss without the restart button covering it. <!-- editions: wear -->
 - Choose a numbered help marker on Android, Windows or the web to learn what the control does. <!-- editions: android -->

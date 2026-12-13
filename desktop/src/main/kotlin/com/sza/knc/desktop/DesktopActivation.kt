@@ -69,8 +69,9 @@ object DesktopActivationProtocol {
             return null
         } ?: return null
 
-        val schema = (obj["schemaVersion"] as? Number)?.toInt() ?: return null
-        if (schema != SCHEMA_VERSION) return null
+        val rawSchema = obj["schemaVersion"] as? Long ?: return null
+        if (rawSchema != SCHEMA_VERSION.toLong()) return null
+        val schema = SCHEMA_VERSION
         val command = obj["command"] as? String ?: return null
         if (command !in ALLOWED_COMMANDS) return null
         val rawArgs = obj["args"]

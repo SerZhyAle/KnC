@@ -10,6 +10,8 @@ The [game history and original archive](content/knc26/HISTORY.md) preserve mater
 
 Official site: [https://knc.sza.od.ua](https://knc.sza.od.ua) (browser edition at [/play/](https://knc.sza.od.ua/play/), [player guide](https://knc.sza.od.ua/guide/), [Windows SmartScreen guide](https://knc.sza.od.ua/install-trust/), [privacy policy](https://knc.sza.od.ua/privacy/), and [support](https://knc.sza.od.ua/support/)).
 
+![KnC: Kryvavitsa and the Monster gameplay demo](site/assets/demo.gif)
+
 Open **Help** to learn the rules or get help with the screen in front of you. On Android, use **?** or press **F1** in the game, About, the visual mode and board type pickers, or the diagnostic bundle dialog. On Wear OS, open **Rules** at the end of the game menu, either picker or About. On Windows, press **F1** or use **?** in the game, Settings or the diagnostic bundle dialog. The game menu also offers **Help > How to play**. In the browser, press **F1** or use **?** in the game, About or the diagnostic bundle dialog. On Android, Windows and the web, choose a numbered marker to see what the control does. Game help explains the objective and shows the pieces for the active skin.
 
 On Android, open the game directly from the phone, tablet or TV launcher, or add the optional home-screen widget on supported phone launchers to jump back into your active run.
