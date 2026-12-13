@@ -56,8 +56,15 @@ Component:  androidx.collection (collection, collection-jvm),
             runtime-retain, runtime-saveable),
             androidx.savedstate (savedstate, savedstate-compose),
             androidx.annotation,
-            org.jetbrains.androidx.lifecycle (lifecycle-common,
-            lifecycle-runtime, lifecycle-runtime-compose),
+            androidx.arch.core:core-common,
+            androidx.graphics:graphics-shapes,
+            androidx.lifecycle and org.jetbrains.androidx.lifecycle
+            (lifecycle-common, lifecycle-runtime, lifecycle-runtime-compose,
+            lifecycle-viewmodel, lifecycle-viewmodel-compose,
+            lifecycle-viewmodel-savedstate),
+            androidx.navigationevent and
+            org.jetbrains.androidx.navigationevent (navigationevent,
+            navigationevent-compose),
             org.jetbrains.androidx.savedstate (savedstate, savedstate-compose)
 Licence:    Apache License, Version 2.0
 Upstream:   https://android.googlesource.com/platform/frameworks/support
@@ -108,7 +115,16 @@ Upstream:   https://github.com/Kotlin/kotlinx-atomicfu
 Licence:    https://www.apache.org/licenses/LICENSE-2.0
 
 ================================================================================
-11. JSpecify
+11. Kotlinx Serialization
+================================================================================
+Component:  org.jetbrains.kotlinx:kotlinx-serialization-core,
+            kotlinx-serialization-core-jvm
+Licence:    Apache License, Version 2.0
+Upstream:   https://github.com/Kotlin/kotlinx.serialization
+Licence:    https://www.apache.org/licenses/LICENSE-2.0
+
+================================================================================
+12. JSpecify
 ================================================================================
 Component:  org.jspecify:jspecify
 Licence:    Apache License, Version 2.0
@@ -116,7 +132,7 @@ Upstream:   https://github.com/jspecify/jspecify
 Licence:    https://www.apache.org/licenses/LICENSE-2.0
 
 ================================================================================
-12. JetBrains Java Annotations
+13. JetBrains Java Annotations
 ================================================================================
 Component:  org.jetbrains:annotations
 Licence:    Apache License, Version 2.0
@@ -124,7 +140,7 @@ Upstream:   https://github.com/JetBrains/java-annotations
 Licence:    https://www.apache.org/licenses/LICENSE-2.0
 
 ================================================================================
-13. Java Native Access (JNA)
+14. Java Native Access (JNA)
 ================================================================================
 Component:  net.java.dev.jna:jna, net.java.dev.jna:jna-platform (5.6.0)
 Licence:    Apache License 2.0 (dual-licensed with LGPL-2.1; used under Apache-2.0)

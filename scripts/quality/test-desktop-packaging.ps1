@@ -190,11 +190,15 @@ try {
     New-SyntheticArchive $selfSignedStorePub $selfSignedStoreEntries
     Assert-True ((Invoke-ScriptExitCode $assertMsixScript @{ PackagePath = $selfSignedStorePub; ExpectedVersion = '26.1203.1630.0'; TestIdentity = $true; SelfSigned = $true; IdentityName = $testIdName; Publisher = $storePublisher; PublisherDisplayName = $storeDisplay }) -eq 1) 'Assert-MsixPackage must reject -SelfSigned with production Store publisher'
 
-    # 4. Assert-DesktopPortableZip.ps1 (5 cases)
+    # 4. Assert-DesktopPortableZip.ps1 (6 cases)
     $baseZipEntries = @{
         'KnC.exe' = 'exe'
         'app/KnC.cfg' = 'cfg'
         'app/desktop-26.1203.1630.jar' = 'jar'
+        'app/core-jvm.jar' = 'jar'
+        'app/desktop-jvm-1.13.0.jar' = 'jar'
+        'app/core-common-2.2.0.jar' = 'jar'
+        'app/androidx.compose.runtime-runtime-saveable-desktop-1.13.0.jar' = 'jar'
         'app/kotlin-stdlib-2.2.10.jar' = 'jar'
         'app/skiko-awt-runtime-windows-x64-0.156.1.jar' = 'jar'
         'THIRD-PARTY-NOTICES.txt' = $noticesText
@@ -220,6 +224,13 @@ try {
     New-SyntheticArchive $zipNoNotices $zipNoNoticesEntries
     Write-Sha256Sidecar $zipNoNotices
     Assert-True ((Invoke-ScriptExitCode $assertZipScript @{ ZipPath = $zipNoNotices; ExpectedVersion = '26.1203.1630' }) -eq 1) 'Assert-DesktopPortableZip must reject missing notices'
+
+    $zipUnnoticed = Join-Path $scratch 'unnoticed-dir\KnC-26.1203.1630-windows-x64.zip'
+    [void][System.IO.Directory]::CreateDirectory((Split-Path -Parent $zipUnnoticed))
+    $zipUnnoticedEntries = $baseZipEntries.Clone(); $zipUnnoticedEntries['app/com.example-unlisted-library-desktop-1.0.0.jar'] = 'jar'
+    New-SyntheticArchive $zipUnnoticed $zipUnnoticedEntries
+    Write-Sha256Sidecar $zipUnnoticed
+    Assert-True ((Invoke-ScriptExitCode $assertZipScript @{ ZipPath = $zipUnnoticed; ExpectedVersion = '26.1203.1630' }) -eq 1) 'Assert-DesktopPortableZip must reject a library the notices do not name'
 
     $zipForeignSkiko = Join-Path $scratch 'foreign-dir\KnC-26.1203.1630-windows-x64.zip'
     [void][System.IO.Directory]::CreateDirectory((Split-Path -Parent $zipForeignSkiko))

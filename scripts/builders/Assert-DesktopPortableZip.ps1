@@ -7,7 +7,7 @@
     Reads back the packed zip archive directly (not the staging folder) and verifies:
       - Archive opens as zip and matches <AppName>-<version>-windows-x64.zip
       - .sha256 sidecar matches the zip digest and filename (when -RequireSha256)
-      - <AppName>.exe, app/<AppName>.cfg, and app/desktop-*.jar are present
+      - <AppName>.exe, app/<AppName>.cfg, and one app/desktop-<version>.jar are present
       - THIRD-PARTY-NOTICES.txt is present, non-empty, and names every third-party jar stem in app/
       - runtime/release declares a non-Oracle IMPLEMENTOR and runtime/legal/java.base/LICENSE exists
       - app/ contains skiko-awt-runtime-windows-x64-*.jar and no foreign-OS or -all Skiko natives
@@ -110,7 +110,7 @@ try {
 
         $exeEntry = "$AppName.exe"
         $cfgEntry = "app/$AppName.cfg"
-        $desktopJarEntries = @($entriesByPath.Keys | Where-Object { $_ -cmatch '^app/desktop-.*\.jar$' })
+        $desktopJarEntries = @($entriesByPath.Keys | Where-Object { $_ -cmatch '^app/desktop-\d[^/]*\.jar$' })
 
         if ($entriesByPath.ContainsKey($exeEntry)) { Write-Verdict $true 'launcher' "$exeEntry present at zip root" }
         else { Write-Verdict $false 'launcher' "$exeEntry missing from zip root" }
@@ -173,8 +173,10 @@ try {
             $missingNoticeStems = [System.Collections.Generic.List[string]]::new()
             foreach ($jarEntry in $appJars) {
                 $jarName = [System.IO.Path]::GetFileNameWithoutExtension($jarEntry)
-                if ($jarName -cmatch '^(core|content|desktop)(?:-[^-].*)?$') { continue }
-                $stem = ($jarName -replace '-\d[\w\.\-+]*$', '') -replace '-(desktop|jvm)$', ''
+                # The game's own jars; Compose's desktop-jvm-* and AndroidX's core-common-* are third-party ones.
+                if ($jarName -cmatch '^((core|content)(-jvm)?|desktop-\d[^/]*)$') { continue }
+                # A jar whose file name two modules share is staged as <group>-<file name>; the notices name the module.
+                $stem = ($jarName -replace '-\d[\w\.\-+]*$', '') -replace '-(desktop|jvm)$', '' -replace '^[a-z][a-z0-9]*(\.[a-z0-9]+)+-', ''
                 if (-not $noticesText.Contains($stem, [System.StringComparison]::OrdinalIgnoreCase)) {
                     $missingNoticeStems.Add($jarName)
                 }
