@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.KncWear" parent="@android:style/Theme.DeviceDefault" />
+
+    <!--
+        The launcher activity's theme. API 30 has no system splash screen and draws windowBackground in the
+        starting window, which without this item is black with no icon (Wear quality rule WO-V15).
+        WearMainActivity switches to Theme.KncWear before its own window is created. The system splash
+        attributes for API 31+ live in values-v31.
+    -->
+    <style name="Theme.KncWear.Launch" parent="Theme.KncWear">
+        <item name="android:windowBackground">@drawable/wear_splash_window</item>
+    </style>
+</resources>

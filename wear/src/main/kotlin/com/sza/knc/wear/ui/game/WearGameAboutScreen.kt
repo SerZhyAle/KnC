@@ -25,8 +25,6 @@ import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Scaffold
 import androidx.wear.compose.material.Text
-import androidx.wear.compose.material.TimeText
-import androidx.wear.compose.material.scrollAway
 import com.sza.knc.content.R as ContentR
 import com.sza.knc.core.diagnostics.SupportConfig
 import com.sza.knc.wear.BuildConfig
@@ -34,6 +32,8 @@ import com.sza.knc.wear.R
 import com.sza.knc.wear.diagnostics.PreparedWearDiagnostics
 import com.sza.knc.wear.diagnostics.WearDiagnosticsExporter
 import com.sza.knc.wear.ui.common.WearBackAffordance
+import com.sza.knc.wear.ui.common.WearListTimeText
+import com.sza.knc.wear.ui.common.WearListVignette
 import com.sza.knc.wear.ui.common.rotaryActionScroll
 import com.sza.knc.wear.ui.common.wearBackAffordanceInset
 import com.sza.knc.wear.ui.common.wearRingInset
@@ -64,7 +64,8 @@ fun WearGameAboutScreen(
     }
 
     Scaffold(
-        timeText = { TimeText(modifier = Modifier.scrollAway(listState)) },
+        timeText = { WearListTimeText(listState) },
+        vignette = { WearListVignette() },
         positionIndicator = { PositionIndicator(listState) },
     ) {
         Box(modifier = Modifier.fillMaxSize()) {

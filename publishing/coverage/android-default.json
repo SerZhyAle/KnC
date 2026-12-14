@@ -1,0 +1,13 @@
+{
+  "schema": "1",
+  "package": "android",
+  "flavor": "default",
+  "version": "2.61.2140.042",
+  "facts": {
+    "minSdk": 24,
+    "requiredFeatures": [],
+    "abis": [
+      "all"
+    ]
+  }
+}

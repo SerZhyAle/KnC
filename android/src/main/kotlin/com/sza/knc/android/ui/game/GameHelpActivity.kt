@@ -1,5 +1,12 @@
 package com.sza.knc.android.ui.game
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.drawable.BitmapDrawable
+import androidx.core.view.updateLayoutParams
+import com.sza.knc.content.HistoricalArtwork
+import com.sza.knc.content.loadBitmaps
+
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
@@ -96,7 +103,9 @@ class GameHelpActivity : AppCompatActivity() {
                 )
             }
             else -> when (target?.anchor) {
-                "mode" -> ContentR.string.game_mode_picker_title to listOf(ContentR.string.game_help_visual_mode)
+                "mode" -> ContentR.string.game_mode_picker_title to listOf(
+                    ContentR.string.game_help_visual_mode, ContentR.string.game_help_feedback,
+                )
                 "board" -> R.string.game_type_picker_title to listOf(ContentR.string.game_help_board_type)
                 else -> null
             }
@@ -125,6 +134,8 @@ class GameHelpActivity : AppCompatActivity() {
             listOf(getString(content.rulesRes), getString(ContentR.string.game_help_notes), modes).joinToString("\n")
 
         val legend = binding.gameHelpLegend
+        val iconSize = resources.getDimensionPixelSize(R.dimen.icon_size_small)
+        legend.icLegendShadow.updateLayoutParams { width = iconSize }
         legend.icLegendPlayer.setImageResource(content.playerIconRes)
         legend.txtLegendPlayer.setText(content.playerLabelRes)
         legend.icLegendKryvavitsa.setImageResource(content.kryvavitsaIconRes)
@@ -135,6 +146,26 @@ class GameHelpActivity : AppCompatActivity() {
         legend.txtLegendExit.setText(content.exitLabelRes)
         legend.icLegendWall.setImageResource(content.wallIconRes)
         legend.txtLegendWall.setText(content.wallLabelRes)
+        val artwork = HistoricalArtwork.forMode(GameMode.fromStorageName(rawModeName).name) ?: return
+        val frames = artwork.loadBitmaps(resources) ?: return
+        listOf(
+            legend.icLegendPlayer to artwork.player,
+            legend.icLegendKryvavitsa to artwork.kryvavitsa,
+            legend.icLegendShadow to artwork.shadows.first(),
+            legend.icLegendExit to artwork.exit,
+            legend.icLegendWall to artwork.wall,
+        ).forEach { (view, path) ->
+            view.setImageDrawable(BitmapDrawable(resources, frames.getValue(path)).apply { isFilterBitmap = false })
+        }
+        if (artwork.shadows.size > 1) {
+            val portraits = artwork.shadows.map(frames::getValue)
+            val first = portraits.first()
+            val strip = Bitmap.createBitmap(first.width * portraits.size, first.height, Bitmap.Config.ARGB_8888)
+            val canvas = Canvas(strip)
+            portraits.forEachIndexed { index, bitmap -> canvas.drawBitmap(bitmap, (index * first.width).toFloat(), 0f, null) }
+            legend.icLegendShadow.updateLayoutParams { width = iconSize * portraits.size }
+            legend.icLegendShadow.setImageDrawable(BitmapDrawable(resources, strip).apply { isFilterBitmap = false })
+        }
     }
 
     companion object {

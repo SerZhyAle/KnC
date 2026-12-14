@@ -13,6 +13,7 @@ import com.sza.knc.desktop.DesktopActivationHandle
 import com.sza.knc.desktop.DesktopBuildInfo
 import com.sza.knc.desktop.DesktopLog
 import com.sza.knc.desktop.game.DesktopGameSession
+import com.sza.knc.desktop.game.DesktopGameFeedback
 import com.sza.knc.desktop.game.DesktopNotice
 import com.sza.knc.desktop.game.DesktopSaveQueue
 import com.sza.knc.desktop.game.DesktopSavedState
@@ -40,14 +41,15 @@ fun runDesktopApp(stamp: BuildStamp, activationHandle: DesktopActivationHandle? 
     val store = DesktopStateStore(saveFile(), stamp)
     val load = store.load()
     val saved = (load as? DesktopStoreLoad.Loaded)?.saved ?: DesktopSavedState()
-    val notice = if (load is DesktopStoreLoad.Unreadable) {
-        DesktopNotice.StorageReset(load.backup?.fileName?.toString())
-    } else {
-        DesktopNotice.None
+    val notice = when {
+        load is DesktopStoreLoad.Unreadable -> DesktopNotice.StorageReset(load.backup?.fileName?.toString())
+        saved.personalRecordsReset -> DesktopNotice.RecordsReset
+        else -> DesktopNotice.None
     }
     val artwork = DesktopArtwork.load()
     val latest = AtomicReference(saved)
     DesktopSaveQueue(store::write).use { queue ->
+        val feedback = DesktopGameFeedback(saved.soundEnabled)
         val transport = if (DesktopBuildInfo.LEADERBOARD_ENABLED) {
             DesktopLeaderboardTransport(DesktopBuildInfo.LEADERBOARD_BASE_URL)
         } else {
@@ -90,10 +92,11 @@ fun runDesktopApp(stamp: BuildStamp, activationHandle: DesktopActivationHandle? 
                 onFeedback = { lastSubmission.value = it },
             )
             val session = DesktopGameSession(
-                restore = DesktopSessionRestore(saved.snapshot, saved.mode, saved.gameType, notice),
+                restore = DesktopSessionRestore(saved.snapshot, saved.mode, saved.gameType, notice, saved.personalRecords),
                 buildStamp = stamp,
                 persist = { game -> queue.submit(latest.updateAndGet { it.withGame(game, System.currentTimeMillis()) }) },
                 leaderboardTracker = leaderboardTracker,
+                onTurnFeedback = feedback::play,
             )
             val start = DesktopWindowPlacementPolicy.start(saved.window, DesktopScreens.workAreas())
             application(exitProcessOnExit = false) {
@@ -117,11 +120,16 @@ fun runDesktopApp(stamp: BuildStamp, activationHandle: DesktopActivationHandle? 
                         queue.submit(updated)
                     },
                     onClosing = { queue.submit(latest.get()) },
+                    onSoundChanged = { enabled ->
+                        feedback.enableSound(enabled)
+                        queue.submit(latest.updateAndGet { it.copy(soundEnabled = enabled) })
+                    },
                     leaderboardClient = leaderboardClient,
                     lastSubmissionFeedback = lastSubmission,
                 )
             }
         } finally {
+            feedback.close()
             transport?.close()
         }
     }

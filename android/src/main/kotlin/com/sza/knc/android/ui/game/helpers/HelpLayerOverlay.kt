@@ -22,6 +22,7 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.ImageViewCompat
 import com.google.android.material.color.MaterialColors
@@ -341,6 +342,23 @@ internal class HelpLayerController(
                     toggleBtn.layoutParams = lp
                 }
             }
+            // The overlay fills an edge-to-edge window, so the card keeps clear of the system bars and the cutout.
+            val safe = ViewCompat.getRootWindowInsets(root)?.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout(),
+            )
+            if (safe != null) {
+                val window = root.rootView
+                val left = cardMargin + (safe.left - overlayLoc[0]).coerceAtLeast(0)
+                val top = cardMargin + (safe.top - overlayLoc[1]).coerceAtLeast(0)
+                val right = cardMargin + (safe.right - (window.width - overlayLoc[0] - overlayW)).coerceAtLeast(0)
+                val bottom = cardMargin + (safe.bottom - (window.height - overlayLoc[1] - overlayH)).coerceAtLeast(0)
+                if (cardLp.leftMargin != left || cardLp.topMargin != top ||
+                    cardLp.rightMargin != right || cardLp.bottomMargin != bottom
+                ) {
+                    cardLp.setMargins(left, top, right, bottom)
+                    card.layoutParams = cardLp
+                }
+            }
             val cardMaxH = (overlayH * 0.45f).toInt().coerceAtLeast(dp(context, MIN_SCROLL_HEIGHT_DP))
             if (scrollView.height > cardMaxH && scrollView.layoutParams.height != cardMaxH) {
                 scrollView.layoutParams.height = cardMaxH
@@ -410,6 +428,7 @@ internal class HelpLayerController(
         setTextColor(textColor)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, ACTION_TEXT_SP)
         isAllCaps = false
+        gravity = Gravity.CENTER
         val hPad = dp(context, 10)
         val vPad = dp(context, 6)
         setPadding(hPad, vPad, hPad, vPad)

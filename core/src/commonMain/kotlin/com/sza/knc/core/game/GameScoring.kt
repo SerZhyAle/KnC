@@ -16,7 +16,8 @@ class GameScoring(
             turns = stats.turns + 1,
             wallPushes = stats.wallPushes + if (wallPushed) 1 else 0,
             score = nextScore,
-            highScore = maxOf(stats.highScore, nextScore)
+            highScore = maxOf(stats.highScore, nextScore),
+            shadowsCrushed = stats.shadowsCrushed + shadowsCrushed.coerceAtLeast(0)
         )
     }
 

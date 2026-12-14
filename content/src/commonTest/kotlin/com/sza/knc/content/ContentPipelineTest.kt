@@ -31,11 +31,10 @@ class ContentPipelineTest {
     }
 
     @Test
-    fun stringsCoverAllOneHundredTwoKeysWithFullLocaleParityAndFormatting() {
-        assertEquals(102, ContentStrings.KEYS.size)
+    fun stringsHaveFullLocaleParityAndFormatting() {
         for (loc in ContentCatalog.LOCALES) {
             val table = ContentStrings.allForLocale(loc.code)
-            assertEquals(102, table.size, "Locale ${loc.code} should carry all 102 keys")
+            assertEquals(ContentStrings.KEYS.toSet(), table.keys, "Locale ${loc.code} should carry every key")
             for (key in ContentStrings.KEYS) {
                 assertFalse(table[key].isNullOrBlank(), "Blank key $key in ${loc.code}")
             }

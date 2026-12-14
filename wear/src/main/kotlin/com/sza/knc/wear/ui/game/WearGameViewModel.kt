@@ -3,6 +3,7 @@ package com.sza.knc.wear.ui.game
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sza.knc.content.ContentBuildInfo
+import com.sza.knc.content.GameFeedback
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameBoardGenerator
 import com.sza.knc.core.game.GameDirection
@@ -16,7 +17,11 @@ import com.sza.knc.core.game.GameSeedSource
 import com.sza.knc.core.game.GameStateSnapshot
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameTurnResult
+import com.sza.knc.core.game.feedback
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsLoadResult
+import com.sza.knc.core.game.PersonalRecordsStore
+import com.sza.knc.core.game.RunSummary
 import com.sza.knc.core.leaderboard.LeaderboardClient
 import com.sza.knc.core.leaderboard.LeaderboardClientConfig
 import com.sza.knc.core.leaderboard.LeaderboardClientOutcome
@@ -34,8 +39,12 @@ import com.sza.knc.wear.data.WearGameStateRepository
 import com.sza.knc.wear.ui.common.WearBoardGeometry
 import com.sza.knc.wear.ui.common.WearScreenProfile
 import com.sza.knc.wear.util.WearKncLogger
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -72,6 +81,11 @@ class WearGameViewModel(
     private val mutationMutex = Mutex()
     private var screenProfile = initialScreenProfile
     private var pendingAction: WearPendingGenerationAction? = null
+    private var runMaxStreak: Int = 0
+    private var recordsResetNoticePending: Boolean = false
+
+    private val _personalRecords = MutableStateFlow(PersonalRecordsStore())
+    val personalRecords: StateFlow<PersonalRecordsStore> = _personalRecords.asStateFlow()
 
     val isLeaderboardEnabled: Boolean
         get() = leaderboardClient.config.isActive
@@ -109,6 +123,10 @@ class WearGameViewModel(
     )
     val uiState: StateFlow<WearGameUiState> = _uiState.asStateFlow()
 
+    /** Sound and haptics of the turn just played; a turn nobody is watching is dropped, never replayed. */
+    private val _turnFeedback = MutableSharedFlow<GameFeedback>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    val turnFeedback: SharedFlow<GameFeedback> = _turnFeedback.asSharedFlow()
+
     init {
         if (autoLoad) {
             viewModelScope.launch { restoreOrStart() }
@@ -126,9 +144,12 @@ class WearGameViewModel(
         mutationMutex.withLock {
             val mode = repository.loadMode()
             val preferredType = repository.loadPreferredGameType()
+            loadPersonalRecordsLocked()
             when (val loaded = repository.loadSnapshot()) {
                 is WearGameSnapshotLoadResult.Valid -> {
+                    migrateSnapshotHighScoreLocked(loaded.snapshot)
                     val levelState = loaded.snapshot.toLevelState()
+                    runMaxStreak = levelState.stats.survivalStreak
                     pendingAction = null
                     leaderboardTracker.onRestoredRun()
                     _uiState.value = WearGameUiState(
@@ -140,10 +161,12 @@ class WearGameViewModel(
                         isLoading = false,
                         generationError = false,
                         buildStamp = buildStamp,
+                        recordsResetNotice = consumeRecordsResetNoticeLocked(),
                     )
                 }
                 WearGameSnapshotLoadResult.Missing,
                 is WearGameSnapshotLoadResult.Corrupted -> {
+                    runMaxStreak = 0
                     if (loaded is WearGameSnapshotLoadResult.Corrupted) {
                         WearKncLogger.w(TAG, "Starting fresh after unreadable Wear save: ${loaded.reason}")
                         repository.clearSnapshot()
@@ -167,9 +190,12 @@ class WearGameViewModel(
         mutationMutex.withLock {
             val current = _uiState.value.level ?: return
             val result = rulesEngine.applyMove(current, direction)
+            result.feedback(_uiState.value.mode)?.let(_turnFeedback::tryEmit)
             if (!result.accepted) return
             val (capturedBy, capturedByPosition) = captureFrom(result)
-            publishAndSaveLocked(result.state, capturedBy, capturedByPosition)
+            runMaxStreak = maxOf(runMaxStreak, current.stats.survivalStreak, result.state.stats.survivalStreak)
+            val summary = maybeRecordDefeatLocked(result.state)
+            publishAndSaveLocked(result.state, capturedBy, capturedByPosition, runSummary = summary)
             leaderboardTracker.onAction(directionToLeaderboardAction(direction))
             if (result.state.status == GameStatus.GAME_OVER) {
                 leaderboardTracker.onRunEndedInLoss(result.state)
@@ -185,9 +211,12 @@ class WearGameViewModel(
         mutationMutex.withLock {
             val current = _uiState.value.level ?: return
             val result = rulesEngine.applySkipTurn(current)
+            result.feedback(_uiState.value.mode)?.let(_turnFeedback::tryEmit)
             if (!result.accepted) return
             val (capturedBy, capturedByPosition) = captureFrom(result)
-            publishAndSaveLocked(result.state, capturedBy, capturedByPosition)
+            runMaxStreak = maxOf(runMaxStreak, current.stats.survivalStreak, result.state.stats.survivalStreak)
+            val summary = maybeRecordDefeatLocked(result.state)
+            publishAndSaveLocked(result.state, capturedBy, capturedByPosition, runSummary = summary)
             leaderboardTracker.onAction(LeaderboardMoveAction.SKIP)
             if (result.state.status == GameStatus.GAME_OVER) {
                 leaderboardTracker.onRunEndedInLoss(result.state)
@@ -365,6 +394,7 @@ class WearGameViewModel(
         if (persistType) {
             repository.savePreferredGameType(gameType)
         }
+        runMaxStreak = 0
         publishAndSaveLocked(generated, modeOverride = mode)
         leaderboardTracker.onRunStarted(generated, customBoard = false)
     }
@@ -470,11 +500,75 @@ class WearGameViewModel(
         return type to fallbackConfig.boardConfigurationId()
     }
 
+    fun resetPersonalRecords() {
+        viewModelScope.launch {
+            mutationMutex.withLock {
+                _personalRecords.value = PersonalRecordsStore()
+                repository.clearPersonalRecords()
+            }
+        }
+    }
+
+    fun dismissRunSummary() {
+        if (_uiState.value.runSummary != null) {
+            _uiState.value = _uiState.value.copy(runSummary = null)
+        }
+    }
+
+    fun dismissRecordsResetNotice() {
+        if (_uiState.value.recordsResetNotice) {
+            _uiState.value = _uiState.value.copy(recordsResetNotice = false)
+        }
+    }
+
+    private suspend fun loadPersonalRecordsLocked() {
+        when (val loaded = repository.loadPersonalRecords()) {
+            PersonalRecordsLoadResult.Missing -> _personalRecords.value = PersonalRecordsStore()
+            is PersonalRecordsLoadResult.Valid -> _personalRecords.value = loaded.store
+            is PersonalRecordsLoadResult.Corrupted -> {
+                WearKncLogger.w(TAG, "Resetting unreadable Wear personal records: ${loaded.reason}")
+                _personalRecords.value = PersonalRecordsStore()
+                recordsResetNoticePending = true
+                repository.clearPersonalRecords()
+            }
+        }
+    }
+
+    private suspend fun migrateSnapshotHighScoreLocked(snapshot: GameStateSnapshot) {
+        val current = _personalRecords.value
+        val migrated = current.migrateFromSnapshotHighScore(snapshot.config.gameType, snapshot.stats.highScore)
+        if (migrated != current) {
+            _personalRecords.value = migrated
+            repository.savePersonalRecords(migrated)
+        }
+    }
+
+    private suspend fun maybeRecordDefeatLocked(state: GameLevelState): RunSummary? {
+        if (state.status != GameStatus.GAME_OVER) return null
+        val outcome = _personalRecords.value.recordFinishedRun(
+            gameType = state.config.gameType,
+            levelState = state,
+            completedAtEpochMillis = clock(),
+            runMaxStreak = runMaxStreak,
+            maxTopRuns = PersonalRecordsStore.WEAR_MAX_TOP_RUNS,
+        )
+        _personalRecords.value = outcome.store
+        repository.savePersonalRecords(outcome.store)
+        return outcome.summary
+    }
+
+    private fun consumeRecordsResetNoticeLocked(): Boolean {
+        val pending = recordsResetNoticePending
+        recordsResetNoticePending = false
+        return pending
+    }
+
     private suspend fun publishAndSaveLocked(
         state: GameLevelState,
         capturedBy: GameEnemyType? = null,
         capturedByPosition: GamePosition? = null,
         modeOverride: GameMode? = null,
+        runSummary: RunSummary? = null,
     ) {
         val snapshot = GameStateSnapshot.fromLevelState(
             state = state,
@@ -495,6 +589,8 @@ class WearGameViewModel(
             isLoading = false,
             generationError = false,
             buildStamp = buildStamp,
+            runSummary = runSummary,
+            recordsResetNotice = _uiState.value.recordsResetNotice || consumeRecordsResetNoticeLocked(),
         )
     }
 

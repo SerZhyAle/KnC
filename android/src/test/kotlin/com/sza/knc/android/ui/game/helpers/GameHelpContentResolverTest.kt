@@ -1,6 +1,7 @@
 package com.sza.knc.android.ui.game.helpers
 
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.content.R as ContentR
 import com.sza.knc.core.game.GameMode
 import org.junit.Assert.assertEquals
@@ -48,8 +49,12 @@ class GameHelpContentResolverTest {
         assertEquals(classic.exitIconRes, contrast.exitIconRes)
         assertEquals(classic.wallIconRes, contrast.wallIconRes)
 
-        // Verify canonical ContentMods keys resolve cleanly across all three skins.
-        GameMode.entries.forEach { mode ->
+        // Every skin has its own ContentMods entry, except the historical ones: those carry artwork
+        // of their own and read the Classic texts.
+        val historical = GameMode.entries.filter { HistoricalArtwork.forMode(it.name) != null }
+        assertEquals(listOf(GameMode.ORIGINAL_1999, GameMode.WINDOWS_2003), historical)
+        historical.forEach { mode -> assertEquals(classic, GameHelpContentResolver.resolve(mode)) }
+        (GameMode.entries - historical.toSet()).forEach { mode ->
             val mod = requireNotNull(ContentMods.byGameMode(mode.name))
             assertEquals(mode.name, mod.gameMode)
             assertEquals(ContentResourceResolver.stringForKey(mod.helpStringKeys.intro), GameHelpContentResolver.resolve(mode).introRes)

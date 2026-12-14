@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -204,13 +205,19 @@ private fun DrawScope.drawCells(
             if (cell == GameCell.VOID) continue
             val topLeft = Offset(metrics.cellLeft(column), metrics.cellTop(row))
             when (cell) {
-                GameCell.WALL -> drawRect(color = colors.wall, topLeft = topLeft, size = cellSize)
+                GameCell.WALL -> drawWallCell(topLeft, metrics.cell, colors, sprites)
                 GameCell.EXIT -> drawExitCell(topLeft, metrics.cell, colors, sprites)
                 else -> drawRect(color = colors.floor, topLeft = topLeft, size = cellSize)
             }
             drawRect(color = colors.grid, topLeft = topLeft, size = cellSize, style = gridStroke)
         }
     }
+}
+
+private fun DrawScope.drawWallCell(topLeft: Offset, cell: Float, colors: DesktopBoardColors, sprites: DesktopSprites?) {
+    val wall = sprites?.wall
+    drawRect(color = if (wall == null) colors.wall else colors.floor, topLeft = topLeft, size = Size(cell, cell))
+    if (wall != null) drawSprite(wall, topLeft, cell, 1f)
 }
 
 private fun DrawScope.drawExitCell(topLeft: Offset, cell: Float, colors: DesktopBoardColors, sprites: DesktopSprites?) {
@@ -257,7 +264,7 @@ private fun DrawScope.drawActors(
     }
     level.enemies.forEach { enemy ->
         if (enemy.position !in moving) {
-            drawActor(enemy.type.toActor(), cellTopLeft(enemy.position, metrics), metrics.cell, colors, sprites, 1f)
+            drawActor(enemy.type.toActor(), cellTopLeft(enemy.position, metrics), metrics.cell, colors, sprites, 1f, enemy.id)
         }
     }
     if (!animating) return
@@ -265,13 +272,14 @@ private fun DrawScope.drawActors(
     val bob = if (colors.stomp) -sin(shown * PI.toFloat()) * metrics.cell * STOMP_BOB_FACTOR else 0f
     moves.forEach { move ->
         val actor = move.enemyType.toActor()
+        val enemyId = level.enemies.firstOrNull { it.position == move.to }?.id.orEmpty()
         if (colors.steppedMove && progress < GHOST_UNTIL) {
             drawActor(actor, cellTopLeft(move.from, metrics), metrics.cell, colors, sprites, alpha = GHOST_ALPHA)
         }
         val column = move.from.col + (move.to.col - move.from.col) * shown
         val row = move.from.row + (move.to.row - move.from.row) * shown
         val topLeft = Offset(metrics.originX + column * metrics.cell, metrics.originY + row * metrics.cell + bob)
-        drawActor(actor, topLeft, metrics.cell, colors, sprites, alpha = 1f)
+        drawActor(actor, topLeft, metrics.cell, colors, sprites, alpha = 1f, enemyId = enemyId)
     }
 }
 
@@ -291,6 +299,7 @@ private fun DrawScope.drawActor(
     colors: DesktopBoardColors,
     sprites: DesktopSprites?,
     alpha: Float,
+    enemyId: String = "",
 ) {
     val color = when (actor) {
         BoardActor.PLAYER -> colors.player
@@ -311,7 +320,7 @@ private fun DrawScope.drawActor(
         val painter = when (actor) {
             BoardActor.PLAYER -> sprites.player
             BoardActor.KRYVAVITSA -> sprites.kryvavitsa
-            BoardActor.SHADOW -> sprites.shadow
+            BoardActor.SHADOW -> if (enemyId.isEmpty()) sprites.shadow else sprites.shadowFor(enemyId)
         }
         drawSprite(painter, topLeft, cell, alpha)
         return
@@ -328,9 +337,12 @@ private fun DrawScope.drawActor(
 private fun DrawScope.drawSprite(painter: Painter, topLeft: Offset, cell: Float, alpha: Float) {
     val inset = cell * SPRITE_INSET_FACTOR
     val side = (cell - inset * 2f).coerceAtLeast(1f)
-    translate(left = topLeft.x + inset, top = topLeft.y + inset) {
+    val intrinsic = painter.intrinsicSize
+    val longest = maxOf(intrinsic.width, intrinsic.height)
+    val drawn = if (painter is BitmapPainter && longest > 0) intrinsic * (side / longest) else Size(side, side)
+    translate(left = topLeft.x + (cell - drawn.width) / 2f, top = topLeft.y + (cell - drawn.height) / 2f) {
         with(painter) {
-            draw(size = Size(side, side), alpha = alpha)
+            draw(size = drawn, alpha = alpha)
         }
     }
 }
@@ -460,7 +472,7 @@ fun DesktopLegendIcon(
         val topLeft = Offset((size.width - cell) / 2f, (size.height - cell) / 2f)
         val cellSize = Size(cell, cell)
         when (item) {
-            DesktopLegendItem.WALL -> drawRect(color = colors.wall, topLeft = topLeft, size = cellSize)
+            DesktopLegendItem.WALL -> drawWallCell(topLeft, cell, colors, sprites)
             DesktopLegendItem.EXIT -> drawExitCell(topLeft, cell, colors, sprites)
             DesktopLegendItem.PLAYER, DesktopLegendItem.KRYVAVITSA, DesktopLegendItem.SHADOW -> {
                 drawRect(color = colors.floor, topLeft = topLeft, size = cellSize)

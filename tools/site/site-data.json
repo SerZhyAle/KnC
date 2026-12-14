@@ -293,9 +293,9 @@
             "text": "The round board stays the same size as you advance."
           },
           {
-            "kicker": "Three visual modes",
-            "title": "Switch between Classic, Kryvavitsa, and Contrast",
-            "text": "Play with plain colored pieces, drawn figures, or bold shapes and black walls. Switching keeps your current run."
+            "kicker": "Five visual modes",
+            "title": "Play with Original 1999 or Windows 2003 artwork",
+            "text": "Choose the cyan DOS board and pixel-art pieces or the white Windows board with five classic Shadow portraits. Switching keeps your current run."
           }
         ],
         "getTitle": "Play or install",
@@ -423,9 +423,9 @@
             "text": "Размер круглого поля сохраняется при переходе на следующий уровень."
           },
           {
-            "kicker": "Три режима оформления",
-            "title": "Классика, Крывавица и На контрасте",
-            "text": "Играйте с цветными фигурами, рисованными персонажами или контрастными силуэтами с чёрными стенами. Переключение сохраняет партию."
+            "kicker": "Пять режимов оформления",
+            "title": "Оформление «Оригинал 1999» и Windows 2003",
+            "text": "Выберите бирюзовое поле DOS с пиксельными фигурками или белое поле Windows с пятью классическими портретами Теней. Переключение сохраняет партию."
           }
         ],
         "getTitle": "Играть или установить",
@@ -553,9 +553,9 @@
             "text": "Розмір круглого поля зберігається під час переходу на наступний рівень."
           },
           {
-            "kicker": "Три режими оформлення",
-            "title": "Класика, Кривавиця та На контрасті",
-            "text": "Грайте з кольоровими фігурами, мальованими персонажами або контрастними формами з чорними стінами. Перемикання зберігає поточну партію."
+            "kicker": "П'ять режимів оформлення",
+            "title": "Оформлення «Оригінал 1999» і Windows 2003",
+            "text": "Оберіть бірюзове поле DOS з піксельними фігурками або біле поле Windows з п'ятьма класичними портретами Тіней. Перемикання зберігає поточну партію."
           }
         ],
         "getTitle": "Грати або встановити",
@@ -697,7 +697,17 @@
             "id": "visual-modes",
             "heading": "Visual modes",
             "paragraphs": [
-              "Choose Classic, Kryvavitsa, or Contrast. A visual mode changes the pieces and colors, and your current run stays the same."
+              "Choose Classic, Kryvavitsa, Contrast, Original 1999, or Windows 2003 in the visual mode picker. The pieces and colors change immediately, your run continues, and the game remembers your choice. Help shows the pieces from the active mode."
+            ]
+          },
+          {
+            "id": "sound-and-haptics",
+            "heading": "Sound and haptics",
+            "paragraphs": [
+              "Every edition has short sounds for steps, wall pushes, crushed Shadows, blocked moves, wins and captures. In Kryvavitsa mode you also hear the enemies stomp when they move.",
+              "Android and Wear OS add haptics when you push a wall, crush a Shadow, win or get captured.",
+              "On Android, tap the game mode button and choose Sound and haptics. On Wear OS, use Sound and Haptics in the game menu. On Windows, use Game > Sound. In the browser, use the Sound checkbox above the board.",
+              "Sound starts on everywhere except the watch, where it starts off and haptics start on. The game remembers your choice. A phone or watch in silent or vibrate mode plays no game sounds."
             ]
           },
           {
@@ -750,7 +760,17 @@
             "id": "visual-modes",
             "heading": "Режимы оформления",
             "paragraphs": [
-              "Выберите режим «Классика», «Крывавица» или «На контрасте». Режим меняет фигуры и цвета, текущая партия сохраняется."
+              "В списке оформления выберите «Классика», «Крывавица», «На контрасте», «Оригинал 1999» или Windows 2003. Фигурки и цвета меняются сразу, партия продолжается, а игра запоминает выбор. В справке видны фигурки выбранного режима."
+            ]
+          },
+          {
+            "id": "sound-and-haptics",
+            "heading": "Звук и вибрация",
+            "paragraphs": [
+              "Во всех версиях игры есть короткие звуки шага, толчка стены, раздавленной Тени, заблокированного хода, победы и поимки. В режиме «Крывавица» слышно и топот врагов, когда они ходят.",
+              "На Android и Wear OS есть ещё вибрация: она срабатывает, когда вы толкаете стену, давите Тень, побеждаете или попадаетесь.",
+              "На Android нажмите кнопку режима игры и выберите «Звук и вибрация». На Wear OS используйте переключатели «Звук» и «Вибрация» в меню игры, в Windows - пункт «Игра > Звук», в браузере - флажок «Звук» над полем.",
+              "Звук сначала включён везде, кроме часов: там он выключен, а вибрация включена. Игра запоминает ваш выбор. Если телефон или часы в беззвучном режиме или в режиме вибрации, звуков игры не слышно."
             ]
           },
           {
@@ -803,7 +823,17 @@
             "id": "visual-modes",
             "heading": "Режими оформлення",
             "paragraphs": [
-              "Оберіть режим «Класика», «Кривавиця» або «На контрасті». Режим змінює фігури й кольори, поточна партія зберігається."
+              "У списку оформлення оберіть «Класика», «Кривавиця», «На контрасті», «Оригінал 1999» або Windows 2003. Фігурки й кольори змінюються одразу, партія триває, а гра запам'ятовує вибір. У довідці видно фігурки вибраного режиму."
+            ]
+          },
+          {
+            "id": "sound-and-haptics",
+            "heading": "Звук і вібрація",
+            "paragraphs": [
+              "У всіх версіях гри є короткі звуки кроку, поштовху стіни, розчавленої Тіні, заблокованого ходу, перемоги й піймання. У режимі «Кривавиця» чути й тупіт ворогів, коли вони ходять.",
+              "На Android і Wear OS є ще вібрація: вона спрацьовує, коли ви штовхаєте стіну, чавите Тінь, перемагаєте або попадаєтеся.",
+              "На Android натисніть кнопку режиму гри та оберіть «Звук і вібрація». На Wear OS використовуйте перемикачі «Звук» і «Вібрація» в меню гри, у Windows - пункт «Гра > Звук», у браузері - прапорець «Звук» над полем.",
+              "Звук спочатку ввімкнений скрізь, крім годинника: там він вимкнений, а вібрація ввімкнена. Гра запам'ятовує ваш вибір. Якщо телефон або годинник у беззвучному режимі чи в режимі вібрації, звуків гри не чути."
             ]
           },
           {
@@ -952,6 +982,18 @@
         "noteDownloadsText": "Файли завантаження розміщуються на сторінці релізів GitHub."
       },
       "translations": {
+        "Hear short sounds for steps, pushes, crushes, blocked moves, wins and captures, and the enemies' stomp in Kryvavitsa mode. Turn Sound on or off on every edition; the watch starts with sound off.": {
+          "ru": "Слушайте короткие звуки шага, толчка, раздавленной Тени, заблокированного хода, победы и поимки, а в режиме «Крывавица» - топот врагов. Звук можно включить и выключить в любой версии игры; на часах он сначала выключен.",
+          "uk": "Слухайте короткі звуки кроку, поштовху, розчавленої Тіні, заблокованого ходу, перемоги й піймання, а в режимі «Кривавиця» - тупіт ворогів. Звук можна ввімкнути й вимкнути в будь-якій версії гри; на годиннику він спочатку вимкнений."
+        },
+        "Feel a short tap when you push a wall, crush a Shadow, win or get captured. Turn Haptics on or off separately from Sound.": {
+          "ru": "Чувствуйте короткую вибрацию, когда толкаете стену, давите Тень, побеждаете или попадаетесь. Вибрация включается и выключается отдельно от звука.",
+          "uk": "Відчувайте коротку вібрацію, коли штовхаєте стіну, чавите Тінь, перемагаєте або попадаєтеся. Вібрація вмикається та вимикається окремо від звуку."
+        },
+        "Switch to Original 1999 or Windows 2003 during a run on any edition, with historical board artwork and matching pieces in Help.": {
+          "ru": "Переключайтесь на «Оригинал 1999» или Windows 2003 во время партии в любой версии игры. В справке показаны фигурки выбранного оформления.",
+          "uk": "Перемикайтеся на «Оригінал 1999» або Windows 2003 під час партії в будь-якій версії гри. У довідці показано фігурки вибраного оформлення."
+        },
         "Open the standalone Wear OS game directly from the watch app list or the optional Kryvavitsa tile, returning to the active board on warm launches with native Back and left-edge swipe navigation.": {
           "ru": "Открывайте автономную игру для Wear OS прямо из списка приложений на часах или через опциональную плитку «Крывавица», возвращаясь к текущей партии с поддержкой системной кнопки «Назад» и свайпа от левого края.",
           "uk": "Відкривайте автономну гру для Wear OS безпосередньо зі списку застосунків на годиннику або через опціональну плитку «Кривавиця», повертаючись до активної партії з нативною навігацією «Назад» і свайпом від лівого краю."

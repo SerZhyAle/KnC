@@ -7,9 +7,11 @@ import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameType
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 private class FakeWebKeyValueStore(
     private val rejectKeyPrefix: String? = null,
@@ -90,6 +92,18 @@ class WebStateStoreTest {
         )
         failingStore.save(WebGameState(freshLevel, GameMode.CLASSIC, stamp))
         assertEquals("precious-corrupt-data", failingKv.get(WebStateStore.KEY_SNAPSHOT))
+    }
+
+    @Test
+    fun soundIsOnUntilTurnedOffAndTheChoiceIsKept() {
+        val kv = FakeWebKeyValueStore()
+        assertTrue(WebStateStore(kv).loadSoundEnabled())
+
+        WebStateStore(kv).saveSoundEnabled(false)
+        assertFalse(WebStateStore(kv).loadSoundEnabled())
+
+        WebStateStore(kv).saveSoundEnabled(true)
+        assertTrue(WebStateStore(kv).loadSoundEnabled())
     }
 
     @Test

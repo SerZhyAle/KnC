@@ -2,6 +2,7 @@ package com.sza.knc.web
 
 import com.sza.knc.content.ContentCatalog
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.core.game.GameBoard
 import com.sza.knc.core.game.GameCell
 import com.sza.knc.core.game.GameEnemyType
@@ -22,27 +23,34 @@ import org.w3c.dom.CanvasRenderingContext2D
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.Image
 
-/** Loads canonical SVG sprites from `knc-content/` and notifies when any image finishes decoding. */
+/** Loads packaged board sprites and notifies when an image finishes loading or fails. */
 class WebSpriteCache(
     private val onImageReady: () -> Unit,
 ) {
     private val cache = mutableMapOf<String, Image>()
+    private val failed = mutableSetOf<String>()
 
-    fun spriteFor(assetId: String?): Image? {
-        if (assetId == null) return null
-        val existing = cache[assetId]
+    fun spriteFor(assetId: String?): Image? = assetId?.let(ContentCatalog::assetById)?.svgPath?.let(::imageFor)
+
+    fun hasFailure(paths: List<String>): Boolean = paths.any { it in failed }
+
+    fun imageFor(path: String): Image? {
+        val existing = cache[path]
         if (existing != null) {
             return existing.takeIf { it.complete && it.naturalWidth > 0 }
         }
-        val descriptor = ContentCatalog.assetById(assetId) ?: return null
         val image = Image()
         image.onload = {
             onImageReady()
             Unit
         }
-        image.onerror = { _, _, _, _, _ -> Unit }
-        image.src = "knc-content/${descriptor.svgPath}"
-        cache[assetId] = image
+        image.onerror = { _, _, _, _, _ ->
+            failed.add(path)
+            onImageReady()
+            Unit
+        }
+        cache[path] = image
+        image.src = "knc-content/$path"
         return null
     }
 }
@@ -58,12 +66,16 @@ private data class ModeSpriteSet(
     val kryvavitsa: Image?,
     val shadow: Image?,
     val exit: Image?,
+    val wall: Image? = null,
+    val artwork: HistoricalArtwork? = null,
+    val shadowVariants: List<Image> = emptyList(),
 )
 
 /** HTML5 Canvas renderer over [WebBoardGeometry], [WebPalette], and [GameGuideArrow]. */
 class WebCanvasRenderer(
     private val canvas: HTMLCanvasElement,
     private val sprites: WebSpriteCache,
+    private val onArtworkFailure: () -> Unit = {},
 ) {
     var lastMetrics: WebBoardMetrics? = null
         private set
@@ -75,8 +87,12 @@ class WebCanvasRenderer(
     private var animStartMs: Double = 0.0
     private var animFrameId: Int? = null
     private var latestState: WebGameState? = null
+    private var reportedFailure = false
+    var visibleHistoricalArtwork: HistoricalArtwork? = null
+        private set
 
     fun render(state: WebGameState) {
+        if (latestState?.mode != state.mode) reportedFailure = false
         latestState = state
         if (lastBoardKey != state.boardKey) {
             lastBoardKey = state.boardKey
@@ -152,8 +168,11 @@ class WebCanvasRenderer(
             return
         }
 
-        val colors = WebPalette.board(state.mode)
         val modSprites = resolveSprites(state.mode)
+        visibleHistoricalArtwork = modSprites.artwork
+        val baseColors = WebPalette.board(state.mode)
+        val colors = modSprites.artwork?.let { baseColors.copy(floor = it.floorColor) } ?: baseColors
+        if (modSprites.artwork != null) ctx.asDynamic().imageSmoothingEnabled = false
         val elapsed = Date.now() - animStartMs
         val progress = if (state.turnMoves.isEmpty() || prefersReducedMotion()) {
             1.0
@@ -198,6 +217,24 @@ class WebCanvasRenderer(
     }
 
     private fun resolveSprites(mode: GameMode): ModeSpriteSet {
+        val artwork = HistoricalArtwork.forMode(mode.name)
+        if (artwork != null) {
+            val frames = artwork.paths.associateWith(sprites::imageFor)
+            if (sprites.hasFailure(artwork.paths) && !reportedFailure) {
+                reportedFailure = true
+                onArtworkFailure()
+            }
+            if (frames.values.any { it == null }) return ModeSpriteSet(null, null, null, null)
+            return ModeSpriteSet(
+                player = frames.getValue(artwork.player),
+                kryvavitsa = frames.getValue(artwork.kryvavitsa),
+                shadow = frames.getValue(artwork.shadows.first()),
+                exit = frames.getValue(artwork.exit),
+                wall = frames.getValue(artwork.wall),
+                artwork = artwork,
+                shadowVariants = artwork.shadows.map { checkNotNull(frames.getValue(it)) },
+            )
+        }
         val mod = ContentMods.byGameMode(mode.name) ?: return ModeSpriteSet(null, null, null, null)
         return ModeSpriteSet(
             player = sprites.spriteFor(mod.assets.player),
@@ -223,8 +260,10 @@ class WebCanvasRenderer(
                 val top = metrics.cellTop(row)
                 when (cellKind) {
                     GameCell.WALL -> {
-                        ctx.fillStyle = colors.wall
+                        val wall = modSprites.wall
+                        ctx.fillStyle = if (wall == null) colors.wall else colors.floor
                         ctx.fillRect(left, top, cell, cell)
+                        if (wall != null) drawSprite(ctx, wall, left, top, cell, 1.0, pixelArt = true)
                     }
                     GameCell.EXIT -> drawExitCell(ctx, left, top, cell, colors, modSprites)
                     else -> {
@@ -256,7 +295,7 @@ class WebCanvasRenderer(
         ctx.fillRect(left, top, cell, cell)
         val sprite = modSprites.exit
         if (sprite != null) {
-            drawSprite(ctx, sprite, left, top, cell, alpha = 1.0)
+            drawSprite(ctx, sprite, left, top, cell, alpha = 1.0, pixelArt = modSprites.artwork != null)
             return
         }
         val stroke = max(EXIT_MIN_STROKE_PX, cell * EXIT_STROKE_FACTOR)
@@ -300,6 +339,7 @@ class WebCanvasRenderer(
                     colors,
                     modSprites,
                     1.0,
+                    enemy.id,
                 )
             }
         }
@@ -322,6 +362,7 @@ class WebCanvasRenderer(
                 colors,
                 modSprites,
                 1.0,
+                level.enemies.firstOrNull { it.position == move.to }?.id.orEmpty(),
             )
         }
     }
@@ -335,6 +376,7 @@ class WebCanvasRenderer(
         colors: WebBoardColors,
         modSprites: ModeSpriteSet,
         alpha: Double,
+        enemyId: String = "",
     ) {
         val color = when (actor) {
             CanvasActor.PLAYER -> colors.player
@@ -353,10 +395,12 @@ class WebCanvasRenderer(
         val sprite = when (actor) {
             CanvasActor.PLAYER -> modSprites.player
             CanvasActor.KRYVAVITSA -> modSprites.kryvavitsa
-            CanvasActor.SHADOW -> modSprites.shadow
+            CanvasActor.SHADOW -> modSprites.artwork?.let {
+                modSprites.shadowVariants[it.shadowIndex(enemyId)]
+            } ?: modSprites.shadow
         }
         if (sprite != null) {
-            drawSprite(ctx, sprite, left, top, cell, alpha)
+            drawSprite(ctx, sprite, left, top, cell, alpha, pixelArt = modSprites.artwork != null)
             ctx.restore()
             return
         }
@@ -382,12 +426,16 @@ class WebCanvasRenderer(
         top: Double,
         cell: Double,
         alpha: Double,
+        pixelArt: Boolean,
     ) {
         val inset = cell * SPRITE_INSET_FACTOR
         val side = (cell - inset * 2.0).coerceAtLeast(1.0)
         ctx.save()
         ctx.globalAlpha = alpha
-        ctx.drawImage(image, left + inset, top + inset, side, side)
+        val longest = maxOf(image.naturalWidth, image.naturalHeight)
+        val width = if (pixelArt) side * image.naturalWidth / longest else side
+        val height = if (pixelArt) side * image.naturalHeight / longest else side
+        ctx.drawImage(image, left + (cell - width) / 2, top + (cell - height) / 2, width, height)
         ctx.restore()
     }
 

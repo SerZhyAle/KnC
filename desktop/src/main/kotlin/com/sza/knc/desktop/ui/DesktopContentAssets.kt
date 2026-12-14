@@ -1,15 +1,20 @@
 package com.sza.knc.desktop.ui
 
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.toComposeImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.res.loadSvgPainter
 import androidx.compose.ui.unit.Density
 import com.sza.knc.content.ContentCatalog
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.desktop.DesktopLog
 import java.io.IOException
+import org.jetbrains.skia.Image
 
 /** The figure set of a visual mode that draws sprites instead of shapes. */
 class DesktopSprites(
@@ -17,7 +22,12 @@ class DesktopSprites(
     val kryvavitsa: Painter,
     val shadow: Painter,
     val exit: Painter,
-)
+    val wall: Painter? = null,
+    val historical: HistoricalArtwork? = null,
+    val shadowVariants: List<Painter> = emptyList(),
+) {
+    fun shadowFor(enemyId: String): Painter = historical?.let { shadowVariants[it.shadowIndex(enemyId)] } ?: shadow
+}
 
 /**
  * Every picture the window shows, read once at start-up on the launching thread so the UI thread
@@ -94,11 +104,36 @@ object DesktopContentAssets {
 
     /** Null when the mode draws shapes, or when a sprite is missing and shapes stand in for it. */
     fun sprites(mode: GameMode, density: Density): DesktopSprites? {
+        val historical = HistoricalArtwork.forMode(mode.name)
+        if (historical != null) {
+            val frames = mutableMapOf<String, Painter>()
+            for (path in historical.paths) {
+                frames[path] = historicalPainter(path) ?: return null
+            }
+            return DesktopSprites(
+                player = frames.getValue(historical.player),
+                kryvavitsa = frames.getValue(historical.kryvavitsa),
+                shadow = frames.getValue(historical.shadows.first()),
+                exit = frames.getValue(historical.exit),
+                wall = frames.getValue(historical.wall),
+                historical = historical,
+                shadowVariants = historical.shadows.map(frames::getValue),
+            )
+        }
         val assets = ContentMods.byGameMode(mode.name)?.assets ?: return null
         val player = assets.player?.let { painter(it, density) } ?: return null
         val kryvavitsa = assets.kryvavitsa?.let { painter(it, density) } ?: return null
         val shadow = assets.shadow?.let { painter(it, density) } ?: return null
         val exit = assets.exit?.let { painter(it, density) } ?: return null
         return DesktopSprites(player = player, kryvavitsa = kryvavitsa, shadow = shadow, exit = exit)
+    }
+
+    private fun historicalPainter(path: String): Painter? = try {
+        val bytes = javaClass.classLoader.getResourceAsStream(RESOURCE_ROOT + path)?.use { it.readBytes() }
+            ?: throw IOException("Missing classpath resource")
+        BitmapPainter(Image.makeFromEncoded(bytes).toComposeImageBitmap(), filterQuality = FilterQuality.None)
+    } catch (exception: Exception) {
+        DesktopLog.warn("Historical artwork $path could not be decoded", exception)
+        null
     }
 }

@@ -74,6 +74,7 @@ import androidx.compose.ui.window.WindowPosition
 import androidx.compose.ui.window.rememberWindowState
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameDirection
 import com.sza.knc.core.game.GameMode
@@ -116,10 +117,13 @@ private val HELP_GLYPH = 32.dp
 private val TOOLTIP_PADDING = 6.dp
 private const val STATUS_SEPARATOR = "   "
 private const val SYSTEM_THEME_POLL_MS = 1500L
+private const val AUTO_ADVANCE_DELAY_MS = 1_000L
 
 /** The modal dialog that is open over the window, if any. */
 private sealed interface DesktopDialogRequest {
     data object Diagnostics : DesktopDialogRequest
+
+    data object PersonalRecords : DesktopDialogRequest
 
     data object Rankings : DesktopDialogRequest
 
@@ -138,6 +142,8 @@ private class GameCommands(
 
     fun continueAfterOutcome() = show(session.continueAfterOutcome())
 
+    fun autoAdvanceIfUnchanged(expectedBoardKey: List<Any>) = show(session.autoAdvanceIfUnchanged(expectedBoardKey))
+
     fun restart() = show(session.restartLevel())
 
     fun selectMode(mode: GameMode) = show(session.selectMode(mode))
@@ -153,6 +159,10 @@ private class GameCommands(
     }
 
     fun startNewRun(gameType: GameType) = show(session.newRun(gameType))
+
+    fun resetPersonalRecords() = show(session.resetPersonalRecords())
+
+    fun dismissRunSummary() = show(session.dismissRunSummary())
 }
 
 private data class PlacementSample(
@@ -182,10 +192,12 @@ fun ApplicationScope.DesktopGameWindow(
     ),
     lastSubmissionFeedback: StateFlow<LeaderboardSubmissionFeedback> =
         MutableStateFlow(LeaderboardSubmissionFeedback.None),
+    onSoundChanged: (Boolean) -> Unit = {},
 ) {
     var game by remember { mutableStateOf(session.state) }
     var dialog by remember { mutableStateOf<DesktopDialogRequest?>(null) }
     var languageCode by remember { mutableStateOf(initialSaved.languageCode) }
+    var soundEnabled by remember { mutableStateOf(initialSaved.soundEnabled) }
     var themeMode by remember { mutableStateOf(initialSaved.themeMode) }
     var systemDark by remember { mutableStateOf(false) }
     var highContrast by remember { mutableStateOf(DesktopPalette.isHighContrast()) }
@@ -198,7 +210,20 @@ fun ApplicationScope.DesktopGameWindow(
     val chrome = remember(themeMode, systemDark, highContrast) {
         DesktopPalette.chrome(themeMode, systemDark, highContrast)
     }
-    val boardColors = remember(game.mode, highContrast) { DesktopPalette.board(game.mode, highContrast) }
+    val boardSprites = artwork.sprites(game.mode)
+    val historical = HistoricalArtwork.forMode(game.mode.name)
+    val boardColors = remember(game.mode, highContrast, boardSprites) {
+        val colors = DesktopPalette.board(game.mode, highContrast)
+        if (historical != null && boardSprites != null) colors.copy(floor = DesktopPalette.parseHex(historical.floorColor))
+        else colors
+    }
+    var showArtworkNotice by remember(game.mode) { mutableStateOf(historical != null && boardSprites == null) }
+    LaunchedEffect(game.mode) {
+        if (showArtworkNotice) {
+            delay(3_500)
+            showArtworkNotice = false
+        }
+    }
     val lastSubmission by lastSubmissionFeedback.collectAsState()
     val pressedKeys = remember { mutableSetOf<Key>() }
     val boardFocus = remember { FocusRequester() }
@@ -303,6 +328,13 @@ fun ApplicationScope.DesktopGameWindow(
                 delay(SYSTEM_THEME_POLL_MS)
             }
         }
+        LaunchedEffect(game.status, game.boardKey) {
+            if (game.status == GameStatus.LEVEL_WON) {
+                val targetBoardKey = game.boardKey
+                delay(AUTO_ADVANCE_DELAY_MS)
+                commands.autoAdvanceIfUnchanged(targetBoardKey)
+            }
+        }
         DisposableEffect(window, activationHandle) {
             activationHandle?.setActivationHandler {
                 DesktopSingleInstance.restoreForegroundWindow(window)
@@ -350,6 +382,11 @@ fun ApplicationScope.DesktopGameWindow(
             strings = strings,
             commands = commands,
             leaderboardEnabled = leaderboardClient.config.isActive,
+            soundEnabled = soundEnabled,
+            onSoundChanged = { enabled ->
+                soundEnabled = enabled
+                onSoundChanged(enabled)
+            },
             onHelp = { openGameHelp() },
             onDialog = { dialog = it },
             onOpenSettings = { page -> openOrRaiseSettings(page) },
@@ -376,13 +413,16 @@ fun ApplicationScope.DesktopGameWindow(
                         helpRegistry = helpRegistry,
                         onContinue = commands::continueAfterOutcome,
                     )
+                    if (showArtworkNotice) {
+                        Text(strings.content("game_mode_artwork_unavailable"), color = chrome.text)
+                    }
                     Box(modifier = Modifier.weight(1f).fillMaxWidth().padding(BOARD_PADDING)) {
                         // The board keeps its own geometry in right-to-left locales and is content-coloured (APP-STYLE s5).
                         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                             DesktopBoard(
                                 game = game,
                                 colors = boardColors,
-                                sprites = artwork.sprites(game.mode),
+                                sprites = boardSprites,
                                 description = boardDescription(game, strings),
                                 focusRequester = boardFocus,
                                 onDirection = commands::move,
@@ -427,7 +467,13 @@ fun ApplicationScope.DesktopGameWindow(
                                 Triple(DesktopLegendItem.WALL, mod.assets.legendWall, mod.helpStringKeys.legendWall),
                             )
                             legend.forEach { (item, assetId, textKey) ->
-                                LegendRow(item, artwork.legend(assetId), strings.content(textKey), boardColors, artwork.sprites(game.mode))
+                                val text = strings.content(textKey)
+                                if (item == DesktopLegendItem.SHADOW && boardSprites?.historical != null) {
+                                    boardSprites.shadowVariants.forEach { LegendRow(item, it, text, boardColors, boardSprites) }
+                                } else {
+                                    val painter = artwork.legend(assetId).takeIf { historical == null }
+                                    LegendRow(item, painter, text, boardColors, boardSprites)
+                                }
                             }
                         }
                         SectionTitle(strings["help_keys_title"])
@@ -479,7 +525,20 @@ fun ApplicationScope.DesktopGameWindow(
         }
 
         when (val open = dialog) {
-            null -> Unit
+            null -> {
+                val summary = game.runSummary
+                if (summary != null && game.status == GameStatus.GAME_OVER) {
+                    DesktopRunSummaryDialog(
+                        owner = window,
+                        strings = strings,
+                        summary = summary,
+                        chrome = chrome,
+                        onRestartLevel = commands::restart,
+                        onNewGame = { commands.startNewRun(game.gameType) },
+                        onClose = commands::dismissRunSummary,
+                    )
+                }
+            }
             DesktopDialogRequest.Diagnostics -> DesktopDiagnosticsDialog(
                 owner = window,
                 strings = strings,
@@ -487,6 +546,15 @@ fun ApplicationScope.DesktopGameWindow(
                 game = game,
                 chrome = chrome,
                 artwork = artwork,
+                onClose = { dialog = null },
+            )
+            DesktopDialogRequest.PersonalRecords -> DesktopPersonalRecordsDialog(
+                owner = window,
+                strings = strings,
+                store = game.personalRecords,
+                initialGameType = game.gameType,
+                chrome = chrome,
+                onResetRecords = commands::resetPersonalRecords,
                 onClose = { dialog = null },
             )
             DesktopDialogRequest.Rankings -> DesktopRankingsDialog(
@@ -523,6 +591,8 @@ private fun FrameWindowScope.DesktopMenuBar(
     strings: DesktopStrings,
     commands: GameCommands,
     leaderboardEnabled: Boolean,
+    soundEnabled: Boolean,
+    onSoundChanged: (Boolean) -> Unit,
     onHelp: () -> Unit,
     onDialog: (DesktopDialogRequest) -> Unit,
     onOpenSettings: (DesktopSettingsPage?) -> Unit,
@@ -537,15 +607,17 @@ private fun FrameWindowScope.DesktopMenuBar(
             add(strings.content("game_restart_level"))
             add(strings.content("game_skip_turn"))
             add(strings["action_continue"])
+            add(strings.content("records_title"))
             if (leaderboardEnabled) {
                 add(strings.content("leaderboard_menu_rankings"))
             }
             add(strings["menu_settings"])
+            add(strings.content("game_feedback_sound"))
             add(strings["action_exit"])
         },
     )
     val boardItems = DesktopMnemonics.assign(listOf(strings["board_square"], strings["board_round"]))
-    val modes = listOf(GameMode.CLASSIC, GameMode.KRYVAVITSA, GameMode.CONTRAST)
+    val modes = GameMode.entries
     val viewItems = DesktopMnemonics.assign(modes.map { modeDescription(it, strings) })
     val helpItems = DesktopMnemonics.assign(
         listOf(strings.content("game_help_title"), strings["menu_diagnostics"], strings["action_about"]),
@@ -580,20 +652,32 @@ private fun FrameWindowScope.DesktopMenuBar(
                 onClick = commands::continueAfterOutcome,
             )
             Separator()
+            Item(
+                text = gameItems[4].text,
+                mnemonic = gameItems[4].mnemonic,
+                onClick = { onDialog(DesktopDialogRequest.PersonalRecords) },
+            )
             if (leaderboardEnabled) {
                 Item(
-                    text = gameItems[4].text,
-                    mnemonic = gameItems[4].mnemonic,
+                    text = gameItems[5].text,
+                    mnemonic = gameItems[5].mnemonic,
                     onClick = { onDialog(DesktopDialogRequest.Rankings) },
                 )
             }
-            val settingsIndex = if (leaderboardEnabled) 5 else 4
-            val exitIndex = if (leaderboardEnabled) 6 else 5
+            val settingsIndex = if (leaderboardEnabled) 6 else 5
+            val soundIndex = settingsIndex + 1
+            val exitIndex = settingsIndex + 2
             Item(
                 text = gameItems[settingsIndex].text,
                 mnemonic = gameItems[settingsIndex].mnemonic,
                 shortcut = KeyShortcut(Key.Comma, ctrl = true),
                 onClick = { onOpenSettings(null) },
+            )
+            CheckboxItem(
+                text = gameItems[soundIndex].text,
+                checked = soundEnabled,
+                mnemonic = gameItems[soundIndex].mnemonic,
+                onCheckedChange = onSoundChanged,
             )
             Separator()
             Item(text = gameItems[exitIndex].text, mnemonic = gameItems[exitIndex].mnemonic, onClick = onExit)
@@ -614,7 +698,7 @@ private fun FrameWindowScope.DesktopMenuBar(
                     text = viewItems[index].text,
                     selected = game.mode == mode,
                     mnemonic = viewItems[index].mnemonic,
-                    shortcut = KeyShortcut(MODE_KEYS[index], ctrl = true),
+                    shortcut = MODE_KEYS.getOrNull(index)?.let { KeyShortcut(it, ctrl = true) },
                     onClick = { commands.selectMode(mode) },
                 )
             }
@@ -659,6 +743,7 @@ private fun StatusRow(
     val parts = listOf(
         strings.contentFormat("game_level", game.levelNumber),
         strings.contentFormat("game_score", stats.score),
+        strings.contentFormat("game_best_score", game.bestScore),
         strings.contentFormat("game_turns", stats.turns),
         board,
         strings.content(modeNameKey(game.mode)),
@@ -792,18 +877,17 @@ private fun messageFor(game: DesktopGameState, strings: DesktopStrings): String 
         return notice.backupFileName?.let { strings.format("status_storage_reset", it) }
             ?: strings["status_storage_reset_plain"]
     }
+    if (notice is DesktopNotice.RecordsReset) {
+        return strings.content("records_corrupted_reset")
+    }
     return when (game.status) {
-        GameStatus.LEVEL_WON -> strings.content("game_status_level_won") + " " + strings["status_won_hint"]
+        GameStatus.LEVEL_WON -> strings.contentFormat("game_level_complete_toast", game.levelNumber)
         GameStatus.GAME_OVER -> strings.content("game_defeat_toast") + " " + strings["status_lost_hint"]
         GameStatus.PLAYING -> strings["status_play_hint"]
     }
 }
 
-private fun modeNameKey(mode: GameMode): String = when (mode) {
-    GameMode.CLASSIC -> "game_mode_classic"
-    GameMode.KRYVAVITSA -> "game_mode_kryvavitsa"
-    GameMode.CONTRAST -> "game_mode_contrast"
-}
+internal fun modeNameKey(mode: GameMode): String = "game_mode_${mode.name.lowercase()}"
 
 /** "Name - what it changes", shared by the mode choices and the help. */
 internal fun modeDescription(mode: GameMode, strings: DesktopStrings): String {

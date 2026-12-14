@@ -14,7 +14,12 @@ class GameModeMenuManager(
 ) {
     private var activeDialog: AlertDialog? = null
 
-    fun show(current: GameMode, onHelp: () -> Unit, onSelected: (GameMode) -> Unit) {
+    fun show(
+        current: GameMode,
+        onHelp: () -> Unit,
+        onFeedbackSettings: () -> Unit,
+        onSelected: (GameMode) -> Unit,
+    ) {
         dismiss()
         val modes = GameMode.entries.toList()
         val labels = modes.map { mode -> describe(context, mode) }.toTypedArray()
@@ -28,6 +33,7 @@ class GameModeMenuManager(
                 dialog.dismiss()
             }
             .setNegativeButton(android.R.string.cancel, null)
+            .setNeutralButton(ContentR.string.game_feedback_settings) { _, _ -> onFeedbackSettings() }
             .setOnDismissListener {
                 if (activeDialog === dialogRef) {
                     activeDialog = null
@@ -53,6 +59,8 @@ class GameModeMenuManager(
                 GameMode.CLASSIC -> ContentR.string.game_mode_classic
                 GameMode.KRYVAVITSA -> ContentR.string.game_mode_kryvavitsa
                 GameMode.CONTRAST -> ContentR.string.game_mode_contrast
+                GameMode.ORIGINAL_1999 -> ContentR.string.game_mode_original_1999
+                GameMode.WINDOWS_2003 -> ContentR.string.game_mode_windows_2003
             }
         }
 
@@ -65,6 +73,8 @@ class GameModeMenuManager(
             GameMode.CLASSIC -> ContentR.string.game_mode_classic_hint
             GameMode.KRYVAVITSA -> ContentR.string.game_mode_kryvavitsa_hint
             GameMode.CONTRAST -> ContentR.string.game_mode_contrast_hint
+            GameMode.ORIGINAL_1999 -> ContentR.string.game_mode_original_1999_hint
+            GameMode.WINDOWS_2003 -> ContentR.string.game_mode_windows_2003_hint
         }
     }
 }

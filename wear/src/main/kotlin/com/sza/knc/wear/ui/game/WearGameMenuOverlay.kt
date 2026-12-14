@@ -12,6 +12,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.CheckBox
+import androidx.compose.material.icons.filled.CheckBoxOutlineBlank
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.GridView
@@ -33,10 +35,10 @@ import androidx.compose.ui.unit.dp
 import androidx.wear.compose.material.Icon
 import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.Text
-import com.sza.knc.content.ContentMods
 import com.sza.knc.content.R as ContentR
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.core.leaderboard.LeaderboardPanelLoadStatus
 import com.sza.knc.core.leaderboard.LeaderboardPanelState
 import com.sza.knc.core.leaderboard.LeaderboardSubmissionFeedback
@@ -50,6 +52,10 @@ data class WearGameMenuActions(
     val hasActiveRun: Boolean,
     val currentMode: GameMode,
     val currentGameType: GameType,
+    val soundEnabled: Boolean,
+    val hapticsEnabled: Boolean,
+    val onToggleSound: () -> Unit,
+    val onToggleHaptics: () -> Unit,
     val onSkipTurn: () -> Unit,
     val onRestartLevel: () -> Unit,
     val onNewGame: () -> Unit,
@@ -63,6 +69,8 @@ data class WearGameMenuActions(
     val leaderboardState: LeaderboardPanelState = LeaderboardPanelState(),
     val onRefreshRankings: () -> Unit = {},
     val onDeleteLeaderboardData: () -> Unit = {},
+    val personalRecords: PersonalRecordsStore = PersonalRecordsStore(),
+    val onResetPersonalRecords: () -> Unit = {},
 )
 
 private enum class WearMenuPage {
@@ -72,6 +80,8 @@ private enum class WearMenuPage {
     BOARD_TYPE_CONFIRM,
     RANKINGS,
     RANKINGS_DELETE_CONFIRM,
+    PERSONAL_RECORDS,
+    PERSONAL_RECORDS_RESET_CONFIRM,
 }
 
 @Composable
@@ -82,14 +92,17 @@ fun WearGameMenuOverlay(
 ) {
     var page by rememberSaveable { mutableStateOf(WearMenuPage.MAIN) }
     var pendingGameType by remember { mutableStateOf<GameType?>(null) }
+    var recordsTab by rememberSaveable { mutableStateOf(actions.currentGameType) }
 
     BackHandler {
         when (page) {
             WearMenuPage.MAIN -> actions.onDismiss()
             WearMenuPage.SKIN_PICKER,
             WearMenuPage.BOARD_TYPE_PICKER,
-            WearMenuPage.RANKINGS -> page = WearMenuPage.MAIN
+            WearMenuPage.RANKINGS,
+            WearMenuPage.PERSONAL_RECORDS -> page = WearMenuPage.MAIN
             WearMenuPage.RANKINGS_DELETE_CONFIRM -> page = WearMenuPage.RANKINGS
+            WearMenuPage.PERSONAL_RECORDS_RESET_CONFIRM -> page = WearMenuPage.PERSONAL_RECORDS
             WearMenuPage.BOARD_TYPE_CONFIRM -> {
                 pendingGameType = null
                 page = WearMenuPage.MAIN
@@ -111,6 +124,10 @@ fun WearGameMenuOverlay(
                 onOpenRankings = {
                     actions.onRefreshRankings()
                     page = WearMenuPage.RANKINGS
+                },
+                onOpenPersonalRecords = {
+                    recordsTab = actions.currentGameType
+                    page = WearMenuPage.PERSONAL_RECORDS
                 },
             )
             WearMenuPage.SKIN_PICKER -> SkinPickerPage(
@@ -165,6 +182,22 @@ fun WearGameMenuOverlay(
                 },
                 onCancel = { page = WearMenuPage.RANKINGS },
             )
+            WearMenuPage.PERSONAL_RECORDS -> PersonalRecordsPage(
+                store = actions.personalRecords,
+                selectedType = recordsTab,
+                scrollState = scrollState,
+                onSelectType = { recordsTab = it },
+                onRequestReset = { page = WearMenuPage.PERSONAL_RECORDS_RESET_CONFIRM },
+                onBack = { page = WearMenuPage.MAIN },
+            )
+            WearMenuPage.PERSONAL_RECORDS_RESET_CONFIRM -> PersonalRecordsResetConfirmPage(
+                scrollState = scrollState,
+                onConfirm = {
+                    actions.onResetPersonalRecords()
+                    page = WearMenuPage.PERSONAL_RECORDS
+                },
+                onCancel = { page = WearMenuPage.PERSONAL_RECORDS },
+            )
         }
     }
 }
@@ -176,9 +209,9 @@ private fun MainMenuPage(
     onOpenSkinPicker: () -> Unit,
     onOpenBoardTypePicker: () -> Unit,
     onOpenRankings: () -> Unit,
+    onOpenPersonalRecords: () -> Unit,
 ) {
-    val skinDescriptor = ContentMods.byGameMode(actions.currentMode.name)
-    val skinLabel = skinDescriptor?.let { stringResource(WearContentResolver.stringForKey(it.nameKey)) }
+    val skinLabel = stringResource(WearContentResolver.stringForKey("game_mode_${actions.currentMode.name.lowercase()}"))
     val typeLabel = stringResource(WearContentResolver.gameTypeLabelRes(actions.currentGameType))
 
     val items = buildList {
@@ -214,6 +247,14 @@ private fun MainMenuPage(
                 },
             ),
         )
+        add(
+            WearAction(
+                label = stringResource(ContentR.string.records_title),
+                secondaryLabel = typeLabel,
+                icon = { Icon(imageVector = Icons.Default.Leaderboard, contentDescription = null) },
+                onClick = onOpenPersonalRecords,
+            ),
+        )
         if (actions.leaderboardEnabled) {
             add(
                 WearAction(
@@ -240,6 +281,8 @@ private fun MainMenuPage(
                 onClick = onOpenBoardTypePicker,
             ),
         )
+        add(feedbackToggle(stringResource(ContentR.string.game_feedback_sound), actions.soundEnabled, actions.onToggleSound))
+        add(feedbackToggle(stringResource(ContentR.string.game_feedback_haptics), actions.hapticsEnabled, actions.onToggleHaptics))
         add(
             WearAction(
                 label = stringResource(R.string.wear_about_title),
@@ -277,6 +320,18 @@ private fun MainMenuPage(
     )
 }
 
+private fun feedbackToggle(label: String, checked: Boolean, onClick: () -> Unit) = WearAction(
+    label = label,
+    checked = checked,
+    icon = {
+        Icon(
+            imageVector = if (checked) Icons.Default.CheckBox else Icons.Default.CheckBoxOutlineBlank,
+            contentDescription = null,
+        )
+    },
+    onClick = onClick,
+)
+
 @Composable
 private fun SkinPickerPage(
     currentMode: GameMode,
@@ -287,11 +342,13 @@ private fun SkinPickerPage(
 ) {
     val items = buildList {
         GameMode.entries.forEach { mode ->
-            val descriptor = ContentMods.byGameMode(mode.name)
-            val label = descriptor?.let { stringResource(WearContentResolver.stringForKey(it.nameKey)) } ?: mode.name
+            val nameKey = "game_mode_${mode.name.lowercase()}"
+            val name = stringResource(WearContentResolver.stringForKey(nameKey))
+            val hint = stringResource(WearContentResolver.stringForKey("${nameKey}_hint"))
             add(
                 WearAction(
-                    label = label,
+                    label = name,
+                    secondaryLabel = hint,
                     primary = mode == currentMode,
                     onClick = { onSelect(mode) },
                 ),
@@ -576,6 +633,162 @@ private fun RankingsDeleteConfirmPage(
             )
             Text(
                 text = stringResource(ContentR.string.leaderboard_delete_confirm),
+                style = MaterialTheme.typography.caption2,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+            )
+        },
+        onDismiss = onCancel,
+        scrollState = scrollState,
+    )
+}
+
+@Composable
+private fun PersonalRecordsPage(
+    store: PersonalRecordsStore,
+    selectedType: GameType,
+    scrollState: ScrollState,
+    onSelectType: (GameType) -> Unit,
+    onRequestReset: () -> Unit,
+    onBack: () -> Unit,
+) {
+    val section = store.forGameType(selectedType)
+    val otherType = if (selectedType == GameType.ROUND_FIXED) GameType.SQUARE_GROWING else GameType.ROUND_FIXED
+    val currentLabel = stringResource(WearContentResolver.gameTypeLabelRes(selectedType))
+    val otherLabel = stringResource(WearContentResolver.gameTypeLabelRes(otherType))
+
+    val items = buildList {
+        add(
+            WearAction(
+                label = otherLabel,
+                secondaryLabel = currentLabel,
+                icon = { Icon(imageVector = Icons.Default.GridView, contentDescription = null) },
+                onClick = { onSelectType(otherType) },
+            ),
+        )
+        section.topRuns.take(PersonalRecordsStore.WEAR_MAX_TOP_RUNS).forEachIndexed { index, run ->
+            add(
+                WearAction(
+                    label = stringResource(
+                        ContentR.string.records_run_row,
+                        index + 1,
+                        PersonalRecordsStore.formatEpochDate(run.completedAtEpochMillis),
+                        run.score,
+                        run.levelReached,
+                        run.turns,
+                    ),
+                    onClick = {},
+                ),
+            )
+        }
+        add(
+            WearAction(
+                label = stringResource(ContentR.string.records_reset),
+                icon = { Icon(imageVector = Icons.Default.Delete, contentDescription = null) },
+                destructive = true,
+                onClick = onRequestReset,
+            ),
+        )
+        add(
+            WearAction(
+                label = stringResource(R.string.wear_navigate_back),
+                icon = { Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null) },
+                onClick = onBack,
+            ),
+        )
+    }
+
+    WearActionColumn(
+        actions = items,
+        header = {
+            Text(
+                text = stringResource(ContentR.string.records_title),
+                style = MaterialTheme.typography.caption1,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            )
+            Text(
+                text = currentLabel,
+                style = MaterialTheme.typography.caption2,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 2.dp),
+            )
+            if (section.isEmpty) {
+                Text(
+                    text = stringResource(ContentR.string.records_empty),
+                    style = MaterialTheme.typography.caption2,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),
+                )
+            } else {
+                Text(
+                    text = stringResource(ContentR.string.records_best_score, section.bestScore),
+                    style = MaterialTheme.typography.caption2,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                )
+                if (section.hasFinishedRuns) {
+                    Text(
+                        text = stringResource(ContentR.string.records_deepest_level, section.deepestLevel),
+                        style = MaterialTheme.typography.caption2,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    )
+                    Text(
+                        text = stringResource(ContentR.string.records_longest_streak, section.longestStreak),
+                        style = MaterialTheme.typography.caption2,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    )
+                    Text(
+                        text = stringResource(ContentR.string.records_total_games, section.totalGames),
+                        style = MaterialTheme.typography.caption2,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    )
+                    Text(
+                        text = stringResource(ContentR.string.records_total_shadows, section.totalShadowsCrushed),
+                        style = MaterialTheme.typography.caption2,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+                    )
+                }
+            }
+        },
+        onDismiss = onBack,
+        scrollState = scrollState,
+    )
+}
+
+@Composable
+private fun PersonalRecordsResetConfirmPage(
+    scrollState: ScrollState,
+    onConfirm: () -> Unit,
+    onCancel: () -> Unit,
+) {
+    val items = listOf(
+        WearAction(
+            label = stringResource(ContentR.string.records_reset),
+            destructive = true,
+            onClick = onConfirm,
+        ),
+        WearAction(
+            label = stringResource(R.string.wear_action_cancel),
+            onClick = onCancel,
+        ),
+    )
+
+    WearActionColumn(
+        actions = items,
+        header = {
+            Text(
+                text = stringResource(ContentR.string.records_reset),
+                style = MaterialTheme.typography.caption1,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+            )
+            Text(
+                text = stringResource(ContentR.string.records_reset_confirm),
                 style = MaterialTheme.typography.caption2,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp),

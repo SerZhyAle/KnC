@@ -1,5 +1,7 @@
 package com.sza.knc.desktop.game
 
+import com.sza.knc.content.GameCue
+import com.sza.knc.content.GameFeedback
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameActor
 import com.sza.knc.core.game.GameBoard
@@ -26,6 +28,7 @@ import kotlin.test.assertTrue
 class DesktopGameSessionTest {
     private val stamp = BuildStamp(appVersion = "0.0.0-test")
     private val saves = mutableListOf<DesktopGameState>()
+    private val feedback = mutableListOf<GameFeedback>()
 
     private fun session(
         snapshot: GameStateSnapshot? = null,
@@ -37,6 +40,7 @@ class DesktopGameSessionTest {
         buildStamp = stamp,
         persist = { saves += it },
         seedSource = GameSeedSource { CLOCK },
+        onTurnFeedback = { feedback += it },
     )
 
     private fun generatedLevel(gameType: GameType, levelNumber: Int): GameLevelState =
@@ -271,6 +275,74 @@ class DesktopGameSessionTest {
         assertEquals(before.levelNumber, after.levelNumber)
         assertEquals(GameStatus.PLAYING, after.status)
         assertNotEquals(before.boardKey, after.boardKey)
+    }
+
+    @Test
+    fun autoAdvanceAdvancesWonBoardOnceAndIgnoresStaleCallbacks() {
+        val winLevel = craftedLevel(
+            "......PE",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "K.......",
+        )
+        val autoSession = session(snapshot = snapshotOf(winLevel))
+        val won = autoSession.move(GameDirection.RIGHT)
+        assertEquals(GameStatus.LEVEL_WON, won.status)
+        val wonBoardKey = won.boardKey
+
+        // Wrong board key is ignored.
+        val wrongKey = autoSession.autoAdvanceIfUnchanged(listOf(999, 0L))
+        assertEquals(GameStatus.LEVEL_WON, wrongKey.status)
+        assertEquals(1, wrongKey.levelNumber)
+
+        // Matching board key advances once to level 2.
+        val advanced = autoSession.autoAdvanceIfUnchanged(wonBoardKey)
+        assertEquals(2, advanced.levelNumber)
+        assertEquals(GameStatus.PLAYING, advanced.status)
+
+        // Re-firing the same timer after advancing is a no-op.
+        val secondFire = autoSession.autoAdvanceIfUnchanged(wonBoardKey)
+        assertEquals(advanced, secondFire)
+
+        // Manual continue before timer fires also prevents double-advance.
+        val manualSession = session(snapshot = snapshotOf(winLevel))
+        val manualWon = manualSession.move(GameDirection.RIGHT)
+        assertEquals(GameStatus.LEVEL_WON, manualWon.status)
+        val afterManual = manualSession.continueAfterOutcome()
+        assertEquals(2, afterManual.levelNumber)
+        assertEquals(afterManual, manualSession.autoAdvanceIfUnchanged(manualWon.boardKey))
+    }
+
+    @Test
+    fun movesBlockedMovesAndSkippedTurnsReportTheirFeedback() {
+        val level = craftedLevel(
+            "P......E",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            ".......K",
+        )
+        val session = session(snapshot = snapshotOf(level), mode = GameMode.KRYVAVITSA)
+
+        session.move(GameDirection.UP)
+        session.move(GameDirection.RIGHT)
+        session.skipTurn()
+
+        assertEquals(
+            listOf(
+                GameFeedback(GameCue.BLOCKED, stomp = true, haptic = null),
+                GameFeedback(GameCue.STEP, stomp = true, haptic = null),
+                GameFeedback(action = null, stomp = true, haptic = null),
+            ),
+            feedback,
+        )
     }
 
     private companion object {

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The launcher icon at 48 dp, centred (WO-V15). It must keep pointing at the launcher icon itself. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="48dp"
+        android:height="48dp"
+        android:drawable="@drawable/knc_launcher"
+        android:gravity="center" />
+</layer-list>

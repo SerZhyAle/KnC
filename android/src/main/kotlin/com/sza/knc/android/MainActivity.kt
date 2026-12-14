@@ -14,11 +14,13 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.sza.knc.android.databinding.ActivityGameBinding
 import com.sza.knc.android.ui.game.GameBoardView
 import com.sza.knc.android.ui.game.GameUiState
@@ -34,7 +36,9 @@ import com.sza.knc.android.ui.game.helpers.GamepadNavIntent
 import com.sza.knc.android.ui.game.helpers.GamepadNavigationTranslator
 import com.sza.knc.android.ui.game.helpers.HelpLayerController
 import com.sza.knc.android.ui.game.helpers.HelpLayerItem
+import com.sza.knc.android.ui.game.helpers.PersonalRecordsDialogManager
 import com.sza.knc.android.ui.game.helpers.RankingsDialogManager
+import com.sza.knc.android.ui.game.helpers.RunSummaryDialogManager
 import com.sza.knc.android.ui.game.helpers.ResetButtonAction
 import com.sza.knc.android.util.applySystemBarAndCutoutInsets
 import com.sza.knc.android.util.applySystemBarIconContrast
@@ -43,6 +47,7 @@ import com.sza.knc.android.util.setHelpTooltip
 import com.sza.knc.android.widget.BackSource
 import com.sza.knc.android.widget.GameLaunchRouting
 import com.sza.knc.android.widget.RootBackDecision
+import com.sza.knc.content.AndroidGameFeedback
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.content.R as ContentR
 import com.sza.knc.core.game.GameBoardValidationError
@@ -68,6 +73,8 @@ class MainActivity : AppCompatActivity() {
     private lateinit var modeMenuManager: GameModeMenuManager
     private lateinit var typeMenuManager: GameTypeMenuManager
     private lateinit var rankingsDialogManager: RankingsDialogManager
+    private lateinit var personalRecordsDialogManager: PersonalRecordsDialogManager
+    private lateinit var runSummaryDialogManager: RunSummaryDialogManager
     private lateinit var helpLayer: HelpLayerController
 
     private var lastShownOutcomeKey: String? = null
@@ -75,6 +82,8 @@ class MainActivity : AppCompatActivity() {
     private var scheduledAutoAdvanceBoardId: Long? = null
     private var defaultResetTint: ColorStateList? = null
     private var defaultResetTextColors: ColorStateList? = null
+    private lateinit var feedback: AndroidGameFeedback
+    private var feedbackDialog: AlertDialog? = null
 
     private val accessibilityLabels by lazy(LazyThreadSafetyMode.NONE) {
         GameBoardAccessibilityLabels(
@@ -87,6 +96,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        feedback = AndroidGameFeedback(this, soundDefault = true)
         binding = ActivityGameBinding.inflate(layoutInflater)
         setContentView(binding.root)
         applySystemBarAndCutoutInsets(binding.root)
@@ -111,13 +121,20 @@ class MainActivity : AppCompatActivity() {
         dismissOpenDialogs()
     }
 
+    override fun onStart() {
+        super.onStart()
+        feedback.start()
+    }
+
     override fun onStop() {
+        feedback.stop()
         cancelAutoAdvance()
         viewModel.persistProgressIfNeeded()
         super.onStop()
     }
 
     override fun onDestroy() {
+        feedback.close()
         cancelAutoAdvance()
         dismissOpenDialogs()
         super.onDestroy()
@@ -207,13 +224,19 @@ class MainActivity : AppCompatActivity() {
         modeMenuManager = GameModeMenuManager(this)
         typeMenuManager = GameTypeMenuManager(this)
         rankingsDialogManager = RankingsDialogManager(this)
+        personalRecordsDialogManager = PersonalRecordsDialogManager(this)
+        runSummaryDialogManager = RunSummaryDialogManager(this)
         helpLayer = HelpLayerController(findViewById(android.R.id.content), binding.btnGameHelp)
 
         binding.btnGameSkip.setOnClickListener { viewModel.skipTurn() }
         binding.btnGameRestartLevel.setOnClickListener { viewModel.restartCurrentLevel() }
         binding.btnGameBack.setOnClickListener { handleBackNavigation(BackSource.TITLE_BUTTON) }
         binding.btnGameMode.setOnClickListener {
-            modeMenuManager.show(currentMode(), onHelp = { openHelp("android.game_mode_picker_title") }) {
+            modeMenuManager.show(
+                currentMode(),
+                onHelp = { openHelp("android.game_mode_picker_title") },
+                onFeedbackSettings = ::showFeedbackSettings,
+            ) {
                 selected -> viewModel.setMode(selected)
             }
         }
@@ -236,6 +259,9 @@ class MainActivity : AppCompatActivity() {
         binding.btnGameAbout.setOnClickListener {
             startActivity(GameLaunchRouting.createAboutIntent(this, currentMode()))
         }
+        binding.btnGameRecords.setOnClickListener {
+            openPersonalRecordsDialog()
+        }
         binding.btnGameRankings.isVisible = viewModel.isLeaderboardEnabled
         binding.btnGameRankings.setOnClickListener {
             openRankingsDialog()
@@ -255,9 +281,27 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+    private fun showFeedbackSettings() {
+        val labels = arrayOf(getText(ContentR.string.game_feedback_sound), getText(ContentR.string.game_feedback_haptics))
+        feedbackDialog = MaterialAlertDialogBuilder(this)
+            .setTitle(ContentR.string.game_feedback_settings)
+            .setMultiChoiceItems(labels, booleanArrayOf(feedback.soundEnabled, feedback.hapticsEnabled)) { _, item, enabled ->
+                when (item) {
+                    0 -> feedback.enableSound(enabled)
+                    1 -> feedback.enableHaptics(enabled)
+                }
+            }
+            .setPositiveButton(android.R.string.ok, null)
+            .setOnDismissListener { feedbackDialog = null }
+            .show()
+    }
+
     private fun observeData() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    viewModel.turnFeedback.collect { feedback.play(it, boardView) }
+                }
                 launch {
                     viewModel.state.collect { state -> render(state) }
                 }
@@ -268,8 +312,23 @@ class MainActivity : AppCompatActivity() {
                         }
                     }
                 }
+                launch {
+                    viewModel.personalRecords.collect { records ->
+                        if (::personalRecordsDialogManager.isInitialized && personalRecordsDialogManager.isOpen) {
+                            personalRecordsDialogManager.update(records)
+                        }
+                    }
+                }
             }
         }
+    }
+
+    private fun openPersonalRecordsDialog() {
+        personalRecordsDialogManager.show(
+            store = viewModel.personalRecords.value,
+            initialGameType = currentGameType(),
+            onResetRecords = viewModel::resetPersonalRecords,
+        )
     }
 
     private fun openRankingsDialog() {
@@ -369,7 +428,8 @@ class MainActivity : AppCompatActivity() {
                 anchor = "mode",
                 view = binding.btnGameMode,
                 label = getString(ContentR.string.game_mode_picker_title),
-                explanation = getString(ContentR.string.game_help_visual_mode),
+                explanation = getString(ContentR.string.game_help_visual_mode) + " " +
+                    getString(ContentR.string.game_help_feedback),
                 disabledReason = loadingDisabled,
             ),
             HelpLayerItem(
@@ -451,6 +511,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun dismissOpenDialogs() {
+        feedbackDialog?.dismiss()
         if (::helpLayer.isInitialized) {
             helpLayer.dismiss()
         }
@@ -463,6 +524,12 @@ class MainActivity : AppCompatActivity() {
         if (::rankingsDialogManager.isInitialized) {
             rankingsDialogManager.dismiss()
         }
+        if (::personalRecordsDialogManager.isInitialized) {
+            personalRecordsDialogManager.dismiss()
+        }
+        if (::runSummaryDialogManager.isInitialized) {
+            runSummaryDialogManager.dismiss()
+        }
     }
 
     private fun isActionControlFocused(): Boolean {
@@ -472,6 +539,7 @@ class MainActivity : AppCompatActivity() {
             focused === binding.btnGameRestartLevel ||
             focused === binding.btnGameHelp ||
             focused === binding.btnGameAbout ||
+            focused === binding.btnGameRecords ||
             focused === binding.btnGameRankings ||
             focused === binding.btnGameMode ||
             focused === binding.btnGameType ||
@@ -549,8 +617,30 @@ class MainActivity : AppCompatActivity() {
         boardView.setRenderState(renderMapper.map(ready, accessibilityLabels))
         binding.txtGameLevel.text = getString(ContentR.string.game_level, ready.levelNumber)
         binding.txtGameScore.text = getString(ContentR.string.game_score, ready.score)
+        binding.txtGameBest.text = getString(ContentR.string.game_best_score, ready.bestScore)
         binding.txtGameTurns.text = getString(ContentR.string.game_turns, ready.turns)
         bindModeAndTypeLabels(ready.mode, ready.gameType)
+        if (ready.recordsResetNotice) {
+            Toast.makeText(this, ContentR.string.records_corrupted_reset, Toast.LENGTH_SHORT).show()
+            viewModel.dismissRecordsResetNotice()
+        }
+        val summary = ready.runSummary
+        if (summary != null && ready.levelState.status == GameStatus.GAME_OVER && !runSummaryDialogManager.isOpen) {
+            runSummaryDialogManager.show(
+                summary = summary,
+                onRestartLevel = {
+                    viewModel.dismissRunSummary()
+                    viewModel.restartLevel()
+                },
+                onNewGame = {
+                    viewModel.dismissRunSummary()
+                    viewModel.startNewGame()
+                },
+                onDismiss = { viewModel.dismissRunSummary() },
+            )
+        } else if (summary == null && ::runSummaryDialogManager.isInitialized && runSummaryDialogManager.isOpen) {
+            runSummaryDialogManager.dismiss()
+        }
         maybeShowOutcomeToast(ready)
         maybeScheduleAutoAdvance(ready)
     }

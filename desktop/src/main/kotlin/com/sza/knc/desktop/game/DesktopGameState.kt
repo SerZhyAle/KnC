@@ -8,6 +8,8 @@ import com.sza.knc.core.game.GameMoveRejectReason
 import com.sza.knc.core.game.GamePosition
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsStore
+import com.sza.knc.core.game.RunSummary
 
 /** A one-shot message shown in the status line until the next game action. */
 sealed interface DesktopNotice {
@@ -15,6 +17,9 @@ sealed interface DesktopNotice {
 
     /** The saved game could not be read: it was kept as [backupFileName] and a new run started. */
     data class StorageReset(val backupFileName: String?) : DesktopNotice
+
+    /** Saved personal records were unreadable and have been reset without touching the active game. */
+    data object RecordsReset : DesktopNotice
 }
 
 /** One actor step of the last accepted turn; [enemyType] is null for the player. */
@@ -41,10 +46,13 @@ data class DesktopGameState(
     val turnMoves: List<DesktopActorMove> = emptyList(),
     val defeatLink: DesktopDefeatLink? = null,
     val turnSerial: Int = 0,
+    val personalRecords: PersonalRecordsStore = PersonalRecordsStore(),
+    val runSummary: RunSummary? = null,
 ) {
     val gameType: GameType get() = levelState.config.gameType
     val status: GameStatus get() = levelState.status
     val levelNumber: Int get() = levelState.config.levelNumber
+    val bestScore: Int get() = personalRecords.liveBestScore(gameType, levelState.stats.score, levelState.stats.highScore)
     val canMove: Boolean get() = levelState.status == GameStatus.PLAYING
 
     /** True once the run holds progress that a new run would discard. */

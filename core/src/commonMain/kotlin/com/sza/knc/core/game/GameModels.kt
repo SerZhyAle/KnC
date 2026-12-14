@@ -43,7 +43,9 @@ enum class GameEnemyType {
 enum class GameMode {
     CLASSIC,
     KRYVAVITSA,
-    CONTRAST;
+    CONTRAST,
+    ORIGINAL_1999,
+    WINDOWS_2003;
 
     companion object {
         fun fromStorageName(name: String?): GameMode = entries.firstOrNull { it.name == name } ?: CLASSIC
@@ -253,7 +255,8 @@ data class GameStats(
     val levelsCompleted: Int = 0,
     val survivalStreak: Int = 0,
     val score: Int = 0,
-    val highScore: Int = 0
+    val highScore: Int = 0,
+    val shadowsCrushed: Int = 0
 )
 
 data class GameLevelState(

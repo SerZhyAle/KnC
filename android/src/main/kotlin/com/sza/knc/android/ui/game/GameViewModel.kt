@@ -6,6 +6,7 @@ import com.sza.knc.android.data.GameSnapshotLoadResult
 import com.sza.knc.android.data.GameStateRepository
 import com.sza.knc.android.util.KncLogger
 import com.sza.knc.content.ContentBuildInfo
+import com.sza.knc.content.GameFeedback
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameBoardGenerator
 import com.sza.knc.core.game.GameDirection
@@ -20,7 +21,10 @@ import com.sza.knc.core.game.GameSeedSource
 import com.sza.knc.core.game.GameStateSnapshot
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameTurnResult
+import com.sza.knc.core.game.feedback
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsLoadResult
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.core.leaderboard.LeaderboardClient
 import com.sza.knc.core.leaderboard.LeaderboardClientConfig
 import com.sza.knc.core.leaderboard.LeaderboardClientOutcome
@@ -37,8 +41,12 @@ import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -75,6 +83,13 @@ class GameViewModel(
     private val _state = MutableStateFlow<GameUiState>(GameUiState.Loading)
     val state: StateFlow<GameUiState> = _state.asStateFlow()
 
+    /** Sound and haptics of the turn just played; a turn nobody is watching is dropped, never replayed. */
+    private val _turnFeedback = MutableSharedFlow<GameFeedback>(extraBufferCapacity = 1, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    val turnFeedback: SharedFlow<GameFeedback> = _turnFeedback.asSharedFlow()
+
+    private val _personalRecords = MutableStateFlow(PersonalRecordsStore())
+    val personalRecords: StateFlow<PersonalRecordsStore> = _personalRecords.asStateFlow()
+
     val isLeaderboardEnabled: Boolean
         get() = leaderboardClient.config.isActive
 
@@ -105,6 +120,8 @@ class GameViewModel(
     private var currentMode: GameMode = GameMode.CLASSIC
     private var currentGameType: GameType = GameType.SQUARE_GROWING
     private var nextBoardInstanceId: Long = 0L
+    private var runMaxStreak: Int = 0
+    private var recordsResetNoticePending: Boolean = false
     @Volatile
     private var lastPersistedFingerprint: PersistedRunFingerprint? = null
 
@@ -118,14 +135,17 @@ class GameViewModel(
                 _state.value = GameUiState.Loading
                 currentMode = repository.loadMode()
                 currentGameType = repository.loadPreferredGameType()
+                loadPersonalRecordsLocked()
 
                 when (val loaded = repository.loadSnapshot()) {
                     GameSnapshotLoadResult.Missing -> {
+                        runMaxStreak = 0
                         val initial = boardGenerator.createInitialState(levelConfigFor(currentGameType, levelNumber = 1))
                         publishAndPersistLocked(newReadyState(initial))
                         leaderboardTracker.onRunStarted(initial, customBoard = false)
                     }
                     is GameSnapshotLoadResult.Corrupted -> {
+                        runMaxStreak = 0
                         leaderboardTracker.onRunInvalidated()
                         _state.value = GameUiState.Error(
                             message = loaded.reason,
@@ -134,6 +154,8 @@ class GameViewModel(
                         )
                     }
                     is GameSnapshotLoadResult.Valid -> {
+                        migrateSnapshotHighScoreLocked(loaded.snapshot)
+                        runMaxStreak = loaded.snapshot.stats.survivalStreak
                         leaderboardTracker.onRestoredRun()
                         restoreValidSnapshotLocked(loaded.snapshot)
                     }
@@ -147,6 +169,7 @@ class GameViewModel(
             stateMutex.withLock {
                 val previousSeed = (_state.value as? GameUiState.Ready)?.levelState?.config?.seed
                 currentGameType = gameType
+                runMaxStreak = 0
                 withContext(NonCancellable) {
                     repository.savePreferredGameType(gameType)
                 }
@@ -165,6 +188,7 @@ class GameViewModel(
                 val ready = _state.value as? GameUiState.Ready
                 if (gameType == currentGameType && ready != null) return@withLock
                 currentGameType = gameType
+                runMaxStreak = 0
                 withContext(NonCancellable) {
                     repository.savePreferredGameType(gameType)
                 }
@@ -460,6 +484,8 @@ class GameViewModel(
             buildStamp = buildStamp,
             boardInstanceId = nextBoardInstanceId(),
             showIntroHint = levelState.stats.turns == 0,
+            bestScore = _personalRecords.value.liveBestScore(levelState.config.gameType, levelState.stats.score, levelState.stats.highScore),
+            recordsResetNotice = consumeRecordsResetNoticeLocked(),
         )
         _state.value = ensurePlayableOnResumeLocked(restored)
     }
@@ -518,11 +544,76 @@ class GameViewModel(
                 storageReset = false,
                 boardInstanceId = nextBoardInstanceId(),
                 showIntroHint = true,
+                bestScore = _personalRecords.value.liveBestScore(restartedState.config.gameType, restartedState.stats.score, restartedState.stats.highScore),
+                runSummary = null,
             )
         )
     }
 
+    fun resetPersonalRecords() {
+        launchGuarded("resetPersonalRecords") {
+            stateMutex.withLock {
+                val empty = PersonalRecordsStore()
+                _personalRecords.value = empty
+                withContext(NonCancellable) {
+                    repository.clearPersonalRecords()
+                }
+                val current = _state.value as? GameUiState.Ready ?: return@withLock
+                _state.value = current.copy(
+                    bestScore = empty.liveBestScore(current.gameType, current.score, current.levelState.stats.highScore),
+                )
+            }
+        }
+    }
+
+    fun dismissRunSummary() {
+        val current = _state.value as? GameUiState.Ready ?: return
+        if (current.runSummary != null) {
+            _state.value = current.copy(runSummary = null)
+        }
+    }
+
+    fun dismissRecordsResetNotice() {
+        val current = _state.value as? GameUiState.Ready ?: return
+        if (current.recordsResetNotice) {
+            _state.value = current.copy(recordsResetNotice = false)
+        }
+    }
+
+    private suspend fun loadPersonalRecordsLocked() {
+        when (val loaded = repository.loadPersonalRecords()) {
+            PersonalRecordsLoadResult.Missing -> _personalRecords.value = PersonalRecordsStore()
+            is PersonalRecordsLoadResult.Valid -> _personalRecords.value = loaded.store
+            is PersonalRecordsLoadResult.Corrupted -> {
+                KncLogger.w(TAG, "Resetting unreadable personal records: ${loaded.reason}")
+                _personalRecords.value = PersonalRecordsStore()
+                recordsResetNoticePending = true
+                withContext(NonCancellable) {
+                    repository.clearPersonalRecords()
+                }
+            }
+        }
+    }
+
+    private suspend fun migrateSnapshotHighScoreLocked(snapshot: GameStateSnapshot) {
+        val current = _personalRecords.value
+        val migrated = current.migrateFromSnapshotHighScore(snapshot.config.gameType, snapshot.stats.highScore)
+        if (migrated != current) {
+            _personalRecords.value = migrated
+            withContext(NonCancellable) {
+                repository.savePersonalRecords(migrated)
+            }
+        }
+    }
+
+    private fun consumeRecordsResetNoticeLocked(): Boolean {
+        val pending = recordsResetNoticePending
+        recordsResetNoticePending = false
+        return pending
+    }
+
     private suspend fun applyTurnResultLocked(ready: GameUiState.Ready, result: GameTurnResult) {
+        result.feedback(ready.mode)?.let(_turnFeedback::tryEmit)
         if (!result.accepted) {
             _state.value = ready.copy(
                 lastRejectReason = result.rejectReason,
@@ -530,6 +621,24 @@ class GameViewModel(
             )
             return
         }
+        runMaxStreak = maxOf(runMaxStreak, ready.levelState.stats.survivalStreak, result.state.stats.survivalStreak)
+        val summary = if (result.state.status == GameStatus.GAME_OVER) {
+            val outcome = _personalRecords.value.recordFinishedRun(
+                gameType = ready.gameType,
+                levelState = result.state,
+                completedAtEpochMillis = clockMillis(),
+                runMaxStreak = runMaxStreak,
+                maxTopRuns = PersonalRecordsStore.DEFAULT_MAX_TOP_RUNS,
+            )
+            _personalRecords.value = outcome.store
+            withContext(NonCancellable) {
+                repository.savePersonalRecords(outcome.store)
+            }
+            outcome.summary
+        } else {
+            null
+        }
+        val liveBest = _personalRecords.value.liveBestScore(ready.gameType, result.state.stats.score, result.state.stats.highScore)
         publishAndPersistLocked(
             ready.copy(
                 levelState = result.state,
@@ -539,6 +648,8 @@ class GameViewModel(
                 turnMoves = result.toActorMoves(),
                 storageReset = false,
                 showIntroHint = false,
+                bestScore = liveBest,
+                runSummary = summary,
             )
         )
     }
@@ -582,6 +693,8 @@ class GameViewModel(
         buildStamp = buildStamp,
         boardInstanceId = nextBoardInstanceId(),
         showIntroHint = true,
+        bestScore = _personalRecords.value.liveBestScore(levelState.config.gameType, levelState.stats.score, levelState.stats.highScore),
+        recordsResetNotice = consumeRecordsResetNoticeLocked(),
     )
 
     private fun nextBoardInstanceId(): Long {

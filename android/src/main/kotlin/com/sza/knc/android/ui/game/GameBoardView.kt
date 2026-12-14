@@ -6,6 +6,10 @@ import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.drawable.Drawable
+import android.graphics.drawable.BitmapDrawable
+import android.widget.Toast
+import com.sza.knc.content.HistoricalArtwork
+import com.sza.knc.content.R as ContentR
 import android.os.SystemClock
 import android.util.AttributeSet
 import android.view.GestureDetector
@@ -299,13 +303,16 @@ class GameBoardView @JvmOverloads constructor(
                     val door = theme.doorDrawable
                     if (door != null) drawActorDrawable(canvas, cellRect, door) else drawExit(canvas, cellRect)
                 }
+            } else if (cell.baseCell == GameBoardBaseCell.WALL && theme.historical != null) {
+                canvas.drawRect(cellRect, floorPaint)
+                drawActorDrawable(canvas, cellRect, theme.historicalSprites.getValue(checkNotNull(theme.historical).wall))
             } else {
                 canvas.drawRect(cellRect, paintFor(cell.baseCell))
             }
             canvas.drawRect(cellRect, gridPaint)
             cell.actorCell?.let { actorCell ->
                 if (!animating || (cell.row * boardWidth + cell.column) !in animatedTargets) {
-                    drawActor(canvas, cellRect, actorCell)
+                    drawActor(canvas, cellRect, actorCell, cell.enemyId)
                 }
             }
         }
@@ -368,7 +375,7 @@ class GameBoardView @JvmOverloads constructor(
         GameBoardActorCell.SHADOW -> shadowPaint
     }
 
-    private fun drawActor(canvas: Canvas, bounds: RectF, actorCell: GameBoardActorCell) {
+    private fun drawActor(canvas: Canvas, bounds: RectF, actorCell: GameBoardActorCell, enemyId: String?) {
         if (theme.filledActors) {
             val inset = bounds.width() * FILLED_ACTOR_INSET
             cellRect.set(bounds.left + inset, bounds.top + inset, bounds.right - inset, bounds.bottom - inset)
@@ -378,7 +385,9 @@ class GameBoardView @JvmOverloads constructor(
         val drawable = when (actorCell) {
             GameBoardActorCell.PLAYER -> theme.playerDrawable
             GameBoardActorCell.KRYVAVITSA -> theme.kryvavitsaDrawable
-            GameBoardActorCell.SHADOW -> theme.shadowDrawable
+            GameBoardActorCell.SHADOW -> theme.historical?.let { artwork ->
+                theme.historicalSprites[artwork.shadows[artwork.shadowIndex(enemyId.orEmpty())]]
+            } ?: theme.shadowDrawable
         }
         if (drawable != null) {
             drawActorDrawable(canvas, bounds, drawable)
@@ -397,17 +406,27 @@ class GameBoardView @JvmOverloads constructor(
 
     private fun drawActorDrawable(canvas: Canvas, bounds: RectF, drawable: Drawable) {
         val inset = bounds.width() * ACTOR_DRAWABLE_INSET
+        val side = bounds.width() - 2 * inset
+        val width = if (drawable is BitmapDrawable && theme.historical != null) {
+            side * drawable.bitmap.width / maxOf(drawable.bitmap.width, drawable.bitmap.height)
+        } else side
+        val height = if (drawable is BitmapDrawable && theme.historical != null) {
+            side * drawable.bitmap.height / maxOf(drawable.bitmap.width, drawable.bitmap.height)
+        } else side
         drawable.setBounds(
-            (bounds.left + inset).toInt(),
-            (bounds.top + inset).toInt(),
-            (bounds.right - inset).toInt(),
-            (bounds.bottom - inset).toInt(),
+            (bounds.centerX() - width / 2).toInt(),
+            (bounds.centerY() - height / 2).toInt(),
+            (bounds.centerX() + width / 2).toInt(),
+            (bounds.centerY() + height / 2).toInt(),
         )
         drawable.draw(canvas)
     }
 
     private fun applyTheme(mode: GameMode) {
         theme = GameBoardTheme.forMode(context, mode)
+        if (HistoricalArtwork.forMode(mode.name) != null && theme.historical == null) {
+            Toast.makeText(context, ContentR.string.game_mode_artwork_unavailable, Toast.LENGTH_SHORT).show()
+        }
         floorPaint.color = theme.floorColor
         wallPaint.color = theme.wallColor
         exitPaint.color = theme.exitColor
@@ -432,7 +451,7 @@ class GameBoardView @JvmOverloads constructor(
             val left = scale.offsetX + column * scale.cellSize
             val top = scale.offsetY + row * scale.cellSize + bob
             cellRect.set(left, top, left + scale.cellSize, top + scale.cellSize)
-            drawActor(canvas, cellRect, transition.actorCell)
+            drawActor(canvas, cellRect, transition.actorCell, transition.enemyId)
         }
         postInvalidateOnAnimation()
     }
@@ -444,7 +463,7 @@ class GameBoardView @JvmOverloads constructor(
         val paint = paintForActor(transition.actorCell)
         val fullAlpha = paint.alpha
         paint.alpha = GHOST_ALPHA
-        drawActor(canvas, cellRect, transition.actorCell)
+        drawActor(canvas, cellRect, transition.actorCell, transition.enemyId)
         paint.alpha = fullAlpha
     }
 

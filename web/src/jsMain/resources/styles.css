@@ -116,6 +116,7 @@ button:disabled {
 
 button:focus-visible,
 select:focus-visible,
+input:focus-visible,
 canvas:focus-visible,
 a:focus-visible {
     outline: 3px solid var(--knc-accent);
@@ -146,9 +147,16 @@ a:focus-visible {
     font-size: 0.88rem;
 }
 
+.knc-field input[type="checkbox"] {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+    accent-color: var(--knc-accent);
+}
+
 /* Each option carries its hint; the open list shows it whole. */
 #knc-mode-select {
-    max-width: 14rem;
+    max-width: 13rem;
     text-overflow: ellipsis;
 }
 
@@ -189,6 +197,11 @@ a:focus-visible {
 .knc-banner-warn {
     background: var(--knc-warn-bg);
     border-color: var(--knc-warn-border);
+}
+
+.knc-banner-update {
+    background: var(--knc-surface);
+    border-color: var(--knc-accent);
 }
 
 .knc-banner-outcome[data-outcome="won"] {
@@ -479,6 +492,19 @@ a:focus-visible {
     margin-bottom: 6px;
 }
 
+.knc-legend-icons {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: 2px;
+    max-width: 128px;
+}
+
+.knc-pixel-art {
+    image-rendering: pixelated;
+    object-fit: contain;
+}
+
 .knc-diag-preview {
     max-height: 220px;
     overflow: auto;
@@ -493,6 +519,33 @@ a:focus-visible {
 
 .knc-diag-status {
     font-weight: 600;
+}
+
+.knc-stat-best {
+    font-weight: 700;
+}
+
+.knc-outcome-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.knc-outcome-badge {
+    display: inline-block;
+    font-weight: 700;
+    color: var(--knc-accent, #1e6fd9);
+}
+
+.knc-outcome-details {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.knc-records-tabs {
+    display: flex;
+    gap: 8px;
+    margin-block-end: 12px;
 }
 
 [hidden] {

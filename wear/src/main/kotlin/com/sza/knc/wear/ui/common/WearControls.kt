@@ -37,6 +37,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -142,6 +144,7 @@ data class WearAction(
     val primary: Boolean = false,
     val enabled: Boolean = true,
     val destructive: Boolean = false,
+    val checked: Boolean? = null,
     val onClick: () -> Unit,
 )
 
@@ -172,7 +175,13 @@ fun WearActionButton(
             }
         },
         icon = action.icon?.let { iconLambda -> { iconLambda() } },
-        modifier = modifier.semantics { contentDescription = action.label },
+        modifier = modifier.semantics {
+            contentDescription = action.label
+            action.checked?.let {
+                role = Role.Checkbox
+                toggleableState = ToggleableState(it)
+            }
+        },
         colors = when {
             action.destructive -> ChipDefaults.chipColors(
                 backgroundColor = MaterialTheme.colors.error,

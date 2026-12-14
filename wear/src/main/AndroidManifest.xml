@@ -8,7 +8,7 @@
         android:icon="@drawable/knc_launcher"
         android:label="@string/game_widget_label"
         android:supportsRtl="true"
-        android:theme="@android:style/Theme.DeviceDefault">
+        android:theme="@style/Theme.KncWear">
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
@@ -16,6 +16,7 @@
         <activity
             android:name=".WearMainActivity"
             android:exported="true"
+            android:theme="@style/Theme.KncWear.Launch"
             android:launchMode="singleTask"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden">
             <intent-filter>

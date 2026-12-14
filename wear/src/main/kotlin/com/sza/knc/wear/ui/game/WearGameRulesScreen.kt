@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -24,14 +25,15 @@ import androidx.wear.compose.material.MaterialTheme
 import androidx.wear.compose.material.PositionIndicator
 import androidx.wear.compose.material.Scaffold
 import androidx.wear.compose.material.Text
-import androidx.wear.compose.material.TimeText
-import androidx.wear.compose.material.scrollAway
 import com.sza.knc.content.ContentMods
 import com.sza.knc.content.HelpTarget
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.content.R as ContentR
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.wear.R
 import com.sza.knc.wear.ui.common.WearBackAffordance
+import com.sza.knc.wear.ui.common.WearListTimeText
+import com.sza.knc.wear.ui.common.WearListVignette
 import com.sza.knc.wear.ui.common.rotaryActionScroll
 import com.sza.knc.wear.ui.common.wearBackAffordanceInset
 import com.sza.knc.wear.ui.common.wearRingInset
@@ -65,7 +67,9 @@ fun WearGameRulesScreen(
     onBack: () -> Unit,
 ) {
     val listState = rememberScalingLazyListState(initialCenterItemIndex = 0)
-    val descriptor = ContentMods.byGameMode(mode.name) ?: ContentMods.ALL.first()
+    val descriptor = ContentMods.byGameMode(mode.name) ?: checkNotNull(ContentMods.byGameMode(GameMode.CLASSIC.name))
+    val artwork = HistoricalArtwork.forMode(mode.name)
+    val frames = rememberHistoricalPainters(artwork)
     val topic = when {
         target.id == "wear-about" -> R.string.wear_about_title to (
             listOf(
@@ -87,10 +91,14 @@ fun WearGameRulesScreen(
         descriptor.assets.legendExit to descriptor.helpStringKeys.legendExit,
         descriptor.assets.legendWall to descriptor.helpStringKeys.legendWall,
     )
+    val historicalRows = artwork?.let {
+        listOf(listOf(it.player), listOf(it.kryvavitsa), it.shadows, listOf(it.exit), listOf(it.wall))
+    }
     val horizontalInset = wearRingInset() + ITEM_HORIZONTAL_PADDING
 
     Scaffold(
-        timeText = { TimeText(modifier = Modifier.scrollAway(listState)) },
+        timeText = { WearListTimeText(listState) },
+        vignette = { WearListVignette() },
         positionIndicator = { PositionIndicator(listState) },
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
@@ -155,12 +163,21 @@ fun WearGameRulesScreen(
                             modifier = Modifier.fillMaxWidth().padding(top = SECTION_TOP_PADDING),
                         )
                     }
-                    legendRows.forEach { (assetId, stringKey) ->
-                        item {
-                            LegendRow(
-                                drawableRes = WearContentResolver.drawableForAssetId(assetId),
-                                text = stringResource(WearContentResolver.stringForKey(stringKey)),
-                            )
+                    legendRows.forEachIndexed { index, (assetId, stringKey) ->
+                        val variants = historicalRows?.get(index).takeIf { frames != null }
+                        if (variants == null) {
+                            item {
+                                LegendRow(
+                                    painterResource(WearContentResolver.drawableForAssetId(assetId)),
+                                    stringResource(WearContentResolver.stringForKey(stringKey)),
+                                )
+                            }
+                        } else {
+                            variants.forEach { path ->
+                                item {
+                                    LegendRow(checkNotNull(frames).getValue(path), stringResource(WearContentResolver.stringForKey(stringKey)))
+                                }
+                            }
                         }
                     }
                 }
@@ -178,7 +195,7 @@ fun WearGameRulesScreen(
 
 @Composable
 private fun LegendRow(
-    drawableRes: Int,
+    painter: Painter,
     text: String,
 ) {
     Row(
@@ -190,7 +207,7 @@ private fun LegendRow(
             .semantics(mergeDescendants = true) { contentDescription = text },
     ) {
         Image(
-            painter = painterResource(drawableRes),
+            painter = painter,
             contentDescription = null,
             modifier = Modifier.size(LEGEND_ICON_SIZE),
         )

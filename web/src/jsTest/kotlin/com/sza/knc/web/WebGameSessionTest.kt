@@ -1,5 +1,7 @@
 package com.sza.knc.web
 
+import com.sza.knc.content.GameCue
+import com.sza.knc.content.GameFeedback
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameBoard
 import com.sza.knc.core.game.GameBoardGenerator
@@ -110,5 +112,107 @@ class WebGameSessionTest {
         assertNotEquals(beforeRestartSeed, healedWinSession.state.levelState.config.seed)
         assertEquals(500, healedWinSession.state.score)
         assertEquals(GameDirection.UP.rowDelta, -1)
+    }
+
+    @Test
+    fun autoAdvanceAdvancesWonBoardOnceAndIgnoresStaleCallbacks() {
+        val board = GameBoard.fromRows(
+            "......PE",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "K.......",
+        )
+        val playableLevel = GameLevelState(
+            board = board,
+            player = GameActor(GamePosition(0, 6)),
+            enemies = listOf(GameEnemy("kryvavitsa", GameEnemyType.KRYVAVITSA, GamePosition(7, 0))),
+            stats = GameStats(),
+            config = GameLevelConfig(levelNumber = 1, width = 8, height = 8, shadowCount = 1, seed = 77L, gameType = GameType.SQUARE_GROWING),
+            status = GameStatus.PLAYING,
+        )
+        val snapshot = GameStateSnapshot.fromLevelState(playableLevel)
+
+        val autoSession = WebGameSession(
+            restore = WebSessionRestore(snapshot = snapshot, mode = GameMode.CLASSIC, gameType = GameType.SQUARE_GROWING),
+            buildStamp = stamp,
+            persist = {},
+            seedSource = GameSeedSource { 200L },
+        )
+        val won = autoSession.move(GameDirection.RIGHT)
+        assertEquals(GameStatus.LEVEL_WON, won.status)
+        val wonBoardKey = won.boardKey
+
+        // Wrong board key is ignored.
+        val wrongKey = autoSession.autoAdvanceIfUnchanged("stale-board-key")
+        assertEquals(GameStatus.LEVEL_WON, wrongKey.status)
+        assertEquals(1, wrongKey.levelNumber)
+
+        // Matching board key advances once to level 2.
+        val advanced = autoSession.autoAdvanceIfUnchanged(wonBoardKey)
+        assertEquals(2, advanced.levelNumber)
+        assertEquals(GameStatus.PLAYING, advanced.status)
+
+        // Re-firing the same timer after advancing is a no-op.
+        val secondFire = autoSession.autoAdvanceIfUnchanged(wonBoardKey)
+        assertEquals(advanced, secondFire)
+
+        // Manual continue before timer fires also prevents double-advance.
+        val manualSession = WebGameSession(
+            restore = WebSessionRestore(snapshot = snapshot, mode = GameMode.CLASSIC, gameType = GameType.SQUARE_GROWING),
+            buildStamp = stamp,
+            persist = {},
+            seedSource = GameSeedSource { 300L },
+        )
+        val manualWon = manualSession.move(GameDirection.RIGHT)
+        assertEquals(GameStatus.LEVEL_WON, manualWon.status)
+        val afterManual = manualSession.continueAfterOutcome()
+        assertEquals(2, afterManual.levelNumber)
+        assertEquals(afterManual, manualSession.autoAdvanceIfUnchanged(manualWon.boardKey))
+    }
+
+    @Test
+    fun movesBlockedMovesAndSkippedTurnsReportTheirFeedback() {
+        val board = GameBoard.fromRows(
+            "P......E",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "........",
+            "K.......",
+        )
+        val level = GameLevelState(
+            board = board,
+            player = GameActor(GamePosition(0, 0)),
+            enemies = listOf(GameEnemy("kryvavitsa", GameEnemyType.KRYVAVITSA, GamePosition(7, 0))),
+            stats = GameStats(),
+            config = GameLevelConfig(levelNumber = 1, width = 8, height = 8, shadowCount = 1, seed = 77L, gameType = GameType.SQUARE_GROWING),
+            status = GameStatus.PLAYING,
+        )
+        val feedback = mutableListOf<GameFeedback>()
+        val session = WebGameSession(
+            restore = WebSessionRestore(GameStateSnapshot.fromLevelState(level), GameMode.KRYVAVITSA, GameType.SQUARE_GROWING),
+            buildStamp = stamp,
+            persist = {},
+            onTurnFeedback = { feedback += it },
+        )
+
+        session.move(GameDirection.UP)
+        session.move(GameDirection.RIGHT)
+        session.skipTurn()
+
+        assertEquals(
+            listOf(
+                GameFeedback(GameCue.BLOCKED, stomp = true, haptic = null),
+                GameFeedback(GameCue.STEP, stomp = true, haptic = null),
+                GameFeedback(action = null, stomp = true, haptic = null),
+            ),
+            feedback,
+        )
     }
 }

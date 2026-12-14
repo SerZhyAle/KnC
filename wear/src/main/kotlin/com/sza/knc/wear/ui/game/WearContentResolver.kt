@@ -34,6 +34,13 @@ object WearContentResolver {
         "game_mode_classic" -> ContentR.string.game_mode_classic
         "game_mode_contrast" -> ContentR.string.game_mode_contrast
         "game_mode_kryvavitsa" -> ContentR.string.game_mode_kryvavitsa
+        "game_mode_original_1999" -> ContentR.string.game_mode_original_1999
+        "game_mode_windows_2003" -> ContentR.string.game_mode_windows_2003
+        "game_mode_classic_hint" -> ContentR.string.game_mode_classic_hint
+        "game_mode_contrast_hint" -> ContentR.string.game_mode_contrast_hint
+        "game_mode_kryvavitsa_hint" -> ContentR.string.game_mode_kryvavitsa_hint
+        "game_mode_original_1999_hint" -> ContentR.string.game_mode_original_1999_hint
+        "game_mode_windows_2003_hint" -> ContentR.string.game_mode_windows_2003_hint
         "game_help_intro" -> ContentR.string.game_help_intro
         "game_help_intro_kryvavitsa" -> ContentR.string.game_help_intro_kryvavitsa
         "game_help_rules" -> ContentR.string.game_help_rules

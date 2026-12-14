@@ -62,6 +62,15 @@
             android:textSize="@dimen/text_size_small" />
 
         <TextView
+            android:id="@+id/txtGameBest"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="?attr/colorPrimary"
+            android:textSize="@dimen/text_size_small" />
+
+        <TextView
             android:id="@+id/txtGameTurns"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -117,30 +126,45 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/gameBoardContainer">
 
+        <!-- The labels differ in length between languages, so the buttons wrap to as many rows as they need. -->
+        <androidx.constraintlayout.helper.widget.Flow
+            android:id="@+id/flowGameActions"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:constraint_referenced_ids="btnGameReset,btnGameRestartLevel,btnGameRecords,btnGameRankings,btnGameType,btnGameMode,btnGameAbout,btnGameHelp"
+            app:flow_horizontalStyle="packed"
+            app:flow_verticalAlign="center"
+            app:flow_wrapMode="chain"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameReset"
             style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
             android:focusable="true"
             android:insetTop="@dimen/dimension_zero"
             android:insetBottom="@dimen/dimension_zero"
-            android:maxLines="1"
             android:minWidth="@dimen/button_height"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameRestartLevel"
-            android:nextFocusRight="@id/btnGameAbout"
-            android:nextFocusUp="@id/gameBoardView"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
-            android:text="@string/game_new_game"
-            app:layout_constrainedWidth="true"
-            app:layout_constraintBottom_toBottomOf="@id/btnGameHelp"
-            app:layout_constraintEnd_toStartOf="@id/btnGameRankings"
-            app:layout_constraintHorizontal_bias="0"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/btnGameHelp" />
+            android:text="@string/game_new_game" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnGameRecords"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:focusable="true"
+            android:insetTop="@dimen/dimension_zero"
+            android:insetBottom="@dimen/dimension_zero"
+            android:minHeight="@dimen/button_height_small"
+            android:paddingTop="@dimen/padding_small"
+            android:paddingBottom="@dimen/padding_small"
+            android:text="@string/records_title" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameRankings"
@@ -151,17 +175,10 @@
             android:insetTop="@dimen/dimension_zero"
             android:insetBottom="@dimen/dimension_zero"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameType"
-            android:nextFocusLeft="@id/btnGameReset"
-            android:nextFocusRight="@id/btnGameAbout"
-            android:nextFocusUp="@id/gameBoardView"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
             android:text="@string/leaderboard_menu_rankings"
-            android:visibility="gone"
-            app:layout_constraintBottom_toBottomOf="@id/btnGameHelp"
-            app:layout_constraintEnd_toStartOf="@id/btnGameAbout"
-            app:layout_constraintTop_toTopOf="@id/btnGameHelp" />
+            android:visibility="gone" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameAbout"
@@ -172,16 +189,9 @@
             android:insetTop="@dimen/dimension_zero"
             android:insetBottom="@dimen/dimension_zero"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameType"
-            android:nextFocusLeft="@id/btnGameReset"
-            android:nextFocusRight="@id/btnGameHelp"
-            android:nextFocusUp="@id/gameBoardView"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
-            android:text="@string/about_title"
-            app:layout_constraintBottom_toBottomOf="@id/btnGameHelp"
-            app:layout_constraintEnd_toStartOf="@id/btnGameHelp"
-            app:layout_constraintTop_toTopOf="@id/btnGameHelp" />
+            android:text="@string/about_title" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameHelp"
@@ -193,15 +203,10 @@
             android:insetBottom="@dimen/dimension_zero"
             android:minHeight="@dimen/button_height"
             android:minWidth="@dimen/button_height"
-            android:nextFocusDown="@id/btnGameMode"
-            android:nextFocusLeft="@id/btnGameAbout"
-            android:nextFocusUp="@id/gameBoardView"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
             android:text="@string/game_context_help"
-            app:icon="@drawable/ic_app_help"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:icon="@drawable/ic_app_help" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameMode"
@@ -212,14 +217,9 @@
             android:insetTop="@dimen/dimension_zero"
             android:insetBottom="@dimen/dimension_zero"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameUp"
-            android:nextFocusLeft="@id/btnGameType"
-            android:nextFocusUp="@id/btnGameHelp"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
-            android:text="@string/game_mode_classic"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnGameHelp" />
+            android:text="@string/game_mode_classic" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameType"
@@ -230,15 +230,9 @@
             android:insetTop="@dimen/dimension_zero"
             android:insetBottom="@dimen/dimension_zero"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameUp"
-            android:nextFocusLeft="@id/btnGameRestartLevel"
-            android:nextFocusRight="@id/btnGameMode"
-            android:nextFocusUp="@id/btnGameAbout"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
-            android:text="@string/game_type_square_growing"
-            app:layout_constraintEnd_toStartOf="@id/btnGameMode"
-            app:layout_constraintTop_toTopOf="@id/btnGameMode" />
+            android:text="@string/game_type_square_growing" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGameRestartLevel"
@@ -250,15 +244,10 @@
             android:insetBottom="@dimen/dimension_zero"
             android:minWidth="@dimen/button_height"
             android:minHeight="@dimen/button_height_small"
-            android:nextFocusDown="@id/btnGameUp"
-            android:nextFocusRight="@id/btnGameType"
-            android:nextFocusUp="@id/btnGameReset"
             android:paddingTop="@dimen/padding_small"
             android:paddingBottom="@dimen/padding_small"
             android:text="@string/game_restart_level"
-            android:visibility="gone"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@id/btnGameMode" />
+            android:visibility="gone" />
 
         <GridLayout
             android:id="@+id/layoutGameControls"
@@ -269,7 +258,7 @@
             android:rowCount="3"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/btnGameMode">
+            app:layout_constraintTop_toBottomOf="@id/flowGameActions">
 
             <Space
                 android:layout_width="@dimen/game_control_button_size"

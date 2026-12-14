@@ -10,6 +10,8 @@ import androidx.datastore.preferences.preferencesDataStore
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameStateSnapshot
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsLoadResult
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.wear.util.WearKncLogger
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
@@ -81,6 +83,23 @@ class DataStoreWearGameStateRepository(
         }
     }
 
+    override suspend fun loadPersonalRecords(): PersonalRecordsLoadResult {
+        val preferences = readPreferencesSafely()
+        return PersonalRecordsStore.fromStorage(preferences[KEY_PERSONAL_RECORDS])
+    }
+
+    override suspend fun savePersonalRecords(records: PersonalRecordsStore) {
+        dataStore.edit { preferences ->
+            preferences[KEY_PERSONAL_RECORDS] = records.toStorage()
+        }
+    }
+
+    override suspend fun clearPersonalRecords() {
+        dataStore.edit { preferences ->
+            preferences.remove(KEY_PERSONAL_RECORDS)
+        }
+    }
+
     private suspend fun readPreferencesSafely(): Preferences = dataStore.data
         .catch { exception ->
             if (exception is IOException) {
@@ -97,5 +116,6 @@ class DataStoreWearGameStateRepository(
         private val KEY_GAME_STATE = stringPreferencesKey("knc_wear_game_state")
         private val KEY_GAME_MODE = stringPreferencesKey("knc_wear_game_mode")
         private val KEY_GAME_TYPE = stringPreferencesKey("knc_wear_game_type")
+        private val KEY_PERSONAL_RECORDS = stringPreferencesKey("knc_wear_personal_records")
     }
 }

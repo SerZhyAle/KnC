@@ -60,6 +60,7 @@ class DesktopStateStoreTest {
             themeMode = DesktopThemeMode.DARK,
             settingsPage = DesktopSettingsPage.GAMEPLAY,
             settingsWindow = DesktopWindowBounds(40, 60, 720, 540),
+            soundEnabled = false,
         )
 
         store.write(saved)
@@ -139,5 +140,6 @@ class DesktopStateStoreTest {
         assertEquals(DesktopThemeMode.SYSTEM, loaded.saved.themeMode)
         assertEquals(DesktopSettingsPage.GENERAL, loaded.saved.settingsPage)
         assertNull(loaded.saved.settingsWindow)
+        assertTrue(loaded.saved.soundEnabled)
     }
 }

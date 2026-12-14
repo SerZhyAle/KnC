@@ -3,6 +3,8 @@ package com.sza.knc.web
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameStateSnapshot
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsLoadResult
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.core.leaderboard.LeaderboardGuestIdentity
 import kotlin.js.Date
 import org.w3c.dom.Storage
@@ -56,9 +58,23 @@ class WebStateStore(
     fun load(): WebSessionRestore {
         val mode = GameMode.fromStorageName(kv.get(KEY_MODE))
         val storedGameType = parseGameType(kv.get(KEY_GAME_TYPE)) ?: GameType.SQUARE_GROWING
+        val (records, recordsNotice) = when (val recordsLoad = PersonalRecordsStore.fromStorage(kv.get(KEY_PERSONAL_RECORDS))) {
+            PersonalRecordsLoadResult.Missing -> PersonalRecordsStore() to WebNotice.None
+            is PersonalRecordsLoadResult.Valid -> recordsLoad.store to WebNotice.None
+            is PersonalRecordsLoadResult.Corrupted -> {
+                kv.remove(KEY_PERSONAL_RECORDS)
+                PersonalRecordsStore() to WebNotice.RecordsReset
+            }
+        }
         val rawSnapshot = kv.get(KEY_SNAPSHOT)
         if (rawSnapshot.isNullOrBlank()) {
-            return WebSessionRestore(snapshot = null, mode = mode, gameType = storedGameType)
+            return WebSessionRestore(
+                snapshot = null,
+                mode = mode,
+                gameType = storedGameType,
+                notice = recordsNotice,
+                personalRecords = records,
+            )
         }
         val decoded = GameStateSnapshot.fromStorage(rawSnapshot)
         if (decoded != null) {
@@ -66,6 +82,8 @@ class WebStateStore(
                 snapshot = decoded,
                 mode = mode,
                 gameType = decoded.config.gameType,
+                notice = recordsNotice,
+                personalRecords = records,
             )
         }
 
@@ -80,6 +98,7 @@ class WebStateStore(
                 mode = mode,
                 gameType = storedGameType,
                 notice = WebNotice.StorageReset(backupKey),
+                personalRecords = records,
             )
         } else {
             preserveUnreadableSnapshot = true
@@ -88,6 +107,7 @@ class WebStateStore(
                 mode = mode,
                 gameType = storedGameType,
                 notice = WebNotice.StorageBackupFailed,
+                personalRecords = records,
             )
         }
     }
@@ -95,6 +115,7 @@ class WebStateStore(
     fun save(state: WebGameState) {
         kv.set(KEY_MODE, state.mode.name)
         kv.set(KEY_GAME_TYPE, state.gameType.name)
+        kv.set(KEY_PERSONAL_RECORDS, state.personalRecords.toStorage())
         if (preserveUnreadableSnapshot) return
 
         val snapshot = GameStateSnapshot.fromLevelState(
@@ -123,6 +144,12 @@ class WebStateStore(
         kv.set(KEY_LOCALE, locale)
     }
 
+    fun loadSoundEnabled(): Boolean = kv.get(KEY_SOUND)?.toBooleanStrictOrNull() ?: true
+
+    fun saveSoundEnabled(enabled: Boolean) {
+        kv.set(KEY_SOUND, enabled.toString())
+    }
+
     fun loadLeaderboardGuest(): LeaderboardGuestIdentity? {
         val guestId = kv.get(KEY_LB_GUEST)?.takeIf { it.isNotBlank() } ?: return null
         val pseudonym = kv.get(KEY_LB_PSEUDONYM)?.takeIf { it.isNotBlank() } ?: return null
@@ -148,6 +175,7 @@ class WebStateStore(
 
     companion object {
         const val KEY_SNAPSHOT = "knc.web.v1.snapshot"
+        const val KEY_PERSONAL_RECORDS = "knc.web.v1.personal_records"
         const val KEY_MODE = "knc.web.v1.mode"
         const val KEY_GAME_TYPE = "knc.web.v1.gameType"
         const val KEY_APP_VERSION = "knc.web.v1.appVersion"
@@ -155,6 +183,7 @@ class WebStateStore(
         const val KEY_CONTENT_VERSION = "knc.web.v1.contentVersion"
         const val KEY_CONTENT_HASH = "knc.web.v1.contentHash"
         const val KEY_LOCALE = "knc.web.v1.locale"
+        const val KEY_SOUND = "knc.web.v1.sound"
         const val KEY_SITE_LOCALE = "sza-lang"
         const val KEY_UNREADABLE_COUNT = "knc.web.v1.unreadableBackups"
         const val KEY_UNREADABLE_PREFIX = "knc.web.v1.unreadable."

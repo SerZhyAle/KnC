@@ -56,6 +56,8 @@ import androidx.compose.ui.window.rememberDialogState
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsStore
+import com.sza.knc.core.game.RunSummary
 import com.sza.knc.core.leaderboard.LeaderboardClient
 import com.sza.knc.core.leaderboard.LeaderboardClientOutcome
 import com.sza.knc.core.leaderboard.LeaderboardPanelLoadStatus
@@ -670,6 +672,158 @@ fun DesktopRankingsDialog(
                     }
                 }
             }
+        }
+    }
+}
+
+/** Local offline personal records separated by board type (Square Growing and Round Fixed). */
+@Composable
+fun DesktopPersonalRecordsDialog(
+    owner: Window,
+    strings: DesktopStrings,
+    store: PersonalRecordsStore,
+    initialGameType: GameType,
+    chrome: DesktopChromeColors,
+    onResetRecords: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val closeFocus = remember { FocusRequester() }
+    var selectedType by remember { mutableStateOf(initialGameType) }
+    var confirmingReset by remember { mutableStateOf(false) }
+
+    DesktopDialog(
+        owner = owner,
+        title = strings.content("records_title"),
+        width = DIAG_WIDTH,
+        height = DIAG_HEIGHT,
+        chrome = chrome,
+        rightToLeft = strings.isRightToLeft,
+        onClose = onClose,
+    ) {
+        val section = store.forGameType(selectedType)
+        DialogLayout(
+            focusFirst = closeFocus,
+            buttons = {
+                if (confirmingReset) {
+                    Button(
+                        onClick = {
+                            confirmingReset = false
+                            onResetRecords()
+                        },
+                    ) {
+                        Text(strings.content("records_reset"))
+                    }
+                    OutlinedButton(onClick = { confirmingReset = false }) {
+                        Text(strings["action_cancel"])
+                    }
+                } else {
+                    OutlinedButton(onClick = { confirmingReset = true }) {
+                        Text(strings.content("records_reset"))
+                    }
+                }
+                OutlinedButton(onClick = onClose, modifier = Modifier.focusRequester(closeFocus)) {
+                    Text(strings["action_close"])
+                }
+            },
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = SECTION_GAP),
+                horizontalArrangement = Arrangement.spacedBy(BUTTON_GAP),
+            ) {
+                val squareLabel = strings["board_square_short"]
+                val roundLabel = strings["board_round_short"]
+                if (selectedType == GameType.SQUARE_GROWING) {
+                    Button(onClick = { selectedType = GameType.SQUARE_GROWING }) { Text(squareLabel) }
+                    OutlinedButton(onClick = { selectedType = GameType.ROUND_FIXED }) { Text(roundLabel) }
+                } else {
+                    OutlinedButton(onClick = { selectedType = GameType.SQUARE_GROWING }) { Text(squareLabel) }
+                    Button(onClick = { selectedType = GameType.ROUND_FIXED }) { Text(roundLabel) }
+                }
+            }
+            if (confirmingReset) {
+                SectionTitle(strings.content("records_reset"))
+                Paragraph(strings.content("records_reset_confirm"))
+            }
+            if (section.isEmpty) {
+                Paragraph(strings.content("records_empty"))
+            } else {
+                SectionTitle(strings.content("records_lifetime_heading"))
+                Paragraph(strings.contentFormat("records_best_score", section.bestScore))
+                if (section.hasFinishedRuns) {
+                    Paragraph(strings.contentFormat("records_deepest_level", section.deepestLevel))
+                    Paragraph(strings.contentFormat("records_longest_streak", section.longestStreak))
+                    Paragraph(strings.contentFormat("records_total_games", section.totalGames))
+                    Paragraph(strings.contentFormat("records_total_shadows", section.totalShadowsCrushed))
+                }
+                if (section.topRuns.isNotEmpty()) {
+                    SectionTitle(strings.content("records_top_runs_heading"))
+                    section.topRuns.forEachIndexed { index, run ->
+                        Paragraph(
+                            strings.contentFormat(
+                                "records_run_row",
+                                index + 1,
+                                PersonalRecordsStore.formatEpochDate(run.completedAtEpochMillis),
+                                run.score,
+                                run.levelReached,
+                                run.turns,
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** End-of-run summary shown when a run ends in defeat on desktop. */
+@Composable
+fun DesktopRunSummaryDialog(
+    owner: Window,
+    strings: DesktopStrings,
+    summary: RunSummary,
+    chrome: DesktopChromeColors,
+    onRestartLevel: () -> Unit,
+    onNewGame: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val restartFocus = remember { FocusRequester() }
+    DesktopDialog(
+        owner = owner,
+        title = strings.content("run_summary_title"),
+        width = CONFIRM_WIDTH,
+        height = 340,
+        chrome = chrome,
+        rightToLeft = strings.isRightToLeft,
+        onClose = onClose,
+    ) {
+        DialogLayout(
+            focusFirst = restartFocus,
+            buttons = {
+                Button(onClick = onRestartLevel, modifier = Modifier.focusRequester(restartFocus)) {
+                    Text(strings.content("game_restart_level"))
+                }
+                OutlinedButton(onClick = onNewGame) {
+                    Text(strings.content("game_new_game"))
+                }
+                OutlinedButton(onClick = onClose) {
+                    Text(strings["action_close"])
+                }
+            },
+        ) {
+            if (summary.isNewPersonalBest) {
+                Text(
+                    text = strings.content("run_summary_new_best"),
+                    style = MaterialTheme.typography.subtitle1,
+                    fontWeight = FontWeight.Bold,
+                    color = chrome.accent,
+                    modifier = Modifier.padding(bottom = LINE_GAP),
+                )
+            }
+            Paragraph(strings.contentFormat("run_summary_score", summary.score))
+            Paragraph(strings.contentFormat("run_summary_level", summary.levelReached))
+            Paragraph(strings.contentFormat("run_summary_turns", summary.turns))
+            Paragraph(strings.contentFormat("run_summary_walls", summary.wallPushes))
+            Paragraph(strings.contentFormat("run_summary_shadows", summary.shadowsCrushed))
         }
     }
 }

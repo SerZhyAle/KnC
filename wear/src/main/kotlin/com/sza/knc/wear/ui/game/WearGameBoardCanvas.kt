@@ -1,21 +1,31 @@
 package com.sza.knc.wear.ui.game
 
+import android.widget.Toast
 import androidx.compose.foundation.Canvas
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.painter.BitmapPainter
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
+import com.sza.knc.content.R as ContentR
+import com.sza.knc.content.loadBitmaps
 import com.sza.knc.core.game.GameBoard
 import com.sza.knc.core.game.GameCell
 import com.sza.knc.core.game.GameEnemyType
@@ -52,12 +62,25 @@ private const val SPRITE_INSET_FRACTION = 0.08f
 
 private class BoardMetrics(val cell: Float, val originX: Float, val originY: Float)
 
-private data class KryvavitsaPainters(
+private data class BoardPainters(
     val player: Painter,
     val kryvavitsa: Painter,
     val shadow: Painter,
     val exit: Painter,
+    val wall: Painter? = null,
+    val historical: HistoricalArtwork? = null,
+    val shadowVariants: List<Painter> = emptyList(),
 )
+
+@Composable
+internal fun rememberHistoricalPainters(artwork: HistoricalArtwork?): Map<String, Painter>? {
+    val resources = LocalContext.current.resources
+    return remember(artwork, resources) {
+        artwork?.loadBitmaps(resources)?.mapValues {
+            BitmapPainter(it.value.asImageBitmap(), filterQuality = FilterQuality.None)
+        }
+    }
+}
 
 @Composable
 fun WearGameBoardCanvas(
@@ -69,16 +92,37 @@ fun WearGameBoardCanvas(
     capturedBy: GameEnemyType? = null,
     capturedByPosition: GamePosition? = null,
 ) {
-    val palette = WearBoardThemeResolver.paletteFor(mode)
+    val artwork = HistoricalArtwork.forMode(mode.name)
+    val frames = rememberHistoricalPainters(artwork)
+    val basePalette = WearBoardThemeResolver.paletteFor(mode)
+    val palette = if (artwork != null && frames != null) {
+        basePalette.copy(floor = WearBoardThemeResolver.parseHexColorOrDefault(artwork.floorColor, 0xFFFFFFFFL))
+    } else basePalette
+    val context = LocalContext.current
+    LaunchedEffect(mode, frames) {
+        if (artwork != null && frames == null) {
+            Toast.makeText(context, ContentR.string.game_mode_artwork_unavailable, Toast.LENGTH_SHORT).show()
+        }
+    }
     val descriptor = ContentMods.byGameMode(mode.name)
-    val spritePainters = if (palette.usesSprites && descriptor != null) {
+    val spritePainters = if (artwork != null && frames != null) {
+        BoardPainters(
+            player = frames.getValue(artwork.player),
+            kryvavitsa = frames.getValue(artwork.kryvavitsa),
+            shadow = frames.getValue(artwork.shadows.first()),
+            exit = frames.getValue(artwork.exit),
+            wall = frames.getValue(artwork.wall),
+            historical = artwork,
+            shadowVariants = artwork.shadows.map(frames::getValue),
+        )
+    } else if (palette.usesSprites && descriptor != null) {
         val assets = descriptor.assets
         val p = assets.player?.let { painterResource(WearContentResolver.drawableForAssetId(it)) }
         val k = assets.kryvavitsa?.let { painterResource(WearContentResolver.drawableForAssetId(it)) }
         val s = assets.shadow?.let { painterResource(WearContentResolver.drawableForAssetId(it)) }
         val e = assets.exit?.let { painterResource(WearContentResolver.drawableForAssetId(it)) }
         if (p != null && k != null && s != null && e != null) {
-            KryvavitsaPainters(player = p, kryvavitsa = k, shadow = s, exit = e)
+            BoardPainters(player = p, kryvavitsa = k, shadow = s, exit = e)
         } else {
             null
         }
@@ -114,7 +158,7 @@ private fun DrawScope.drawCells(
     board: GameBoard,
     metrics: BoardMetrics,
     palette: WearBoardPalette,
-    sprites: KryvavitsaPainters?,
+    sprites: BoardPainters?,
 ) {
     val gap = metrics.cell * CELL_GAP_FRACTION
     val tile = metrics.cell - gap
@@ -128,7 +172,9 @@ private fun DrawScope.drawCells(
             when (cell) {
                 GameCell.FLOOR -> drawRect(palette.floor, topLeft, Size(tile, tile))
                 GameCell.WALL -> {
-                    drawRect(palette.wall, topLeft, Size(tile, tile))
+                    val wall = sprites?.wall
+                    drawRect(if (wall == null) palette.wall else palette.floor, topLeft, Size(tile, tile))
+                    if (wall != null) drawPainterInCell(wall, topLeft, tile)
                     if (palette.filledActors) {
                         val inset = tile * CONTRAST_INSET_FRACTION
                         drawRect(
@@ -211,7 +257,7 @@ private fun DrawScope.drawActors(
     level: GameLevelState,
     metrics: BoardMetrics,
     palette: WearBoardPalette,
-    sprites: KryvavitsaPainters?,
+    sprites: BoardPainters?,
 ) {
     val gap = metrics.cell * CELL_GAP_FRACTION
     val tile = metrics.cell - gap
@@ -221,7 +267,9 @@ private fun DrawScope.drawActors(
         val centre = centreOf(enemy.position, metrics)
         when {
             sprites != null -> drawPainterInCell(
-                painter = if (isKryvavitsa) sprites.kryvavitsa else sprites.shadow,
+                painter = if (isKryvavitsa) sprites.kryvavitsa else sprites.historical?.let {
+                    sprites.shadowVariants[it.shadowIndex(enemy.id)]
+                } ?: sprites.shadow,
                 topLeft = topLeft,
                 tile = tile,
             )
@@ -309,9 +357,12 @@ private fun DrawScope.drawPainterInCell(
 ) {
     val inset = tile * SPRITE_INSET_FRACTION
     val iconSize = (tile - inset * 2f).coerceAtLeast(1f)
-    translate(left = topLeft.x + inset, top = topLeft.y + inset) {
+    val intrinsic = painter.intrinsicSize
+    val longest = maxOf(intrinsic.width, intrinsic.height)
+    val drawn = if (painter is BitmapPainter && longest > 0) intrinsic * (iconSize / longest) else Size(iconSize, iconSize)
+    translate(left = topLeft.x + (tile - drawn.width) / 2f, top = topLeft.y + (tile - drawn.height) / 2f) {
         with(painter) {
-            draw(size = Size(iconSize, iconSize))
+            draw(size = drawn)
         }
     }
 }

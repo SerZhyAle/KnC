@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.wear.compose.navigation.SwipeDismissableNavHost
 import androidx.wear.compose.navigation.composable
 import androidx.wear.compose.navigation.rememberSwipeDismissableNavController
+import com.sza.knc.content.AndroidGameFeedback
 import com.sza.knc.content.ContentBuildInfo
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.content.HelpTarget
@@ -40,9 +41,13 @@ class WearMainActivity : ComponentActivity() {
     }
 
     private var launchReturnToken by mutableIntStateOf(0)
+    private lateinit var feedback: AndroidGameFeedback
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Leave the launch theme, whose window background is the splash icon, before the window is created.
+        setTheme(R.style.Theme_KncWear)
         super.onCreate(savedInstanceState)
+        feedback = AndroidGameFeedback(this, soundDefault = false)
         check(BuildConfig.CONTENT_MANIFEST_HASH == ContentBuildInfo.CONTENT_MANIFEST_HASH) {
             "Content manifest hash mismatch between BuildConfig and ContentBuildInfo."
         }
@@ -72,6 +77,7 @@ class WearMainActivity : ComponentActivity() {
                         composable(ROUTE_GAME) {
                             WearGameScreen(
                                 viewModel = viewModel,
+                                feedback = feedback,
                                 launchReturnToken = launchReturnToken,
                                 onOpenRules = ::openRules,
                                 onOpenAbout = {
@@ -104,5 +110,20 @@ class WearMainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         launchReturnToken += 1
+    }
+
+    override fun onStart() {
+        super.onStart()
+        feedback.start()
+    }
+
+    override fun onStop() {
+        feedback.stop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        feedback.close()
+        super.onDestroy()
     }
 }

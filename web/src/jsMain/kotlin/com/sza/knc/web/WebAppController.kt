@@ -4,12 +4,14 @@ import com.sza.knc.content.ContentBuildInfo
 import com.sza.knc.content.ContentCatalog
 import com.sza.knc.content.ContentHelp
 import com.sza.knc.content.ContentMods
+import com.sza.knc.content.HistoricalArtwork
 import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.diagnostics.SupportConfig
 import com.sza.knc.core.game.GameDirection
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.core.leaderboard.LeaderboardClient
 import com.sza.knc.core.leaderboard.LeaderboardClientConfig
 import com.sza.knc.core.leaderboard.LeaderboardClientOutcome
@@ -25,6 +27,7 @@ import org.w3c.dom.HTMLAnchorElement
 import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLCanvasElement
 import org.w3c.dom.HTMLElement
+import org.w3c.dom.HTMLInputElement
 import org.w3c.dom.HTMLSelectElement
 import org.w3c.dom.events.Event
 import org.w3c.dom.events.KeyboardEvent
@@ -81,11 +84,13 @@ class WebAppController(
             }
         },
     )
+    private val gameFeedback = WebGameFeedback(store.loadSoundEnabled(), log::append)
     private val session = WebGameSession(
         restore = store.load(),
         buildStamp = stamp,
         persist = store::save,
         leaderboardTracker = leaderboardTracker,
+        onTurnFeedback = gameFeedback::play,
     )
     private var strings = WebStrings(
         WebStrings.supportedLocale(
@@ -108,17 +113,26 @@ class WebAppController(
     private val modeSelect = document.getElementById("knc-mode-select") as? HTMLSelectElement
     private val langLabelEl = document.getElementById("knc-lang-label")
     private val langSelect = document.getElementById("knc-lang-select") as? HTMLSelectElement
+    private val soundLabelEl = document.getElementById("knc-sound-label")
+    private val soundToggle = document.getElementById("knc-sound-toggle") as? HTMLInputElement
 
     private val levelEl = document.getElementById("knc-hud-level")
     private val turnsEl = document.getElementById("knc-hud-turns")
     private val scoreEl = document.getElementById("knc-hud-score")
+    private val bestEl = document.getElementById("knc-hud-best")
     private val boardTypeBadgeEl = document.getElementById("knc-hud-board-type")
 
     private val btnRestart = document.getElementById("knc-btn-restart") as? HTMLButtonElement
     private val btnNewGame = document.getElementById("knc-btn-new-game") as? HTMLButtonElement
+    private val btnRecordsOpen = document.getElementById("knc-records-open") as? HTMLButtonElement
     private val btnRankingsOpen = document.getElementById("knc-rankings-open") as? HTMLButtonElement
     private val btnHelpOpen = document.getElementById("knc-help-open") as? HTMLButtonElement
     private val btnAboutOpen = document.getElementById("knc-about-open") as? HTMLButtonElement
+
+    private val updateBar = document.getElementById("knc-update-bar") as? HTMLElement
+    private val updateText = document.getElementById("knc-update-text")
+    private val updateReload = document.getElementById("knc-update-reload") as? HTMLButtonElement
+    private val updateDismiss = document.getElementById("knc-update-dismiss") as? HTMLButtonElement
 
     private val noticeBar = document.getElementById("knc-notice-bar") as? HTMLElement
     private val noticeText = document.getElementById("knc-notice-text")
@@ -126,6 +140,8 @@ class WebAppController(
 
     private val outcomeBar = document.getElementById("knc-outcome-bar") as? HTMLElement
     private val outcomeText = document.getElementById("knc-outcome-text")
+    private val outcomeBadge = document.getElementById("knc-outcome-badge") as? HTMLElement
+    private val outcomeDetails = document.getElementById("knc-outcome-details") as? HTMLElement
     private val outcomePrimary = document.getElementById("knc-outcome-primary") as? HTMLButtonElement
     private val outcomeSecondary = document.getElementById("knc-outcome-secondary") as? HTMLButtonElement
 
@@ -196,7 +212,34 @@ class WebAppController(
     private val rankingsDelete = document.getElementById("knc-rankings-delete") as? HTMLButtonElement
     private val rankingsClose = document.getElementById("knc-rankings-close") as? HTMLButtonElement
 
+    private val recordsDialog = document.getElementById("knc-records-dialog")
+    private val recordsTitle = document.getElementById("knc-records-title")
+    private val recordsTabSquare = document.getElementById("knc-records-tab-square") as? HTMLButtonElement
+    private val recordsTabRound = document.getElementById("knc-records-tab-round") as? HTMLButtonElement
+    private val recordsEmpty = document.getElementById("knc-records-empty") as? HTMLElement
+    private val recordsLifetimeHeading = document.getElementById("knc-records-lifetime-heading") as? HTMLElement
+    private val recordsLifetimeList = document.getElementById("knc-records-lifetime-list") as? HTMLElement
+    private val recordsRunsHeading = document.getElementById("knc-records-runs-heading") as? HTMLElement
+    private val recordsRunsList = document.getElementById("knc-records-runs-list") as? HTMLElement
+    private val recordsReset = document.getElementById("knc-records-reset") as? HTMLButtonElement
+    private val recordsClose = document.getElementById("knc-records-close") as? HTMLButtonElement
+    private var recordsSelectedType: GameType = GameType.SQUARE_GROWING
+
     private lateinit var renderer: WebCanvasRenderer
+    private var artworkNoticeTimer: Int? = null
+    private var offlineLinkNoticeTimer: Int? = null
+    private var autoAdvanceTimer: Int? = null
+    private var scheduledAutoAdvanceBoardKey: String? = null
+    private var updateReady: Boolean = false
+    private var updateDismissed: Boolean = false
+    private val offlineSupport = WebOfflineSupport(
+        onUpdateReady = {
+            updateReady = true
+            updateDismissed = false
+            refreshUpdateBar()
+        },
+        log = { message -> log.append(message) },
+    )
     private val diagnostics = WebDiagnostics(
         stamp = stamp,
         stateProvider = { session.state },
@@ -213,12 +256,18 @@ class WebAppController(
 
     fun start() {
         val sprites = WebSpriteCache {
+            val before = renderer.visibleHistoricalArtwork
             renderer.redrawLatest()
+            if (before != renderer.visibleHistoricalArtwork && !helpDialog.hidden) populateHelpContent()
         }
-        renderer = WebCanvasRenderer(canvas, sprites)
+        renderer = WebCanvasRenderer(canvas, sprites, onArtworkFailure = ::showArtworkNotice)
+        GameMode.entries.forEach { mode ->
+            HistoricalArtwork.forMode(mode.name)?.paths?.forEach { sprites.imageFor(it) }
+        }
         populateSelectors()
         bindEvents()
         diagnostics.attach()
+        offlineSupport.attach()
         refreshAll()
         log.append("Session started: type=${session.state.gameType.name}, mode=${session.state.mode.name}, locale=${strings.locale}")
     }
@@ -234,7 +283,7 @@ class WebAppController(
         }
         modeSelect?.let { select ->
             select.innerHTML = ""
-            listOf(GameMode.CLASSIC, GameMode.KRYVAVITSA, GameMode.CONTRAST).forEach { mode ->
+            GameMode.entries.forEach { mode ->
                 val option = document.createElement("option")
                 option.setAttribute("value", mode.name)
                 select.appendChild(option)
@@ -260,9 +309,7 @@ class WebAppController(
         })
 
         modeSelect?.addEventListener("change", {
-            val chosen = GameMode.fromStorageName(modeSelect.value)
-            session.selectMode(chosen)
-            refreshAll()
+            switchMode(GameMode.fromStorageName(modeSelect.value))
         })
 
         langSelect?.addEventListener("change", {
@@ -274,6 +321,12 @@ class WebAppController(
             refreshAll()
         })
 
+        soundToggle?.addEventListener("change", {
+            gameFeedback.enableSound(soundToggle.checked)
+            store.saveSoundEnabled(soundToggle.checked)
+            canvas.focus()
+        })
+
         btnRestart?.addEventListener("click", {
             session.restartLevel()
             refreshAll()
@@ -281,6 +334,23 @@ class WebAppController(
         })
         btnNewGame?.addEventListener("click", {
             requestNewGame()
+        })
+        btnRecordsOpen?.addEventListener("click", {
+            openRecordsDialog()
+        })
+        recordsTabSquare?.addEventListener("click", {
+            recordsSelectedType = GameType.SQUARE_GROWING
+            renderRecordsDialog()
+        })
+        recordsTabRound?.addEventListener("click", {
+            recordsSelectedType = GameType.ROUND_FIXED
+            renderRecordsDialog()
+        })
+        recordsReset?.addEventListener("click", {
+            requestResetPersonalRecords()
+        })
+        recordsClose?.addEventListener("click", {
+            recordsDialog?.asDynamic()?.close()
         })
         btnRankingsOpen?.addEventListener("click", {
             openRankingsDialog()
@@ -307,10 +377,29 @@ class WebAppController(
             openHelpDialog(HelpTopic.DIAGNOSTICS)
         })
 
+        updateReload?.addEventListener("click", {
+            offlineSupport.applyUpdate()
+        })
+        updateDismiss?.addEventListener("click", {
+            updateDismissed = true
+            refreshUpdateBar()
+        })
+
         noticeDismiss?.addEventListener("click", {
-            session.dismissNotice()
+            when {
+                offlineLinkNoticeTimer != null -> clearOfflineLinkNotice()
+                artworkNoticeTimer != null -> clearArtworkNotice()
+                else -> session.dismissNotice()
+            }
             refreshAll()
         })
+
+        bindOfflineExternalLinkGuard(siteHome)
+        bindOfflineExternalLinkGuard(siteGuide)
+        bindOfflineExternalLinkGuard(sitePrivacy)
+        bindOfflineExternalLinkGuard(aboutPrivacyLink)
+        bindOfflineExternalLinkGuard(aboutIssuesLink)
+        bindOfflineExternalLinkGuard(aboutAuthor?.querySelector("a") as? HTMLAnchorElement)
 
         outcomePrimary?.addEventListener("click", {
             session.continueAfterOutcome()
@@ -509,8 +598,85 @@ class WebAppController(
     }
 
     private fun switchMode(mode: GameMode) {
+        if (mode != session.state.mode) clearArtworkNotice()
         session.selectMode(mode)
         refreshAll()
+    }
+
+    private fun showArtworkNotice() {
+        clearArtworkNotice()
+        artworkNoticeTimer = window.setTimeout({
+            artworkNoticeTimer = null
+            refreshNotice()
+        }, 3_500)
+        refreshNotice()
+    }
+
+    private fun clearArtworkNotice() {
+        artworkNoticeTimer?.let(window::clearTimeout)
+        artworkNoticeTimer = null
+    }
+
+    private fun bindOfflineExternalLinkGuard(anchor: HTMLAnchorElement?) {
+        anchor?.addEventListener("click", { event ->
+            if (offlineSupport.isOfflineLinkBlocked(anchor.href)) {
+                event.preventDefault()
+                if (aboutDialog?.asDynamic()?.open as? Boolean == true) {
+                    aboutDialog.asDynamic().close()
+                }
+                showOfflineLinkNotice()
+            }
+        })
+    }
+
+    private fun showOfflineLinkNotice() {
+        clearOfflineLinkNotice()
+        offlineLinkNoticeTimer = window.setTimeout({
+            offlineLinkNoticeTimer = null
+            refreshNotice()
+        }, 4_000)
+        refreshNotice()
+    }
+
+    private fun clearOfflineLinkNotice() {
+        offlineLinkNoticeTimer?.let(window::clearTimeout)
+        offlineLinkNoticeTimer = null
+    }
+
+    private fun refreshUpdateBar() {
+        updateText?.textContent = strings["update_ready_notice"]
+        updateReload?.textContent = strings["action_reload"]
+        updateDismiss?.textContent = strings["dismiss_notice"]
+        updateBar?.hidden = !(updateReady && !updateDismissed)
+    }
+
+    private fun refreshNotice() {
+        noticeDismiss?.textContent = strings["dismiss_notice"]
+        if (offlineLinkNoticeTimer != null) {
+            noticeBar?.hidden = false
+            noticeText?.textContent = strings["status_offline_link"]
+            return
+        }
+        if (artworkNoticeTimer != null) {
+            noticeBar?.hidden = false
+            noticeText?.textContent = strings.content("game_mode_artwork_unavailable")
+            return
+        }
+        when (val notice = session.state.notice) {
+            WebNotice.None -> noticeBar?.hidden = true
+            is WebNotice.StorageReset -> {
+                noticeBar?.hidden = false
+                noticeText?.textContent = strings.format("status_storage_reset", notice.backupKey)
+            }
+            WebNotice.StorageBackupFailed -> {
+                noticeBar?.hidden = false
+                noticeText?.textContent = strings["status_storage_backup_failed"]
+            }
+            WebNotice.RecordsReset -> {
+                noticeBar?.hidden = false
+                noticeText?.textContent = strings.content("records_corrupted_reset")
+            }
+        }
     }
 
     private fun requestNewGame() {
@@ -609,6 +775,7 @@ class WebAppController(
         document.title = brandedTitle
         titleEl?.textContent = brandedTitle
         refreshSiteLinks()
+        refreshUpdateBar()
         helpDialog.querySelector(".knc-help-heading img")?.setAttribute("alt", gameTitle)
 
         boardLabelEl?.textContent = strings["board_label"]
@@ -627,9 +794,13 @@ class WebAppController(
         langLabelEl?.textContent = strings["language_label"]
         langSelect?.value = strings.locale
 
+        soundLabelEl?.textContent = strings.content("game_feedback_sound")
+        soundToggle?.checked = gameFeedback.soundEnabled
+
         levelEl?.textContent = strings.contentFormat("game_level", state.levelNumber)
         turnsEl?.textContent = strings.contentFormat("game_turns", state.turns)
         scoreEl?.textContent = strings.contentFormat("game_score", state.score)
+        bestEl?.textContent = strings.contentFormat("game_best_score", state.bestScore)
         boardTypeBadgeEl?.textContent = if (state.gameType == GameType.SQUARE_GROWING) {
             strings["board_square_short"]
         } else {
@@ -638,6 +809,10 @@ class WebAppController(
 
         btnRestart?.textContent = strings.content("game_restart_level")
         btnNewGame?.textContent = strings.content("game_new_game")
+        btnRecordsOpen?.textContent = strings.content("records_title")
+        if (recordsDialog?.asDynamic()?.open as? Boolean == true) {
+            renderRecordsDialog()
+        }
         btnRankingsOpen?.hidden = !leaderboardClient.config.isActive
         btnRankingsOpen?.textContent = strings.content("leaderboard_menu_rankings")
         if (rankingsDialog?.asDynamic()?.open as? Boolean == true) {
@@ -668,28 +843,21 @@ class WebAppController(
         btnSkip?.disabled = !canMove
         btnRestart?.disabled = state.status == GameStatus.LEVEL_WON
 
-        when (val notice = state.notice) {
-            WebNotice.None -> noticeBar?.hidden = true
-            is WebNotice.StorageReset -> {
-                noticeBar?.hidden = false
-                noticeText?.textContent = strings.format("status_storage_reset", notice.backupKey)
-            }
-            WebNotice.StorageBackupFailed -> {
-                noticeBar?.hidden = false
-                noticeText?.textContent = strings["status_storage_backup_failed"]
-            }
-        }
-        noticeDismiss?.textContent = strings["dismiss_notice"]
+        refreshNotice()
 
         when (state.status) {
             GameStatus.PLAYING -> {
                 outcomeBar?.hidden = true
+                outcomeBadge?.hidden = true
+                outcomeDetails?.hidden = true
                 statusLine?.textContent = strings["status_play_hint"]
             }
             GameStatus.LEVEL_WON -> {
                 outcomeBar?.hidden = false
                 outcomeBar?.setAttribute("data-outcome", "won")
-                outcomeText?.textContent = strings.content("game_status_level_won")
+                outcomeText?.textContent = strings.contentFormat("game_level_complete_toast", state.levelNumber)
+                outcomeBadge?.hidden = true
+                outcomeDetails?.hidden = true
                 outcomePrimary?.textContent = strings.content("game_next_level")
                 outcomeSecondary?.hidden = true
                 statusLine?.textContent = strings["status_won_hint"]
@@ -697,8 +865,25 @@ class WebAppController(
             GameStatus.GAME_OVER -> {
                 outcomeBar?.hidden = false
                 outcomeBar?.setAttribute("data-outcome", "lost")
-                outcomeText?.textContent = strings.content("game_status_game_over")
-                outcomePrimary?.textContent = strings["action_continue"]
+                val summary = state.runSummary
+                if (summary != null) {
+                    outcomeText?.textContent = strings.content("run_summary_title")
+                    outcomeBadge?.hidden = !summary.isNewPersonalBest
+                    outcomeBadge?.textContent = if (summary.isNewPersonalBest) strings.content("run_summary_new_best") else ""
+                    outcomeDetails?.hidden = false
+                    outcomeDetails?.textContent = listOf(
+                        strings.contentFormat("run_summary_score", summary.score),
+                        strings.contentFormat("run_summary_level", summary.levelReached),
+                        strings.contentFormat("run_summary_turns", summary.turns),
+                        strings.contentFormat("run_summary_walls", summary.wallPushes),
+                        strings.contentFormat("run_summary_shadows", summary.shadowsCrushed),
+                    ).joinToString(" | ")
+                } else {
+                    outcomeText?.textContent = strings.content("game_status_game_over")
+                    outcomeBadge?.hidden = true
+                    outcomeDetails?.hidden = true
+                }
+                outcomePrimary?.textContent = strings.content("game_restart_level")
                 outcomeSecondary?.hidden = false
                 outcomeSecondary?.textContent = strings.content("game_new_game")
                 statusLine?.textContent = strings["status_lost_hint"]
@@ -719,6 +904,33 @@ class WebAppController(
         refreshAboutContent()
         diagnostics.applyStrings(strings)
         renderer.render(state)
+        syncAutoAdvance(state)
+    }
+
+    private fun syncAutoAdvance(state: WebGameState) {
+        if (state.status != GameStatus.LEVEL_WON) {
+            cancelAutoAdvance()
+            return
+        }
+        val targetBoardKey = state.boardKey
+        if (autoAdvanceTimer != null && scheduledAutoAdvanceBoardKey == targetBoardKey) return
+        cancelAutoAdvance()
+        scheduledAutoAdvanceBoardKey = targetBoardKey
+        autoAdvanceTimer = window.setTimeout({
+            autoAdvanceTimer = null
+            scheduledAutoAdvanceBoardKey = null
+            val before = session.state
+            val after = session.autoAdvanceIfUnchanged(targetBoardKey)
+            if (after != before) {
+                refreshAll()
+            }
+        }, AUTO_ADVANCE_DELAY_MS)
+    }
+
+    private fun cancelAutoAdvance() {
+        autoAdvanceTimer?.let(window::clearTimeout)
+        autoAdvanceTimer = null
+        scheduledAutoAdvanceBoardKey = null
     }
 
     private fun refreshSiteLinks() {
@@ -842,18 +1054,26 @@ class WebAppController(
                 mod.assets.legendExit to mod.helpStringKeys.legendExit,
                 mod.assets.legendWall to mod.helpStringKeys.legendWall,
             )
-            entries.forEach { (assetId, textKey) ->
+            val artwork = renderer.visibleHistoricalArtwork
+            val historicalPaths = artwork?.let {
+                listOf(listOf(it.player), listOf(it.kryvavitsa), it.shadows, listOf(it.exit), listOf(it.wall))
+            }
+            entries.forEachIndexed { index, (assetId, textKey) ->
                 val li = document.createElement("li")
                 li.className = "knc-legend-item"
-                val descriptor = ContentCatalog.assetById(assetId)
-                if (descriptor != null) {
+                val paths = historicalPaths?.get(index) ?: listOfNotNull(ContentCatalog.assetById(assetId)?.svgPath)
+                val icons = document.createElement("span")
+                icons.className = "knc-legend-icons"
+                paths.forEach { path ->
                     val img = document.createElement("img")
-                    img.setAttribute("src", "knc-content/${descriptor.svgPath}")
+                    img.setAttribute("src", "knc-content/$path")
                     img.setAttribute("alt", "")
                     img.setAttribute("width", "24")
                     img.setAttribute("height", "24")
-                    li.appendChild(img)
+                    if (historicalPaths != null) img.className = "knc-pixel-art"
+                    icons.appendChild(img)
                 }
+                li.appendChild(icons)
                 val span = document.createElement("span")
                 span.textContent = strings.content(textKey)
                 li.appendChild(span)
@@ -1052,8 +1272,90 @@ class WebAppController(
         }
     }
 
+    private fun openRecordsDialog() {
+        recordsSelectedType = session.state.gameType
+        renderRecordsDialog()
+        recordsDialog?.asDynamic()?.showModal()
+    }
+
+    private fun requestResetPersonalRecords() {
+        recordsDialog?.asDynamic()?.close()
+        openConfirmDialog(
+            title = strings.content("records_reset"),
+            message = strings.content("records_reset_confirm"),
+            onConfirm = {
+                session.resetPersonalRecords()
+                refreshAll()
+                openRecordsDialog()
+            },
+            onCancel = {
+                openRecordsDialog()
+            },
+        )
+    }
+
+    private fun renderRecordsDialog() {
+        recordsTitle?.textContent = strings.content("records_title")
+        recordsTabSquare?.textContent = strings["board_square_short"]
+        recordsTabRound?.textContent = strings["board_round_short"]
+        recordsTabSquare?.classList?.toggle("knc-btn-primary", recordsSelectedType == GameType.SQUARE_GROWING)
+        recordsTabRound?.classList?.toggle("knc-btn-primary", recordsSelectedType == GameType.ROUND_FIXED)
+        recordsReset?.textContent = strings.content("records_reset")
+        recordsClose?.textContent = strings["action_close"]
+
+        val section = session.state.personalRecords.forGameType(recordsSelectedType)
+        recordsLifetimeList?.innerHTML = ""
+        recordsRunsList?.innerHTML = ""
+
+        if (section.isEmpty) {
+            recordsEmpty?.hidden = false
+            recordsEmpty?.textContent = strings.content("records_empty")
+            recordsLifetimeHeading?.hidden = true
+            recordsRunsHeading?.hidden = true
+            return
+        }
+
+        recordsEmpty?.hidden = true
+        recordsLifetimeHeading?.hidden = false
+        recordsLifetimeHeading?.textContent = strings.content("records_lifetime_heading")
+
+        val lifetimeLines = buildList {
+            add(strings.contentFormat("records_best_score", section.bestScore))
+            if (section.hasFinishedRuns) {
+                add(strings.contentFormat("records_deepest_level", section.deepestLevel))
+                add(strings.contentFormat("records_longest_streak", section.longestStreak))
+                add(strings.contentFormat("records_total_games", section.totalGames))
+                add(strings.contentFormat("records_total_shadows", section.totalShadowsCrushed))
+            }
+        }
+        lifetimeLines.forEach { line ->
+            val li = document.createElement("li")
+            li.textContent = line
+            recordsLifetimeList?.appendChild(li)
+        }
+
+        if (section.topRuns.isNotEmpty()) {
+            recordsRunsHeading?.hidden = false
+            recordsRunsHeading?.textContent = strings.content("records_top_runs_heading")
+            section.topRuns.forEachIndexed { index, run ->
+                val li = document.createElement("li")
+                li.textContent = strings.contentFormat(
+                    "records_run_row",
+                    index + 1,
+                    PersonalRecordsStore.formatEpochDate(run.completedAtEpochMillis),
+                    run.score,
+                    run.levelReached,
+                    run.turns,
+                )
+                recordsRunsList?.appendChild(li)
+            }
+        } else {
+            recordsRunsHeading?.hidden = true
+        }
+    }
+
     private fun isAnyDialogOpen(): Boolean =
-        listOf(helpDialog, aboutDialog, confirmDialog, diagnosticDialog, rankingsDialog)
+        listOf(helpDialog, aboutDialog, confirmDialog, diagnosticDialog, rankingsDialog, recordsDialog)
             .any { it?.asDynamic()?.open as? Boolean == true }
 
     private fun isTextInputTarget(target: Any?): Boolean {
@@ -1063,6 +1365,7 @@ class WebAppController(
 
     private companion object {
         const val SHORT_HASH_LEN = 8
+        const val AUTO_ADVANCE_DELAY_MS = 1_000
         val INPUT_TAG_NAMES = setOf("INPUT", "TEXTAREA", "SELECT", "OPTION")
         val HELP_KEY_LINES = listOf(
             "help_keys_move",

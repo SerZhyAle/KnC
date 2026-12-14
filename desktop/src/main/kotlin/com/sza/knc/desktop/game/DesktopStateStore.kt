@@ -4,6 +4,8 @@ import com.sza.knc.core.BuildStamp
 import com.sza.knc.core.game.GameMode
 import com.sza.knc.core.game.GameStateSnapshot
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.PersonalRecordsLoadResult
+import com.sza.knc.core.game.PersonalRecordsStore
 import com.sza.knc.desktop.DesktopLog
 import java.io.IOException
 import java.nio.file.AtomicMoveNotSupportedException
@@ -26,6 +28,9 @@ data class DesktopSavedState(
     val settingsWindow: DesktopWindowBounds? = null,
     val leaderboardGuestToken: String? = null,
     val leaderboardGuestPseudonym: String? = null,
+    val soundEnabled: Boolean = true,
+    val personalRecords: PersonalRecordsStore = PersonalRecordsStore(),
+    val personalRecordsReset: Boolean = false,
 ) {
     fun withGame(game: DesktopGameState, savedAtEpochMillis: Long): DesktopSavedState = copy(
         snapshot = GameStateSnapshot.fromLevelState(
@@ -37,6 +42,8 @@ data class DesktopSavedState(
         ),
         mode = game.mode,
         gameType = game.gameType,
+        personalRecords = game.personalRecords,
+        personalRecordsReset = false,
     )
 }
 
@@ -105,6 +112,7 @@ class DesktopStateStore(
             properties.setProperty(KEY_PREF_LANGUAGE, it)
         }
         properties.setProperty(KEY_PREF_THEME, saved.themeMode.name)
+        properties.setProperty(KEY_PREF_SOUND, saved.soundEnabled.toString())
         properties.setProperty(KEY_SETTINGS_PAGE, saved.settingsPage.id)
         saved.settingsWindow?.let { bounds ->
             properties.setProperty(KEY_SETTINGS_X, bounds.x.toString())
@@ -118,6 +126,7 @@ class DesktopStateStore(
                 properties.setProperty(KEY_LEADERBOARD_PSEUDONYM, pseudonym)
             }
         }
+        properties.setProperty(KEY_PERSONAL_RECORDS, saved.personalRecords.toStorage())
         file.parent?.let { Files.createDirectories(it) }
         val temporary = file.resolveSibling("${file.fileName}$TEMPORARY_SUFFIX")
         Files.newOutputStream(temporary).use { properties.store(it, FILE_COMMENT) }
@@ -155,6 +164,16 @@ class DesktopStateStore(
         val gameType = GameType.entries.firstOrNull { it.name == properties.getProperty(KEY_GAME_TYPE) }
             ?: snapshot?.config?.gameType
             ?: GameType.SQUARE_GROWING
+        val (personalRecords, personalRecordsReset) = when (
+            val recordsLoad = PersonalRecordsStore.fromStorage(properties.getProperty(KEY_PERSONAL_RECORDS))
+        ) {
+            PersonalRecordsLoadResult.Missing -> PersonalRecordsStore() to false
+            is PersonalRecordsLoadResult.Valid -> recordsLoad.store to false
+            is PersonalRecordsLoadResult.Corrupted -> {
+                DesktopLog.warn("Unreadable personal records reset: ${recordsLoad.reason}")
+                PersonalRecordsStore() to true
+            }
+        }
         return Parse.Read(
             DesktopSavedState(
                 snapshot = snapshot,
@@ -167,10 +186,13 @@ class DesktopStateStore(
                     },
                 languageCode = DesktopLanguageCatalog.normalizeCode(properties.getProperty(KEY_PREF_LANGUAGE)),
                 themeMode = DesktopThemeMode.fromStorageName(properties.getProperty(KEY_PREF_THEME)),
+                soundEnabled = properties.getProperty(KEY_PREF_SOUND)?.trim()?.toBooleanStrictOrNull() ?: true,
                 settingsPage = DesktopSettingsPage.fromStorageId(properties.getProperty(KEY_SETTINGS_PAGE)),
                 settingsWindow = readBounds(properties, KEY_SETTINGS_X, KEY_SETTINGS_Y, KEY_SETTINGS_WIDTH, KEY_SETTINGS_HEIGHT),
                 leaderboardGuestToken = properties.getProperty(KEY_LEADERBOARD_GUEST_TOKEN)?.trim()?.takeIf { it.isNotBlank() },
                 leaderboardGuestPseudonym = properties.getProperty(KEY_LEADERBOARD_PSEUDONYM)?.trim()?.takeIf { it.isNotBlank() },
+                personalRecords = personalRecords,
+                personalRecordsReset = personalRecordsReset,
             ),
         )
     }
@@ -235,6 +257,7 @@ class DesktopStateStore(
         private const val KEY_WINDOW_MAXIMIZED = "window.maximized"
         private const val KEY_PREF_LANGUAGE = "pref.language"
         private const val KEY_PREF_THEME = "pref.theme"
+        private const val KEY_PREF_SOUND = "pref.sound"
         private const val KEY_SETTINGS_PAGE = "settings.page"
         private const val KEY_SETTINGS_X = "settings.x"
         private const val KEY_SETTINGS_Y = "settings.y"
@@ -242,5 +265,6 @@ class DesktopStateStore(
         private const val KEY_SETTINGS_HEIGHT = "settings.height"
         private const val KEY_LEADERBOARD_GUEST_TOKEN = "leaderboard.guestToken"
         private const val KEY_LEADERBOARD_PSEUDONYM = "leaderboard.pseudonym"
+        private const val KEY_PERSONAL_RECORDS = "personalRecords"
     }
 }

@@ -117,13 +117,15 @@ private const val INDEX_CONFIG_SHADOWS = 4
 private const val INDEX_CONFIG_SEED = 5
 private const val INDEX_CONFIG_GAME_TYPE = 6
 
-private const val STATS_FIELD_COUNT = 6
+private const val STATS_FIELD_COUNT_LEGACY = 6
+private const val STATS_FIELD_COUNT = 7
 private const val INDEX_STATS_TURNS = 0
 private const val INDEX_STATS_WALL_PUSHES = 1
 private const val INDEX_STATS_LEVELS_COMPLETED = 2
 private const val INDEX_STATS_SURVIVAL_STREAK = 3
 private const val INDEX_STATS_SCORE = 4
 private const val INDEX_STATS_HIGH_SCORE = 5
+private const val INDEX_STATS_SHADOWS_CRUSHED = 6
 private const val POSITION_FIELD_COUNT = 2
 
 private const val STORED_TRUE = "1"
@@ -173,7 +175,8 @@ private fun encodeStats(stats: GameStats): String = listOf(
     stats.levelsCompleted,
     stats.survivalStreak,
     stats.score,
-    stats.highScore
+    stats.highScore,
+    stats.shadowsCrushed
 ).joinToString(PART_SEPARATOR)
 
 private fun encodeConfig(config: GameLevelConfig): String = listOf(
@@ -277,7 +280,7 @@ private fun decodeEnemy(raw: String): GameEnemy? =
 private fun decodeStats(raw: String): GameStats? =
     raw.split(PART_SEPARATOR)
         .mapNotNull { it.toIntOrNull() }
-        .takeIf { it.size == STATS_FIELD_COUNT }
+        .takeIf { it.size == STATS_FIELD_COUNT_LEGACY || it.size == STATS_FIELD_COUNT }
         ?.let { values ->
             GameStats(
                 turns = values[INDEX_STATS_TURNS],
@@ -285,7 +288,12 @@ private fun decodeStats(raw: String): GameStats? =
                 levelsCompleted = values[INDEX_STATS_LEVELS_COMPLETED],
                 survivalStreak = values[INDEX_STATS_SURVIVAL_STREAK],
                 score = values[INDEX_STATS_SCORE],
-                highScore = values[INDEX_STATS_HIGH_SCORE]
+                highScore = values[INDEX_STATS_HIGH_SCORE],
+                shadowsCrushed = if (values.size == STATS_FIELD_COUNT) {
+                    values[INDEX_STATS_SHADOWS_CRUSHED].coerceAtLeast(0)
+                } else {
+                    0
+                }
             )
         }
 

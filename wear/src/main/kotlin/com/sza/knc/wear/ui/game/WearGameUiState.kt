@@ -8,6 +8,7 @@ import com.sza.knc.core.game.GamePosition
 import com.sza.knc.core.game.GameStats
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.RunSummary
 
 data class WearGameUiState(
     val level: GameLevelState? = null,
@@ -20,4 +21,6 @@ data class WearGameUiState(
     val isLoading: Boolean = true,
     val generationError: Boolean = false,
     val buildStamp: BuildStamp? = null,
+    val runSummary: RunSummary? = null,
+    val recordsResetNotice: Boolean = false,
 )

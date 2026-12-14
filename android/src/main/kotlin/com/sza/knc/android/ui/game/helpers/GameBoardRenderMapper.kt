@@ -36,7 +36,7 @@ class GameBoardRenderMapper {
                         else -> null
                     }
                 }
-                cells += GameBoardRenderCell(rowIndex, columnIndex, baseCell, actorCell)
+                cells += GameBoardRenderCell(rowIndex, columnIndex, baseCell, actorCell, enemiesByPosition[position]?.id)
             }
         }
 
@@ -55,6 +55,7 @@ class GameBoardRenderMapper {
                 fromColumn = move.from.col,
                 toRow = move.to.row,
                 toColumn = move.to.col,
+                enemyId = enemiesByPosition[move.to]?.id,
             )
         }
         val boardIdentityKey = listOf(
@@ -151,6 +152,7 @@ data class GameBoardActorTransition(
     val fromColumn: Int,
     val toRow: Int,
     val toColumn: Int,
+    val enemyId: String? = null,
 )
 
 data class GameBoardHighlightCell(
@@ -177,6 +179,7 @@ data class GameBoardRenderCell(
     val column: Int,
     val baseCell: GameBoardBaseCell,
     val actorCell: GameBoardActorCell?,
+    val enemyId: String? = null,
 )
 
 enum class GameBoardBaseCell {

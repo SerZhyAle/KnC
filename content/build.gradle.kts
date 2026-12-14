@@ -1,9 +1,14 @@
 import java.io.File
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.nio.charset.StandardCharsets
 import java.security.MessageDigest
 import java.util.Properties
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
+import kotlin.math.PI
+import kotlin.math.pow
+import kotlin.math.sin
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
@@ -561,6 +566,84 @@ abstract class GenerateCanonicalContentTask : DefaultTask() {
         return Triple(widthPx, heightPx, xml)
     }
 
+    private data class Tone(
+        val offset: Double, val duration: Double, val startHz: Double, val endHz: Double,
+        val startGain: Double, val endGain: Double = 0.002,
+    )
+
+    /**
+     * Renders every GameCue as a short WAV file. The stomp follows the preserved KnC_26 recipe; the
+     * other low cues carry an octave partial, because phone and watch speakers drop what is below 200 Hz.
+     */
+    private fun generateAudio(targetRoots: List<File>) {
+        val recipe = SimpleJsonParser(legacySoundFile.get().asFile.readText()).parse() as Map<*, *>
+        val frequency = recipe["frequencyHz"] as Map<*, *>
+        val gain = recipe["gain"] as Map<*, *>
+        fun Map<*, *>.number(key: String) = (this[key] as Number).toDouble()
+        val cues = mapOf(
+            "step" to listOf(Tone(0.0, 0.055, 420.0, 230.0, 0.12)),
+            "push" to listOf(Tone(0.0, 0.12, 330.0, 165.0, 0.14), Tone(0.0, 0.11, 660.0, 330.0, 0.08)),
+            "wall-break" to listOf(
+                Tone(0.0, 0.04, 900.0, 300.0, 0.14),
+                Tone(0.035, 0.11, 300.0, 110.0, 0.14),
+                Tone(0.035, 0.09, 600.0, 220.0, 0.07),
+            ),
+            "crush" to listOf(Tone(0.0, 0.09, 523.0, 523.0, 0.15), Tone(0.06, 0.12, 784.0, 784.0, 0.13)),
+            "blocked" to listOf(Tone(0.0, 0.07, 270.0, 160.0, 0.13), Tone(0.0, 0.06, 540.0, 320.0, 0.08)),
+            "win" to listOf(
+                Tone(0.0, 0.10, 523.0, 523.0, 0.15),
+                Tone(0.08, 0.10, 659.0, 659.0, 0.15),
+                Tone(0.16, 0.16, 1047.0, 1047.0, 0.13),
+            ),
+            "capture" to listOf(Tone(0.0, 0.13, 620.0, 400.0, 0.17), Tone(0.11, 0.16, 380.0, 160.0, 0.16)),
+            "stomp" to List(recipe.number("repetitions").toInt()) { repetition ->
+                Tone(
+                    repetition * recipe.number("intervalSeconds"), recipe.number("durationSeconds"),
+                    frequency.number("start"), frequency.number("end"), gain.number("start"), gain.number("end"),
+                )
+            },
+        )
+        val dirs = targetRoots.map { root -> root.resolve("knc-content/audio").apply { mkdirs() } }
+        cues.forEach { (name, tones) ->
+            val wav = renderWav(tones)
+            dirs.forEach { it.resolve("$name.wav").writeBytes(wav) }
+        }
+    }
+
+    private fun renderWav(tones: List<Tone>): ByteArray {
+        val rate = 22050
+        val samples = DoubleArray((tones.maxOf { it.offset + it.duration } * rate).toInt() + 1)
+        for (tone in tones) {
+            val start = (tone.offset * rate).toInt()
+            val length = (tone.duration * rate).toInt()
+            var phase = 0.0
+            for (index in 0 until length) {
+                val ratio = index.toDouble() / length
+                val frequency = tone.startHz * (tone.endHz / tone.startHz).pow(ratio)
+                val level = tone.startGain * (tone.endGain / tone.startGain).pow(ratio)
+                val fade = minOf(1.0, index / (rate * 0.003), (length - index) / (rate * 0.004))
+                samples[start + index] += sin(phase) * level * fade
+                phase += 2 * PI * frequency / rate
+            }
+        }
+        val size = samples.size * 2
+        return ByteBuffer.allocate(44 + size).order(ByteOrder.LITTLE_ENDIAN).apply {
+            put("RIFF".toByteArray())
+            putInt(36 + size)
+            put("WAVEfmt ".toByteArray())
+            putInt(16)
+            putShort(1)
+            putShort(1)
+            putInt(rate)
+            putInt(rate * 2)
+            putShort(2)
+            putShort(16)
+            put("data".toByteArray())
+            putInt(size)
+            samples.forEach { putShort((it.coerceIn(-1.0, 1.0) * Short.MAX_VALUE).toInt().toShort()) }
+        }.array()
+    }
+
     private fun generateHelpMap(pkgDir: File) {
         val source = SimpleJsonParser(helpMapFile.get().asFile.readText(StandardCharsets.UTF_8)).parse() as Map<*, *>
         require(source["schemaVersion"] == 1L) { "Unsupported help map schema version" }
@@ -949,9 +1032,22 @@ abstract class GenerateCanonicalContentTask : DefaultTask() {
 
         val ktRoot = prepareDir(kotlinCommonDir.get().asFile)
         val aResRoot = prepareDir(androidResDir.get().asFile)
+        val historicalDrawables = aResRoot.resolve("drawable-nodpi").apply { mkdirs() }
+        val historicalPieces = Regex("knc26/assets/(original-1999|windows-2003)/(monster|kryvavitsa|shadow(?:-[1-5])?|exit|wall)\\.(png|gif)")
+        legacyFiles.filter { (path, _) -> historicalPieces.matches(path) }.forEach { (path, file) ->
+            val name = path.removePrefix("knc26/assets/").substringBeforeLast('.').replace('/', '_').replace('-', '_')
+            val output = historicalDrawables.resolve("knc_$name.png")
+            if (file.extension == "png") {
+                file.copyTo(output)
+            } else {
+                val frame = javax.imageio.ImageIO.read(file) ?: throw GradleException("Cannot decode $path")
+                check(javax.imageio.ImageIO.write(frame, "png", output)) { "Cannot encode $path" }
+            }
+        }
         val aAssetsRoot = prepareDir(androidAssetsDir.get().asFile)
         val jvmResRoot = prepareDir(jvmResourcesDir.get().asFile)
         val jsResRoot = prepareDir(jsResourcesDir.get().asFile)
+        generateAudio(listOf(aAssetsRoot, jvmResRoot, jsResRoot))
 
         val pkgDir = ktRoot.resolve("com/sza/knc/content").apply { mkdirs() }
         generateHelpMap(pkgDir)

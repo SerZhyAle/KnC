@@ -37,6 +37,7 @@
             <div class="knc-header-actions">
                 <button id="knc-btn-restart" data-help-anchor="restart" data-help-text="help_keys_restart" data-help-disabled="help_restart_disabled" type="button">Restart level</button>
                 <button id="knc-btn-new-game" data-help-anchor="new-game" data-help-text="help_keys_new_game" type="button">New game</button>
+                <button id="knc-records-open" type="button">Personal records</button>
                 <button id="knc-rankings-open" type="button" hidden>Rankings</button>
                 <button id="knc-help-open" class="knc-help-button" type="button" aria-label="Help (F1)" title="Help (F1)"></button>
                 <button id="knc-about-open" data-help-anchor="about" data-help-text="help_about" type="button">About</button>
@@ -56,6 +57,10 @@
                 <span id="knc-lang-label">Language</span>
                 <select id="knc-lang-select" data-help-anchor="language" data-help-text="help_language" data-help-label="language_label"></select>
             </label>
+            <label class="knc-field" for="knc-sound-toggle" data-help-anchor="sound" data-help-text="game_help_sound" data-help-label="game_feedback_sound">
+                <input id="knc-sound-toggle" type="checkbox" autocomplete="off" checked>
+                <span id="knc-sound-label">Sound</span>
+            </label>
         </section>
 
         <section class="knc-hud" aria-live="polite">
@@ -63,7 +68,16 @@
             <span id="knc-hud-level" data-help-anchor="level" data-help-text="help_level" class="knc-stat">Level 1</span>
             <span id="knc-hud-turns" data-help-anchor="turns" data-help-text="help_turns" class="knc-stat">Turns: 0</span>
             <span id="knc-hud-score" data-help-anchor="score" data-help-text="help_score" class="knc-stat">Score: 0</span>
+            <span id="knc-hud-best" class="knc-stat knc-stat-best">Best: 0</span>
         </section>
+
+        <div id="knc-update-bar" class="knc-banner knc-banner-update" role="status" aria-live="polite" hidden>
+            <span id="knc-update-text">Update ready - Reload</span>
+            <div class="knc-banner-actions">
+                <button id="knc-update-reload" class="knc-btn-primary" type="button">Reload</button>
+                <button id="knc-update-dismiss" data-help-anchor="dismiss-update" data-help-text="help_update_notice" type="button">Dismiss</button>
+            </div>
+        </div>
 
         <div id="knc-notice-bar" class="knc-banner knc-banner-warn" role="status" hidden>
             <span id="knc-notice-text"></span>
@@ -71,7 +85,11 @@
         </div>
 
         <div id="knc-outcome-bar" class="knc-banner knc-banner-outcome" role="status" aria-live="polite" hidden>
-            <strong id="knc-outcome-text"></strong>
+            <div class="knc-outcome-summary">
+                <strong id="knc-outcome-text"></strong>
+                <span id="knc-outcome-badge" class="knc-outcome-badge" hidden></span>
+                <p id="knc-outcome-details" class="knc-outcome-details" hidden></p>
+            </div>
             <div class="knc-banner-actions">
                 <button id="knc-outcome-primary" data-help-anchor="continue" data-help-text="help_keys_continue" type="button">Continue</button>
                 <button id="knc-outcome-secondary" data-help-anchor="outcome-new-game" data-help-text="help_keys_new_game" type="button" hidden>New game</button>
@@ -213,6 +231,27 @@
             <button id="knc-rankings-retry" type="button">Retry</button>
             <button id="knc-rankings-delete" type="button">Delete my data</button>
             <button id="knc-rankings-close" type="button">Close</button>
+        </div>
+    </dialog>
+
+    <dialog id="knc-records-dialog" class="knc-dialog" aria-labelledby="knc-records-title">
+        <div class="knc-dialog-heading">
+            <h2 id="knc-records-title">Personal records</h2>
+        </div>
+        <div class="knc-dialog-body">
+            <div class="knc-records-tabs">
+                <button id="knc-records-tab-square" type="button">Square board</button>
+                <button id="knc-records-tab-round" type="button">Round board</button>
+            </div>
+            <p id="knc-records-empty" hidden></p>
+            <h3 id="knc-records-lifetime-heading" hidden>Lifetime highs</h3>
+            <ul id="knc-records-lifetime-list"></ul>
+            <h3 id="knc-records-runs-heading" hidden>Top runs</h3>
+            <ul id="knc-records-runs-list"></ul>
+        </div>
+        <div class="knc-dialog-actions">
+            <button id="knc-records-reset" type="button">Reset records</button>
+            <button id="knc-records-close" type="button">Close</button>
         </div>
     </dialog>
 

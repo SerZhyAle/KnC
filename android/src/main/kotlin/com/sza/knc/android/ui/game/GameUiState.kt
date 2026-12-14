@@ -9,6 +9,7 @@ import com.sza.knc.core.game.GameMoveRejectReason
 import com.sza.knc.core.game.GamePosition
 import com.sza.knc.core.game.GameStatus
 import com.sza.knc.core.game.GameType
+import com.sza.knc.core.game.RunSummary
 
 sealed interface GameUiState {
     data object Loading : GameUiState
@@ -25,6 +26,9 @@ sealed interface GameUiState {
         val buildStamp: BuildStamp,
         val boardInstanceId: Long = 0L,
         val showIntroHint: Boolean = true,
+        val bestScore: Int = 0,
+        val runSummary: RunSummary? = null,
+        val recordsResetNotice: Boolean = false,
     ) : GameUiState {
         val canAcceptMoves: Boolean
             get() = levelState.status == GameStatus.PLAYING

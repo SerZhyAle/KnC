@@ -1048,11 +1048,7 @@ private fun themeLabel(mode: DesktopThemeMode, strings: DesktopStrings): String 
     DesktopThemeMode.DARK -> strings["settings_theme_dark"]
 }
 
-private fun visualModeLabel(mode: GameMode, strings: DesktopStrings): String = when (mode) {
-    GameMode.CLASSIC -> strings.content("game_mode_classic")
-    GameMode.KRYVAVITSA -> strings.content("game_mode_kryvavitsa")
-    GameMode.CONTRAST -> strings.content("game_mode_contrast")
-}
+private fun visualModeLabel(mode: GameMode, strings: DesktopStrings): String = strings.content(modeNameKey(mode))
 
 private fun boardTypeLabel(type: GameType, strings: DesktopStrings): String = when (type) {
     GameType.SQUARE_GROWING -> strings["board_square_short"]
